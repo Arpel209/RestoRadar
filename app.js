@@ -1,0 +1,305 @@
+import "@fontsource-variable/newsreader";
+import "@fontsource-variable/newsreader/wght-italic.css";
+import "@fontsource-variable/dm-sans";
+import "./style.css";
+import {
+  createElement,
+  Bookmark,
+  Search,
+  MapPin,
+  ChevronDown,
+  SlidersHorizontal,
+  LayoutGrid,
+  Map as MapIcon,
+  X,
+  Utensils,
+  ArrowUpRight,
+  ArrowDownUp,
+  Check,
+} from "lucide";
+import { index, filter } from "./engine";
+import { deals, calendars } from "./special";
+import { addSignals } from "./signals";
+import observations from "./observations.json";
+import notes from "./notes.tsv?raw";
+const $ = (q) => document.querySelector(q);
+const icon = (i, size = 18) =>
+  createElement(i, { width: size, height: size, "stroke-width": 1.75 })
+    .outerHTML;
+const esc = (s) =>
+  String(s).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
+const link = (url, label) =>
+  /^https?:\/\//.test(url)
+    ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ${icon(ArrowUpRight, 15)}</a>`
+    : "";
+const dialog = $("dialog"),
+  content = $("#content");
+const pages = ["Discover", "Rankings", "Deal Radar", "Upcoming"];
+const defaults = {
+  radius: 40,
+  query: "",
+  pick: "All restaurants",
+  sort: "Featured",
+  city: "",
+  area: "",
+  price: "",
+  feature: "",
+  cuisine: "",
+};
+let agenda = [];
+let s = { ...defaults },
+  page = "Discover",
+  rows = [],
+  saved = new Set(JSON.parse(localStorage.getItem("saved") || "[]")),
+  map = false,
+  limit = 12,
+  imported,
+  visible = [],
+  destroy;
+const order = notes
+  .trim()
+  .split("\n")
+  .map((l) => l.split("|")[0]);
+const priority = (r) => (order.includes(r.name) ? order.indexOf(r.name) : 999);
+const selected = (a, b) => (a === b ? " active" : "");
+function modal(html) {
+  dialog.innerHTML = `<button class="close" aria-label="Close">${icon(X)}</button>${html}`;
+  if (!dialog.open) dialog.showModal();
+  dialog.scrollTop = 0;
+}
+dialog.onclick = (e) => {
+  if (e.target === dialog || e.target.closest(".close")) dialog.close();
+};
+function options(key, title, values) {
+  values ??= [...new Set(rows.map((r) => r[key]).filter(Boolean))].sort();
+  return `<label class="select">${esc(s[key] || title)} ${icon(ChevronDown, 15)}<select aria-label="${title}" data-key="${key}">${(title ? ["", ...values] : values).map((v) => `<option value="${esc(v)}" ${v === s[key] ? "selected" : ""}>${esc(v || title)}</option>`).join("")}</select></label>`;
+}
+function header() {
+  $("nav").innerHTML = pages
+    .map(
+      (p) =>
+        `<button data-page="${p}" class="${selected(page, p)}">${p}</button>`,
+    )
+    .join("");
+  $(".saved").innerHTML =
+    icon(Bookmark, 19) + " Saved" + (saved.size ? " (" + saved.size + ")" : "");
+  $(".saved").classList.toggle("active", page === "Saved");
+}
+function render() {
+  header();
+  const regular = !["Deal Radar", "Upcoming"].includes(page);
+  $("#intro").innerHTML =
+    `<div class="title"><h1>${{ Discover: "Discover <em>restaurants</em>", Rankings: "Restaurant <em>rankings</em>", Saved: "Saved <em>places</em>", Upcoming: "Upcoming <em>events</em>", "Deal Radar": "Deal <em>radar</em>" }[page]}<b>.</b></h1>${regular ? `<button data-action="radius" class="location">${icon(MapPin, 19)}Port Credit <span>·</span> ${s.radius} km ${icon(ChevronDown, 16)}</button>` : ""}</div>`;
+  $("#tools").innerHTML = regular
+    ? `<div class="tools"><label class="search">${icon(Search, 21)}<input type="search" placeholder="Search restaurants, dishes, cuisines…" aria-label="Search restaurants" value="${esc(s.query)}"></label>${options("cuisine", "Cuisine")}${options("city", "City")}${options("price", "Price")}<button data-action="filters" class="filters">${icon(SlidersHorizontal)} Filters${s.feature || s.area ? " •" : ""}</button><div class="toggle"><button aria-label="Grid view" data-action="grid" class="${!map ? "on" : ""}">${icon(LayoutGrid)} Grid</button><button data-action="map" class="${map ? "on" : ""}">${icon(MapIcon)} Map</button></div></div>`
+    : "";
+  if (regular)
+    $("input").oninput = (e) => {
+      s.query = e.target.value;
+      limit = 12;
+      results();
+    };
+  results();
+}
+function photo(n) {
+  const big = n < 6,
+    k = big ? n : n - 6,
+    w = big ? 2 : 3,
+    h = big ? 3 : 4;
+  return `<div class="photo" role="img" aria-label="Illustrative food image" style="background-image:url(./${big ? "food" : "more"}.webp);background-size:${w * 101}% ${h * 101}%;background-position:${((k % w) * 100) / (w - 1)}% ${(Math.floor(k / w) * 100) / (h - 1)}%"></div>`;
+}
+const saveButton = (r) =>
+  `<button class="mark ${saved.has(r.id) ? "marked" : ""}" data-save="${esc(r.id)}" aria-label="${saved.has(r.id) ? "Unsave" : "Save"} ${esc(r.name)}">${icon(Bookmark, 19)}</button>`;
+function score(r) {
+  const v =
+    page === "Rankings" && s.sort === "Value"
+      ? r.value
+      : page === "Rankings" && s.sort === "Food"
+        ? r.food
+        : r.score;
+  return v
+    ? `<button data-action="method" class="score" aria-label="Score ${v}, see methodology"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" pathLength="100" stroke-dasharray="${v} 100"/></svg>${v}</button>`
+    : "";
+}
+function card(r, i) {
+  return `<article class="${r.image < 0 || page === "Rankings" ? "compact" : ""}">${page === "Rankings" ? "<strong>" + String(i + 1).padStart(2, "0") + "</strong>" : ""}<div class="pic">${r.image >= 0 ? photo(r.image) : ""}${saveButton(r)}</div><div class="info"><div class="heading"><h2><button data-id="${esc(r.id)}">${esc(r.name)}</button></h2>${score(r)}</div><div class="meta">${esc([r.cuisine, r.price, r.area, r.approx ? "District estimate" : r.km.toFixed(1) + " km"].filter(Boolean).join("   ·   "))}</div>${r.dish ? `<div class="dish">${icon(Utensils, 15)} ${esc(r.dish)}</div>` : ""}</div></article>`;
+}
+function results() {
+  destroy?.();
+  destroy = null;
+  if (page === "Deal Radar") return offers(4);
+  if (page === "Upcoming") return events();
+  visible = filter(rows, s).filter((r) =>
+    page === "Saved" ? saved.has(r.id) : page !== "Rankings" || r.score,
+  );
+  const sort = { "Radar score": "score", Food: "food", Value: "value" }[s.sort];
+  visible.sort(
+    (a, b) =>
+      (sort
+        ? b[sort] - a[sort]
+        : s.sort === "Nearest"
+          ? a.km - b.km
+          : priority(a) - priority(b)) ||
+      b.score - a.score ||
+      a.name.localeCompare(b.name),
+  );
+  const picks = [
+    "All restaurants",
+    "Signature dishes",
+    "Best value",
+    "Rare finds",
+    "Patios",
+  ];
+  if (rows.some((r) => r.gem)) picks.push("Hidden gems");
+  if (rows.some((r) => r.evidence.trend)) picks.push("Trends");
+  content.innerHTML = `<div class="tabs"><div>${picks.map((p) => `<button class="${selected(s.pick, p)}" data-pick="${p}">${p}</button>`).join("")}</div><div class="sort">${icon(ArrowDownUp, 16)}${options("sort", "", page === "Rankings" ? ["Radar score", "Food", "Value"] : ["Featured", "Radar score", "Nearest"])}</div></div>
+ ${s.pick === "Rare finds" ? "<p>Documented dishes from cuisines with four or fewer listings in this guide.</p>" : s.pick === "Best value" ? "<p>Historical Michelin Bib Gourmand selections.</p>" : ""}
+ ${Object.keys(defaults).some((k) => !["pick", "sort"].includes(k) && defaults[k] !== s[k]) ? `<p>${visible.length} matches · <button data-action="reset">Clear filters ×</button></p>` : ""}
+ ${!visible.length ? `<div class="empty">${page === "Saved" && !saved.size ? "Bookmark restaurants to keep them here." : 'No matches in this guide. <button data-action="reset">Reset filters</button>'}</div>` : map ? '<div id="map"></div><p>District estimates are approximate. Use Directions in the profile for the street address.</p>' : `<div class="grid">${visible.slice(0, limit).map(card).join("")}</div>${visible.length > limit ? `<button class="more" data-action="more">Show more · ${visible.length - limit} remaining</button>` : ""}`}`;
+  if ($("#map"))
+    import("./map").then((m) => {
+      if ($("#map") && !$("#map").childElementCount)
+        destroy = m.draw($("#map"), visible, profile);
+    });
+}
+function profile(r) {
+  const related = rows
+    .filter((o) => o.id !== r.id && o.cuisine === r.cuisine && o.price)
+    .sort((a, b) => a.price.length - b.price.length)
+    .slice(0, 4);
+  modal(`${r.image >= 0 ? photo(r.image) : ""}<div class="panel"><div class="heading"><h2>${esc(r.name)}</h2>${score(r)}</div>
+ <p>${esc([r.cuisine, r.price, r.area].filter(Boolean).join(" · "))}</p>
+ ${r.dish ? `<h3>What to look for</h3><b>${esc(r.dish)}</b><p>${esc(r.note)} Check the current menu for availability.</p>` : ""}
+ <h3>Plan a visit</h3>${esc(r.address)} · ${r.approx ? "District estimate only" : r.km.toFixed(1) + " km from Port Credit"}
+ <p>${esc(r.features.filter(Boolean).join(" · "))}</p>
+ <div class="links">${link(r.site, "Website & hours")}${link("https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(r.name + " " + r.address), "Directions")}<button data-save="${esc(r.id)}">${saved.has(r.id) ? "Remove from saved" : "Save restaurant"}</button></div>
+ ${related.length ? `<h3>Compare ${esc(r.cuisine)} price tiers</h3>${related.map((o) => `<button class="line" data-id="${esc(o.id)}">${esc(o.name)} <span>${esc(o.price)} →</span></button>`).join("")}` : ""}
+ <h3>Evidence</h3>
+ ${r.evidence.latest.length ? `<p>${r.gem ? "Hidden gem candidate · " : ""}${r.evidence.trend} · ${r.evidence.count} recent reviews ${r.evidence.conflict ? "· Sources disagree" : ""}</p>${r.evidence.latest.map((o) => link(o.url, o.date + " · " + o.count + " reviews")).join("")}` : ""}${link(r.url, r.award ? "Michelin Guide · " + r.award : "Venue listing")}
+ <p>${r.award ? `Historical listing · ${r.date ? "Review dated " + esc(r.date) : "Review date unavailable"} · Imported ${esc(imported)}. ${r.date && !r.flags.length ? "Moderate" : "Low"} confidence in historical details. ${esc(r.flags.join(", "))}` : "Low confidence · Listed event date " + esc(r.date) + " · Unrated"} Current service unconfirmed.</p>
+ <button data-action="method">How we score ↗</button><p>Images are AI illustrations.</p></div>`);
+}
+function method() {
+  modal(`<div class="panel"><h2>Inside the Radar</h2><p>Scores out of 100 compare historical evidence, not current customer satisfaction.</p>
+ <h3>Food · 70%</h3>Michelin selections start at 80, Bib Gourmand at 88 and starred kitchens at 98. These are editorial weights, not Michelin ratings.
+ <h3>Value · 20%</h3>Food plus 16, less eight per dollar sign, with a ten-point Bib bonus, capped at 100. Price tiers describe the venue, not a particular dish.
+ <h3>Rarity · 10%</h3>100 divided by the square root of the number of listings in the cuisine. Rarity is relative to this sample.
+ <h3>Confidence</h3>One professional review source per venue. We shrink the weighted result toward 70, retaining 70% plus up to 30% that decays exponentially with review age (730-day time constant, zero extra if undated). Conflicts halve that weight. Two exports of the same guide do not count as independent reviews. We withhold popularity and quality trends without independent observations. Where available, recent review samples adjust food by up to 60%, weighted by source credibility, count divided by count plus 25, and 120-day exponential decay. A spread above 15 halves the adjustment. The composite receives 70% of the food adjustment.
+ <h3>Sources</h3><div class="links">${link("https://github.com/AlbertFranquet/michelin-map", "Guide archive")}${link("https://github.com/abobabo91/michelin-map", "Date cross-check")}${link("https://github.com/petedilworth/happy-hour-toronto", "Deal archive")}${link("https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/blob/HEAD/events.json", "Events & local venues")}</div><p>Featured is a curated order. Distances are straight-line from Port Credit. Images are AI illustrations of cuisines.</p></div>`);
+}
+$("#method").onclick = method;
+function offers(col) {
+  content.innerHTML = `<p>Historical happy hours · Low confidence. Confirm prices and times with the venue. Starting prices in CAD, serving sizes may vary.</p><div class="tabs"><div>${["Beer", "Wine", "Cocktails"].map((t, i) => `<button data-col="${i + 4}" class="${selected(i + 4, col)}">${t}</button>`).join("")}</div></div>
+ ${deals
+   .filter((d) => d[col])
+   .sort((a, b) => a[col] - b[col])
+   .map(
+     (d) =>
+       `<div class="line offer"><div><h2>${d[0]}</h2>${d[1]} · ${d[2]}<p>${link(d[7], "Check source")} · Reported ${d[3]}</p></div><h2>From $${d[col]}</h2></div>`,
+   )
+   .join(
+     "",
+   )}${link("https://github.com/petedilworth/happy-hour-toronto/blob/main/data.js", "Archive provenance")}`;
+}
+function events() {
+  const today = new Date().toLocaleDateString("sv-SE", {
+    timeZone: "America/Toronto",
+  });
+  const future = agenda.filter((x) => x.date >= today);
+  content.innerHTML = `<p>${future.length ? "Reported dates · Confirm timing and availability with each organizer." : "No upcoming dates in this edition."}</p>
+ ${future.map((x) => `<div class="line event"><time>${esc(x.date)}</time><div><h2>${esc(x.title)}</h2>${esc(x.place)}</div>${link(x.url, x.source)}</div>`).join("")}
+ <h3>Regional calendars</h3>${calendars.map(([name, desc, url]) => `<div class="line"><div><h2>${name}</h2>${desc}</div>${link(url, "Calendar")}</div>`).join("")}`;
+}
+document.onchange = (e) => {
+  const key = e.target.dataset.key;
+  if (key) {
+    if (key === "city") s.area = "";
+    s[key] = e.target.value;
+    limit = 12;
+    render();
+    if (dialog.open && key === "city") $("[data-action=filters]").click();
+  }
+};
+document.onclick = (e) => {
+  const btn = e.target.closest("button");
+  if (!btn) return;
+  const { page: p, action: a, pick, id, save, col, radius } = btn.dataset;
+  if (p) {
+    page = p;
+    s = { ...defaults, sort: p === "Rankings" ? "Radar score" : "Featured" };
+    limit = 12;
+    map = false;
+    render();
+  }
+  if (pick) {
+    s.pick = pick;
+    limit = 12;
+    results();
+  }
+  if (id) profile(rows.find((r) => r.id === id));
+  if (save) {
+    saved.has(save) ? saved.delete(save) : saved.add(save);
+    localStorage.setItem("saved", JSON.stringify([...saved]));
+    header();
+    if (dialog.open)
+      btn.textContent = saved.has(save)
+        ? "Remove from saved"
+        : "Save restaurant";
+    if (page === "Saved") results();
+    else
+      document.querySelectorAll(".mark").forEach((el) => {
+        if (el.dataset.save === save)
+          el.outerHTML = saveButton(rows.find((r) => r.id === save));
+      });
+  }
+  if (col) offers(+col);
+  if (a === "method") method();
+  if (a === "more") {
+    limit += 12;
+    results();
+  }
+  if (a === "grid" || a === "map") {
+    map = a === "map";
+    render();
+  }
+  if (a === "radius")
+    modal(
+      `<div class="panel"><h2>From Port Credit</h2>${[10, 15, 20, 25, 30, 40].map((n) => `<button class="line" data-radius="${n}">${n} km ${n === s.radius ? icon(Check) : ""}</button>`).join("")}</div>`,
+    );
+  if (radius) {
+    s.radius = +radius;
+    dialog.close();
+    render();
+  }
+  if (a === "filters") {
+    const areas = [
+      ...new Set(
+        rows.filter((r) => !s.city || r.city === s.city).map((r) => r.area),
+      ),
+    ].sort();
+    modal(
+      `<div class="panel filterpanel"><h2>Filters</h2>${options("cuisine", "Cuisine")}${options("city", "City")}${options("area", "Neighbourhood", areas)}${options("price", "Price")}${options("feature", "Atmosphere & amenities", ["Brunch", "Great view", "Terrace", "Counter dining", "Interesting wine list", "Wheelchair access", "Restaurant offering vegetarian menus"])}<button class="apply" data-action="done">Show results</button><button data-action="reset">Clear filters</button></div>`,
+    );
+  }
+  if (a === "done") dialog.close();
+  if (a === "reset") {
+    dialog.close();
+    s = { ...defaults, sort: page === "Rankings" ? "Radar score" : "Featured" };
+    render();
+  }
+};
+async function boot() {
+  const [guide, local, events] = await Promise.all(
+    ["guide", "local", "events"].map(async (n) =>
+      (await fetch("./" + n + ".json")).json(),
+    ),
+  );
+  agenda = events;
+  imported = guide.imported;
+  rows = addSignals(index([...guide.rows, ...local]), observations);
+  render();
+}
+boot().catch((err) => {
+  console.error(err);
+  content.textContent = "Unable to load this edition. Please refresh.";
+});

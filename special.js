@@ -1,0 +1,65 @@
+export const deals = [
+  [
+    "Cactus Club Cafe",
+    "First Canadian Place",
+    "Mon–Sat · 2–5 pm",
+    "2026-06",
+    6,
+    6,
+    8,
+    "https://www.cactusclubcafe.com/locations/first-canadian-place/menu/happy-hour/",
+  ],
+  [
+    "Earls",
+    "Yorkville",
+    "Mon–Fri · 3–6 pm",
+    "2026-06",
+    7,
+    null,
+    10,
+    "https://earls.ca/locations/yorkville/menu/",
+  ],
+  [
+    "Maison Selby",
+    "Sherbourne St",
+    "Daily · 2–6 pm",
+    "2025-09",
+    7,
+    null,
+    12,
+    "https://www.maisonselby.com/news/happy-hour/",
+  ],
+  [
+    "Black + Blue",
+    "King St W",
+    "Mon–Fri · 2:30–5:30 pm",
+    "2023-09",
+    6,
+    7,
+    8,
+    "https://www.tastetoronto.com/spots/black-and-blue",
+  ],
+];
+export const calendars = [
+  [
+    "Winterlicious",
+    "Toronto prix fixe menus",
+    "https://www.toronto.ca/explore-enjoy/festivals-events/winterlicious/",
+  ],
+  [
+    "Summerlicious",
+    "Toronto prix fixe menus",
+    "https://www.toronto.ca/explore-enjoy/festivals-events/summerlicious/",
+  ],
+  [
+    "Taste of Burlington",
+    "Burlington dining events",
+    "https://tasteofburlington.ca/",
+  ],
+  [
+    "Taste of Oakville",
+    "Oakville dining events",
+    "https://tasteofoakville.ca/",
+  ],
+  ["Port Credit", "Village events", "https://www.portcredit.com/"],
+];
