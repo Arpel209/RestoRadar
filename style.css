@@ -741,3 +741,222 @@ div.leaflet-marker-icon.map-cluster {
     padding: 0;
   }
 }
+
+/* Intelligence edition: quiet editorial hierarchy, flexible across screens. */
+.bar {
+  height: auto;
+  min-height: 82px;
+  flex-wrap: wrap;
+  padding: 14px 0 0;
+  gap: 12px;
+}
+nav {
+  order: 3;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  gap: 8px 25px;
+  flex-wrap: wrap;
+}
+nav button {
+  height: auto;
+  padding: 10px 0 12px;
+}
+.intel-edition {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  color: #9b3c2a;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+}
+.intel-edition span,
+.intel-sub,
+.intel-foot {
+  color: #706d62;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.intel-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  margin: 18px 0 24px;
+}
+.intel-kpis > div {
+  background: #fffefa;
+  padding: 18px;
+  display: grid;
+  gap: 6px;
+}
+.intel-kpis strong {
+  font: 500 42px/1 var(--serif);
+  font-variant-numeric: tabular-nums;
+}
+.intel-kpis span {
+  font-size: 13px;
+  color: #706d62;
+}
+.intel-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 18px;
+  margin: 20px 0;
+  align-items: start;
+}
+.intel-panel {
+  border: 1px solid var(--line);
+  background: #fffefa;
+  padding: 22px;
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+.intel-panel h2,
+.oracle-box h2 {
+  font: 500 29px/1.1 var(--serif);
+  margin: 0 0 12px;
+  letter-spacing: -0.02em;
+}
+.intel-panel h3 {
+  font-size: 14px;
+  margin: 16px 0 2px;
+}
+.intel-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.intel-row:last-child {
+  border-bottom: 0;
+}
+.intel-row > div {
+  min-width: 0;
+}
+.intel-row p {
+  color: #706d62;
+  font-size: 13px;
+  margin-top: 4px;
+  line-height: 1.5;
+}
+.intel-name {
+  text-align: left;
+  font-size: 16px;
+  display: inline-block;
+}
+.intel-score {
+  background: #eaece0;
+  color: #364b33;
+  padding: 8px;
+  border-radius: 3px;
+  font-variant-numeric: tabular-nums;
+}
+.intel-link {
+  margin: 12px 0 0;
+  color: var(--red);
+  text-align: left;
+}
+.intel-empty {
+  padding: 14px 0;
+  color: #706d62;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.intel-controls {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+.intel-controls input {
+  flex: 1;
+  min-width: 180px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  background: #fffefa;
+  border-radius: 4px;
+}
+.intel-controls button,
+.oracle-prompts button {
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.intel-controls button[aria-pressed="true"],
+.oracle-submit {
+  background: var(--ink);
+  color: var(--paper);
+}
+.oracle-box {
+  padding: clamp(18px, 4vw, 42px);
+  background: #eaece0;
+  margin: 0 0 24px;
+  border-radius: 4px;
+}
+.oracle-box h2 {
+  font-size: clamp(30px, 4vw, 46px);
+}
+.oracle-prompts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.oracle-prompts button {
+  background: #fffefa;
+  text-align: left;
+}
+.intel-bar {
+  display: grid;
+  grid-template-columns: minmax(80px, 1fr) 1fr 45px;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  margin: 12px 0;
+}
+.intel-bar > div {
+  height: 10px;
+  background: #e9e7de;
+}
+.intel-bar i {
+  display: block;
+  height: 100%;
+  background: #5c7654;
+}
+.intel-bar b {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 640px) {
+  .bar {
+    padding-top: 10px;
+    gap: 8px;
+  }
+  .bar nav {
+    display: flex;
+    flex-wrap: wrap;
+    overflow: visible;
+    gap: 3px 14px;
+    width: 100%;
+    margin: 0;
+  }
+  .bar nav button {
+    font-size: 13px;
+    padding: 8px 0;
+  }
+  .intel-grid {
+    grid-template-columns: 1fr;
+  }
+  .intel-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

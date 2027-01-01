@@ -17,10 +17,13 @@ jobs:
           node-version: 22
       - run: npm ci
       - run: npm run refresh
+      - name: Refresh mapped directory (retain previous on failure)
+        run: python3 directory.py || echo "::warning::Directory refresh failed; retaining previous snapshot"
+      - run: python3 history.py
       - run: npm test && npm run build
       - name: Save validated data changes
         run: |
-          git add public/guide.json public/events.json public/local.json
+          git add public/guide.json public/events.json public/local.json public/directory.json.gz public/history.json.gz
           git diff --cached --quiet && exit 0
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Refresh public dining listings"
           git push

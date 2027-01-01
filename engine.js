@@ -32,13 +32,14 @@ export function foodTier(award) {
 export function index(rows, now = Date.now(), origin = DEFAULT_ORIGIN) {
   const count = new Map();
   for (const r of rows) {
-    if (r.cuisine) count.set(r.cuisine, (count.get(r.cuisine) || 0) + 1);
+    if (r.cuisine && (r.award || r.dish))
+      count.set(r.cuisine, (count.get(r.cuisine) || 0) + 1);
   }
   return rows.map((r) => {
     const features = (r.features || [])
       .map((f) => String(f).trim())
       .filter(Boolean);
-    const cuisineCount = r.cuisine ? count.get(r.cuisine) || 1 : 0;
+    const cuisineCount = r.cuisine ? count.get(r.cuisine) || 0 : 0;
     const rarity = cuisineCount ? 1 / Math.sqrt(Math.max(2, cuisineCount)) : 0;
     const age = r.date
       ? Math.max(0, (now - Date.parse(r.date)) / 86400000)

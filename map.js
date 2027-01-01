@@ -103,23 +103,42 @@ export function draw(el, rows, open, origin = DEFAULT_ORIGIN) {
 
   const dots = L.layerGroup().addTo(map);
   const density = L.layerGroup();
+  const densityCanvas = L.canvas({ padding: 0.5 });
   const spread = spreadRows(rows);
 
-  for (const { pos } of spread) {
-    L.circle(pos, {
-      radius: 700,
-      stroke: false,
-      fillColor: "#db421a",
-      fillOpacity: 0.14,
-      interactive: false,
-    }).addTo(density);
+  function renderDensity() {
+    density.clearLayers();
+    if (!map.hasLayer(density)) return;
+    const bounds = map.getBounds().pad(0.1);
+    const visible = spread.filter(({ pos }) => bounds.contains(pos));
+    // Aggregate fine-grained points for large regional views; retain counts via opacity.
+    const bins = new Map();
+    for (const item of visible) {
+      const pt = map.latLngToContainerPoint(item.pos);
+      const key = Math.floor(pt.x / 12) + ":" + Math.floor(pt.y / 12);
+      const bin = bins.get(key) || { pos: item.pos, count: 0 };
+      bin.count++;
+      bins.set(key, bin);
+    }
+    for (const { pos, count } of bins.values())
+      L.circle(pos, {
+        radius: 700,
+        stroke: false,
+        renderer: densityCanvas,
+        fillColor: "#db421a",
+        fillOpacity: Math.min(0.55, 0.12 + Math.log(count) * 0.07),
+        interactive: false,
+      }).addTo(density);
   }
 
   function renderDots() {
     dots.clearLayers();
     const zoom = map.getZoom();
+    const inView = spread.filter(({ pos }) =>
+      map.getBounds().pad(0.15).contains(pos),
+    );
     const groups =
-      zoom >= 14 ? spread.map((s) => [s]) : clusterItems(map, spread);
+      zoom >= 16 ? inView.map((s) => [s]) : clusterItems(map, inView);
     for (const group of groups) {
       if (group.length === 1) {
         const { row: r, pos } = group[0];
@@ -163,7 +182,9 @@ export function draw(el, rows, open, origin = DEFAULT_ORIGIN) {
   }
 
   renderDots();
-  map.on("zoomend", renderDots);
+  map.on("moveend", renderDots);
+  map.on("moveend", renderDensity);
+  map.on("overlayadd", renderDensity);
 
   L.circleMarker([origin.lat, origin.lng], {
     radius: 6,
@@ -187,7 +208,9 @@ export function draw(el, rows, open, origin = DEFAULT_ORIGIN) {
     .addTo(map);
 
   return () => {
-    map.off("zoomend", renderDots);
+    map.off("moveend", renderDots);
+    map.off("moveend", renderDensity);
+    map.off("overlayadd", renderDensity);
     map.remove();
   };
 }
