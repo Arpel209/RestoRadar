@@ -22,6 +22,7 @@ import { index, filter, DEFAULT_ORIGIN } from "./engine";
 import { deals, calendars } from "./special";
 import { addSignals } from "./signals";
 import { mergeDirectory, verifiedRecords, todayToronto } from "./intel.js";
+import { scoreRatings, googleReviewUrl, WEIGHTS, LABELS } from "./ratings.js";
 import { renderIntel } from "./intelligence-ui.js";
 import observations from "./observations.json";
 import notes from "./notes.tsv?raw";
@@ -129,6 +130,7 @@ function persistSaved() {
 
 let agenda = [];
 let rawRows = [];
+let ratingRecords = [];
 let origin = { ...DEFAULT_ORIGIN };
 let s = { ...defaults };
 let page = "Briefing";
@@ -263,7 +265,22 @@ function header() {
 }
 
 function reindex() {
-  rows = addSignals(index(rawRows, Date.now(), origin), observations);
+  const categoryFacts = new Map();
+  for (const x of verifiedRecords(intelligence))
+    if (x.kind === "category" && Array.isArray(x.categories)) {
+      if (!categoryFacts.has(x.id)) categoryFacts.set(x.id, []);
+      categoryFacts.get(x.id).push(x);
+    }
+  const enriched = rawRows.map((r) => ({
+    ...r,
+    categoryEvidence: [r.id, ...(r.aliases || [])].flatMap(
+      (id) => categoryFacts.get(id) || [],
+    ),
+  }));
+  rows = scoreRatings(
+    addSignals(index(enriched, Date.now(), origin), observations),
+    ratingRecords,
+  );
 }
 
 function render() {
@@ -310,24 +327,46 @@ const saveButton = (r) =>
   `<button class="mark ${saved.has(r.id) ? "marked" : ""}" data-save="${esc(r.id)}" aria-label="${saved.has(r.id) ? "Unsave" : "Save"} ${esc(r.name)}">${icon(Bookmark, 19)}</button>`;
 
 function activeMetric() {
-  return page === "Rankings" && s.sort === "Value"
-    ? "Value"
-    : page === "Rankings" && s.sort === "Food"
-      ? "Food"
-      : "Score";
+  return page === "Rankings" ? s.sort : "Radar score";
 }
-
-function score(r) {
+function scoreView(r) {
   const metric = activeMetric();
-  const v = metric === "Value" ? r.value : metric === "Food" ? r.food : r.score;
-  return v
-    ? `<button data-action="method" class="score" title="${metric}: ${v}/100" aria-label="${metric} ${v}, see methodology"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" pathLength="100" stroke-dasharray="${v} 100"/></svg>${v}</button>`
-    : "";
+  if (metric === "Guide") return [r.guideScore, "Guide"];
+  if (metric === "Food") return [r.guideFood, "Guide food"];
+  if (metric === "Value")
+    return r.value != null ? [r.value, "Value"] : [r.guideValue, "Guide value"];
+  if (metric === "Customer") return [r.customerScore, "Customer"];
+  if (metric === "Specialty") return [r.specialty, "Specialty"];
+  if (metric === "Discovery") return [r.discovery, "Discovery"];
+  if (metric === "Consistency") return [r.consistency, "Consistency"];
+  if (r.score != null) return [r.score, "Overall"];
+  if (r.customerScore != null) return [r.customerScore, "Customer"];
+  return [r.guideScore, "Guide"];
+}
+function score(r) {
+  const [v, label] = scoreView(r);
+  return v != null
+    ? `<div class="score-stack"><button data-action="method" class="score" title="${label}: ${v}/100" aria-label="${label} ${v}, see methodology"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" pathLength="100" stroke-dasharray="${v} 100"/></svg>${v}</button><small>${label}</small></div>`
+    : '<span class="rating-missing" title="No review evidence for this listing">Unrated</span>';
+}
+function ratingPanel(r) {
+  return `<div class="rating-panel"><h3>Rating evidence</h3><p><b>${esc(r.ratingStatus)}</b> · ${r.coverage}% overall evidence coverage · ${esc(r.confidence)}</p>
+  ${r.adjustedRating != null ? `<p>Adjusted customer score ${r.customerScore}/100 · ${r.ratingCount.toLocaleString()} reviews (largest source sample)</p>` : "<p>No licensed customer-review aggregate currently available.</p>"}
+  <div class="rating-dimensions">${Object.entries(WEIGHTS)
+    .map(
+      ([key, weight]) =>
+        `<div><span>${LABELS[key]} <small>${weight}%</small></span><div class="rating-track">${r.dimensions[key] != null ? `<i style="width:${r.dimensions[key]}%"></i>` : ""}</div><b>${r.dimensions[key] != null ? Math.round(r.dimensions[key]) : "—"}</b></div>`,
+    )
+    .join("")}</div>
+  ${r.guideScore != null ? `<p>Editorial guide selection: ${r.guideScore}/100 · ${esc(r.award)}. Not a customer rating.</p>` : ""}
+  ${r.ratingSources.map((x) => `<p>${link(x.url, x.provider)} · ${x.rating.toFixed(1)}/5 · ${x.count.toLocaleString()} reviews · ${esc(x.date)}</p>`).join("")}
+  ${link(googleReviewUrl(r), "Check current Google ratings & reviews")}
+  </div>`;
 }
 
 function card(r, i, forceCompact = false) {
   const compact = forceCompact || r.image < 0 || page === "Rankings";
-  return `<article class="${compact ? "compact" : ""}">${page === "Rankings" ? "<strong>" + String(i + 1).padStart(2, "0") + "</strong>" : ""}<div class="pic">${r.image >= 0 ? photo(r.image) : ""}${saveButton(r)}</div><div class="info"><div class="heading"><h2><button data-id="${esc(r.id)}">${esc(r.name)}</button></h2>${score(r)}</div><div class="meta">${esc([r.cuisine, r.price, r.area, r.approx ? "District estimate" : r.km.toFixed(1) + " km"].filter(Boolean).join("   ·   "))}</div>${r.dish ? `<div class="dish">${icon(Utensils, 15)} ${esc(r.dish)}</div>` : ""}</div></article>`;
+  return `<article class="${compact ? "compact" : ""}">${page === "Rankings" ? "<strong>" + (scoreView(r)[0] != null ? String(i + 1).padStart(2, "0") : "—") + "</strong>" : ""}<div class="pic">${r.image >= 0 ? photo(r.image) : ""}${saveButton(r)}</div><div class="info"><div class="heading"><h2><button data-id="${esc(r.id)}">${esc(r.name)}</button></h2>${score(r)}</div><div class="meta">${esc([r.cuisine, r.price, r.area, r.approx ? "District estimate" : r.km.toFixed(1) + " km"].filter(Boolean).join("   ·   "))}</div>${r.dish ? `<div class="dish">${icon(Utensils, 15)} ${esc(r.dish)}</div>` : ""}<div class="card-review">${link(googleReviewUrl(r), "Google reviews")}</div></div></article>`;
 }
 
 function results() {
@@ -349,17 +388,46 @@ function results() {
   if (page === "Deal Radar") return offers(activeDealCol);
   if (page === "Upcoming") return events();
   visible = filter(rows, s).filter((r) =>
-    page === "Saved" ? saved.has(r.id) : page !== "Rankings" || r.score,
+    page === "Saved" ? saved.has(r.id) : true,
   );
-  const sort = { "Radar score": "score", Food: "food", Value: "value" }[s.sort];
+  const sort = [
+    "Radar score",
+    "Customer",
+    "Guide",
+    "Food",
+    "Value",
+    "Specialty",
+    "Discovery",
+    "Consistency",
+  ].includes(s.sort);
+  const rankTier = (r) =>
+    s.sort === "Radar score"
+      ? r.score != null
+        ? 3
+        : r.customerScore != null
+          ? 2
+          : r.guideScore != null
+            ? 1
+            : 0
+      : s.sort === "Value"
+        ? r.value != null
+          ? 2
+          : r.guideValue != null
+            ? 1
+            : 0
+        : scoreView(r)[0] != null
+          ? 1
+          : 0;
   visible.sort(
     (a, b) =>
       (sort
-        ? b[sort] - a[sort]
+        ? rankTier(b) - rankTier(a) ||
+          (scoreView(b)[0] ?? -1) - (scoreView(a)[0] ?? -1)
         : s.sort === "Nearest"
           ? a.km - b.km
           : priority(a) - priority(b)) ||
-      b.score - a.score ||
+      (b.score ?? b.customerScore ?? b.guideScore ?? -1) -
+        (a.score ?? a.customerScore ?? a.guideScore ?? -1) ||
       a.name.localeCompare(b.name),
   );
   const picks = [
@@ -385,7 +453,19 @@ function results() {
     bodyHtml =
       '<div id="map"></div><p>District estimates are approximate. Use Directions in the profile for the street address. Click a cluster to zoom in.</p>';
   } else if (page === "Rankings") {
-    bodyHtml = `<div class="rows">${shown.map((r, i) => card(r, i, true)).join("")}</div>`;
+    const cohorts = new Map();
+    for (const r of shown) {
+      const [v, label] = scoreView(r);
+      const key = v == null ? "Unrated directory listings" : label + " scores";
+      if (!cohorts.has(key)) cohorts.set(key, []);
+      cohorts.get(key).push(r);
+    }
+    bodyHtml = [...cohorts]
+      .map(
+        ([k, group]) =>
+          `<h3 class="section-label">${esc(k)}</h3><div class="rows">${group.map((r, i) => card(r, i, true)).join("")}</div>`,
+      )
+      .join("");
   } else {
     const featured = shown.filter((r) => r.image >= 0);
     const plain = shown.filter((r) => r.image < 0);
@@ -398,9 +478,9 @@ function results() {
         : "");
   }
 
-  content.innerHTML = `<div class="tabs"><div role="tablist" aria-label="Curated picks">${picks.map((p) => `<button role="tab" aria-selected="${s.pick === p}" class="${selected(s.pick, p)}" data-pick="${p}">${p}</button>`).join("")}</div><div class="sort">${icon(ArrowDownUp, 16)}${options("sort", "", page === "Rankings" ? ["Radar score", "Food", "Value"] : ["Featured", "Radar score", "Nearest"])}</div></div>
- ${s.pick === "Rare finds" ? "<p>Documented dishes from cuisines with four or fewer listings in this guide.</p>" : s.pick === "Best value" ? "<p>Historical Michelin Bib Gourmand selections.</p>" : ""}
- ${hasFilters || page === "Rankings" ? `<div class="result-bar">${hasFilters ? `<p>${visible.length} matches · <button data-action="reset">Clear filters ×</button></p>` : `<p>${visible.length} ranked venues</p>`}${page === "Rankings" ? `<span class="metric-note">Showing ${metric === "Score" ? "Radar" : metric} score (0–100)</span>` : ""}</div>` : ""}
+  content.innerHTML = `<div class="tabs"><div role="tablist" aria-label="Curated picks">${picks.map((p) => `<button role="tab" aria-selected="${s.pick === p}" class="${selected(s.pick, p)}" data-pick="${p}">${p}</button>`).join("")}</div><div class="sort">${icon(ArrowDownUp, 16)}${options("sort", "", page === "Rankings" ? ["Radar score", "Customer", "Guide", "Food", "Value", "Specialty", "Discovery", "Consistency"] : ["Featured", "Radar score", "Nearest"])}</div></div>
+ ${s.pick === "Rare finds" ? "<p>Documented dishes from cuisines with four or fewer listings in this guide.</p>" : s.pick === "Best value" ? "<p>Documented value evidence and historical Bib Gourmand selections.</p>" : ""}
+ ${hasFilters || page === "Rankings" ? `<div class="result-bar">${hasFilters ? `<p>${visible.length} matches · <button data-action="reset">Clear filters ×</button></p>` : `<p>${visible.length.toLocaleString()} listings · ${visible.filter((r) => r.customerScore != null).length} customer-rated · ${visible.filter((r) => r.guideScore != null).length} guide-rated</p>`}${page === "Rankings" ? `<span class="metric-note">Sorted by ${esc(metric)} · score types labelled</span>` : ""}</div>` : ""}
  ${bodyHtml}${!map && visible.length > limit ? `<button class="more" data-action="more">Show more · ${visible.length - limit} remaining</button>` : ""}`;
 
   if ($("#map"))
@@ -424,6 +504,7 @@ function profile(r) {
     `${r.image >= 0 ? photo(r.image) : ""}<div class="panel"><div class="heading"><h2>${esc(r.name)}</h2>${score(r)}</div>
  <p>${esc([r.cuisine, r.price, r.area].filter(Boolean).join(" · "))}</p>
  ${r.dish ? `<h3>What to look for</h3><b>${esc(r.dish)}</b><p>${esc(r.note)} Check the current menu for availability.</p>` : ""}
+ ${ratingPanel(r)}
  <h3>Plan a visit</h3>${esc(r.address)} · ${r.approx ? "District estimate only" : `${r.km.toFixed(1)} km from ${esc(origin.name)}`}
  ${r.features.length ? `<p>${esc(r.features.join(" · "))}</p>` : ""}
  ${r.hours ? `<p>Mapped hours (unverified): ${esc(r.hours)}</p>` : ""}
@@ -439,7 +520,7 @@ function profile(r) {
    )
    .join("")}
  ${r.evidence.latest.length ? `<p>${r.gem ? "Hidden gem candidate · " : ""}${esc(r.evidence.trend)} · ${r.evidence.count} recent reviews ${r.evidence.conflict ? "· Sources disagree" : ""}</p>${r.evidence.latest.map((o) => link(o.url, o.date + " · " + o.count + " reviews")).join("")}` : ""}${link(r.url, r.award ? "Michelin Guide · " + r.award : r.source === "OpenStreetMap" ? "OpenStreetMap listing" : "Mentioned in local event")}
- <p>${r.award ? `Historical listing · ${r.date ? "Review dated " + esc(r.date) : "Review date unavailable"} · Imported ${esc(imported)}. ${r.date && !r.flags.length ? "Moderate" : "Low"} confidence in historical details. ${esc(r.flags.join(", "))}` : r.source === "OpenStreetMap" ? "Unrated · OpenStreetMap community listing · Import " + esc(directoryDate) + ". " : "Low confidence · Listed event date " + esc(r.date) + " · Unrated (discovered via local event listing)."} Current service unconfirmed.</p>
+ <p>${r.award ? `Historical listing · ${r.date ? "Review dated " + esc(r.date) : "Review date unavailable"} · Imported ${esc(imported)}. ${r.date && !r.flags.length ? "Moderate" : "Low"} confidence in historical details. ${esc(r.flags.join(", "))}` : r.source === "OpenStreetMap" ? "OpenStreetMap community listing · Import " + esc(directoryDate) + ". " : "Low confidence · Listed event date " + esc(r.date) + " · Unrated (discovered via local event listing)."} Current service unconfirmed.</p>
  <button data-action="method">How we score ↗</button><p>Images are AI illustrations.</p></div>`,
     r.name,
   );
@@ -447,11 +528,16 @@ function profile(r) {
 
 function method() {
   modal(
-    `<div class="panel"><h2>Inside the Radar</h2><p>Scores out of 100 compare historical evidence, not current customer satisfaction.</p>
- <h3>Food · 78%</h3>Michelin selections start at 77, Bib Gourmand at 85, 1 Star at 94, 2 Stars at 97, and 3 Stars at 100. These are editorial weights, not Michelin ratings.
- <h3>Value · 17%</h3>Food plus 12, less 8 per dollar sign above $, with a 10-point Bib Gourmand bonus, capped at 100. Price tiers describe the venue, not a particular dish.
- <h3>Rarity · 5%</h3>5 divided by the square root of the number of listings in the cuisine (minimum denominator 2). Rarity acts as a gentle discovery tiebreaker rather than dominating tier order.
- <h3>Confidence</h3>One professional review source per venue. We shrink the weighted result toward 70, retaining 75% plus up to 25% that decays exponentially with review age (730-day time constant, zero extra if undated). Conflicts halve that weight. Two exports of the same guide do not count as independent reviews. We withhold popularity and quality trends without independent observations. Where available, recent review samples adjust food by up to 60%, weighted by source credibility, count divided by count plus 25, and 120-day exponential decay. A spread above 15 halves the adjustment. The composite receives 78% of the food adjustment.
+    `<div class="panel"><h2>Inside the Radar</h2><p>Universal, evidence-led scores. Customer satisfaction takes priority over professional prestige; no personal taste weighting.</p>
+ <div class="rating-dimensions">${Object.entries(WEIGHTS)
+   .map(
+     ([k, w]) =>
+       `<div><span>${LABELS[k]}</span><div class="rating-track"><i style="width:${w}%"></i></div><b>${w}%</b></div>`,
+   )
+   .join("")}</div>
+ <h3>Customer satisfaction</h3><p>Licensed or first-party review aggregates are adjusted for review volume, source reliability and age. The score uses a 30-review prior at the local cuisine mean (at least 10 other supported venues), otherwise 4.0/5. Latest observation per publisher; each contribution is capped at 500 reviews and decays over 365 days. Review counts are not combined across overlapping sources.</p>
+ <h3>Completeness & confidence</h3><p>Each dimension requires source-supported evidence. The six weights total 100%; the overall score appears only when all six dimensions are present. Otherwise we show the customer-only rating or a separately labelled editorial guide indicator. Conflicting sources are flagged; absence of ratings does not mean poor quality. Current Google ratings can be checked directly by following the review link. No Google ratings are stored or bulk scraped.</p>
+ <h3>Other dimensions</h3><p>Value compares satisfaction against documented prices; specialty measures repeated praise for identifiable dishes; consistency requires comparable review evidence; discovery measures documented unusual dishes and ingredients; service reflects service and atmosphere. A cuisine tag, menu wording, or price tier alone is not a customer evaluation. Old guide selections are provisional editorial evidence only.</p>
  <h3>Sources</h3><div class="links">${link("https://www.openstreetmap.org/copyright", "OpenStreetMap contributors · ODbL")}${link("https://github.com/AlbertFranquet/michelin-map", "Guide archive")}${link("https://github.com/abobabo91/michelin-map", "Date cross-check")}${link("https://github.com/petedilworth/happy-hour-toronto", "Deal archive")}${link("https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/blob/HEAD/events.json", "Events & local venues")}</div><p>Featured is a curated order. Distances are straight-line from the selected origin (default Port Credit). Images are AI illustrations of cuisines.</p></div>`,
     "Sources & scoring",
   );
@@ -702,9 +788,17 @@ document.onclick = (e) => {
 
 async function boot() {
   readUrl();
-  const [guide, local, events, directory, intel, archive] = await Promise.all(
-    ["guide", "local", "events", "directory", "intelligence", "history"].map(
-      async (n) => {
+  const [guide, local, events, directory, intel, archive, ratingData] =
+    await Promise.all(
+      [
+        "guide",
+        "local",
+        "events",
+        "directory",
+        "intelligence",
+        "history",
+        "ratings",
+      ].map(async (n) => {
         const compressed = ["directory", "history"].includes(n);
         const res = await fetch("./" + n + ".json" + (compressed ? ".gz" : ""));
         if (!res.ok) throw Error("Failed to load " + n);
@@ -717,13 +811,13 @@ async function boot() {
             .stream()
             .pipeThrough(new DecompressionStream("gzip")),
         ).json();
-      },
-    ),
-  );
+      }),
+    );
   agenda = events;
   imported = guide.imported;
   directoryDate = directory.imported;
   intelligence = intel.records;
+  ratingRecords = Array.isArray(ratingData.records) ? ratingData.records : [];
   historyData = archive;
   rawRows = mergeDirectory([...guide.rows, ...local], directory.rows);
   reindex();
