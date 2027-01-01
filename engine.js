@@ -76,9 +76,23 @@ export function index(rows, now = Date.now(), origin = DEFAULT_ORIGIN) {
       features,
       km,
       score,
+      guideScore: score,
+      guideFood: food,
+      guideValue: value,
       food,
       value,
       rare: Boolean(cuisineCount && cuisineCount <= 4),
+      categoryText: clean(
+        [
+          r.name,
+          r.cuisine,
+          ...(r.cuisines || []),
+          r.dish,
+          r.note,
+          ...features,
+        ].join(" "),
+      ),
+      cuisineText: clean([r.cuisine, ...(r.cuisines || [])].join(" ")),
       search: clean(
         [
           r.name,
@@ -88,6 +102,8 @@ export function index(rows, now = Date.now(), origin = DEFAULT_ORIGIN) {
           r.address,
           r.city,
           r.cuisine,
+          r.category,
+          ...(r.cuisines || []),
           ...features,
         ].join(" "),
       ),
@@ -111,7 +127,7 @@ export function filter(rows, s) {
         : s.pick === "Trends"
           ? r.evidence?.trend
           : s.pick === "Best value"
-            ? r.award === "Bib Gourmand"
+            ? r.value != null || r.award === "Bib Gourmand"
             : s.pick === "Rare finds"
               ? r.rare && r.dish
               : s.pick === "Signature dishes"

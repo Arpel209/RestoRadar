@@ -10,6 +10,8 @@ import {
   todayToronto,
 } from "./intel.js";
 import { clean } from "./engine.js";
+import { groups, classifyRankings } from "./rankings.js";
+import { googleReviewUrl, LABELS } from "./ratings.js";
 const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
 const link = (url, label) =>
@@ -23,7 +25,7 @@ const name = (r) =>
   `<button class="intel-name" data-id="${esc(r.id)}">${esc(r.name)}</button>`;
 const empty = (t) => `<p class="intel-empty">${esc(t)}</p>`;
 const row = (r, detail = "") =>
-  `<div class="intel-row"><div>${name(r)}<p>${esc([r.area, r.cuisine, r.price, r.km.toFixed(1) + " km"].filter(Boolean).join(" · "))}</p>${detail ? `<p>${esc(detail)}</p>` : ""}</div>${r.score != null ? `<b class="intel-score">${r.score}</b>` : ""}</div>`;
+  `<div class="intel-row"><div>${name(r)}<p>${esc([r.area, r.cuisine, r.price, r.km.toFixed(1) + " km"].filter(Boolean).join(" · "))}</p>${detail ? `<p>${esc(detail)}</p>` : ""}</div>${r.score != null ? `<b class="intel-score">${r.score}<small>Overall</small></b>` : r.customerScore != null ? `<b class="intel-score">${r.customerScore}<small>Customer</small></b>` : r.guideScore != null ? `<b class="intel-score guide-badge">${r.guideScore}<small>Guide</small></b>` : `<span class="intel-unrated">Unrated</span>`}</div>`;
 const list = (rows, msg, detail) =>
   rows.length ? rows.map((r) => row(r, detail?.(r))).join("") : empty(msg);
 const section = (heading, body, sub = "") =>
@@ -51,7 +53,8 @@ const prompts = [
   "Rare discoveries I've never tried",
   "Best brunch in Mississauga",
   "Worth the drive",
-  "Best steak",
+  "Best omakase",
+  "Best smokehouse",
   "Date night",
 ];
 const typeLabels = {
@@ -100,7 +103,7 @@ export function renderIntel(page, el, state) {
     (r) => r.evidence?.trend === "Declining" || r.evidence?.conflict,
   );
   const note =
-    "Guide scores use historical editorial evidence. Unrated directory listings are not ranked.";
+    "Customer scores use sourced reviews; guide selections are separate editorial evidence. Unrated directory matches are not recommendations.";
   const leadList = (kind) => {
     const matching = facts
       .filter((x) => x.kind === kind)
@@ -115,7 +118,8 @@ export function renderIntel(page, el, state) {
     el.innerHTML = `<div class="intel-edition">PORT CREDIT & GTA · ${date(todayToronto())}<span>Guide: ${date(imported)} · Directory: ${date(directoryDate)}</span></div>
       <div class="intel-kpis">${[
         [scoped.length, "Mapped listings"],
-        [cov.scored, "Scored selections"],
+        [cov.customerRated, "Customer-rated"],
+        [cov.guideRated, "Guide-rated"],
         [dishes.length, "Documented dishes"],
         [active.length, "Dated offer leads"],
         [datedOpen.length, "Opening leads"],
@@ -125,7 +129,7 @@ export function renderIntel(page, el, state) {
             `<div><strong>${n.toLocaleString()}</strong><span>${t}</span></div>`,
         )
         .join("")}</div>
-      <div class="intel-grid"><div class="intel-feature">${section("The dining opportunity", list(top, "No scored options.", (r) => r.award + " · Value " + r.value + "/100") + btn("Rankings", "Full rankings"), "Historical quality and relative price tiers")}</div>
+      <div class="intel-grid"><div class="intel-feature">${section("The dining opportunity", list(top, "No scored options.", (r) => (r.value != null ? "Value " + r.value + "/100" : r.award + " · guide value " + r.guideValue + "/100")) + btn("Rankings", "Full rankings"), "Customer value evidence or editorial guide picks, clearly labelled")}</div>
       ${section("Something new to try", list(rare, "No rare dish annotations.", detail) + btn("Dish Atlas", "Explore the atlas"), "Rare within the current dataset")}
       ${section("Rising stars", list(rising, "No corroborated positive trends yet.", (r) => r.evidence.trend) + btn("Signals", "View signals"))}
       ${section("Hidden gems", list(gems, "No candidates meet the independent evidence threshold yet.") + btn("Signals", "View signals"))}
@@ -251,20 +255,102 @@ export function renderIntel(page, el, state) {
       }
     };
   } else if (page === "Power Lists") {
-    el.innerHTML = `<p class="intel-sub">${note} Category matches are based on recorded cuisine, features or dish descriptions.</p><div class="intel-grid">${Object.keys(
-      categories,
-    )
-      .map((k) =>
-        section(
-          k,
-          list(
-            powerRank(scoped, k).slice(0, 5),
-            "No sufficiently scored candidates.",
-            detail,
-          ),
-        ),
+    const all = groups.flatMap((g) => g.lists.map(([name]) => name));
+    const cache = new Map(all.map((k) => [k, classifyRankings(scoped, k)]));
+    const scoreLabel = (m) =>
+      ({
+        score: "Overall",
+        customerScore: "Customer",
+        value: "Value",
+        specialty: "Specialty",
+        discovery: "Discovery",
+        consistency: "Consistency",
+      })[m] || m;
+    const rankRow = (r, metric, position, category) =>
+      `<div class="power-row"><span class="power-rank">${position != null ? String(position + 1).padStart(2, "0") : "·"}</span><div class="power-place">${name(r)}<p>${esc([r.cuisine, r.area || r.city, r.price, r.km.toFixed(1) + " km"].filter(Boolean).join(" · "))}</p>${r.dish ? `<p class="power-dish">${esc(r.dish)}</p>` : ""}${link(googleReviewUrl(r), "Google reviews")}${(
+        r.categoryEvidence || []
       )
-      .join("")}</div>`;
+        .filter((x) => x.categories.includes(category))
+        .map((x) => " · " + link(x.url, "Format source"))
+        .join(
+          "",
+        )}</div>${metric && r[metric] != null ? `<b class="power-score">${r[metric]}<small>${metric.startsWith("guide") ? "Guide" : scoreLabel(metric)}</small></b>` : '<span class="intel-unrated">Unrated</span>'}</div>`;
+    let activeGroup = "All",
+      query = "",
+      expanded = new Set();
+    el.innerHTML = `<div class="power-intro"><div><strong>${all.length} dining categories</strong><p>Choose a style or experience. Each list separates sourced rankings from editorial picks and unrated matches.</p></div><button data-action="method" class="intel-link">Scoring methodology ↗</button></div>
+    <div class="power-toolbar"><label class="power-search"><span>Find a category</span><input id="power-search" placeholder="Omakase, smokehouse, dim sum…" type="search"></label><div class="power-tabs" role="group" aria-label="Ranking sections">${["All", ...groups.map((g) => g.name)].map((n) => `<button data-group="${esc(n)}" aria-pressed="${activeGroup === n}">${esc(n)}</button>`).join("")}</div></div><div id="power-results"></div>`;
+    const card = (k) => {
+      const { def, ranked, customers, guides, unrated, total } = cache.get(k);
+      const full = expanded.has(k),
+        cap = full ? 15 : 3;
+      const cluster = (title, items, metric, limit = cap) =>
+        items.length
+          ? `<div class="power-cluster"><h4>${title} <span>${items.length}</span></h4>${items
+              .slice(0, limit)
+              .map((r, i) => rankRow(r, metric, metric ? i : null, k))
+              .join("")}</div>`
+          : "";
+      const guideMetric = def.metric === "value" ? "guideValue" : "guideScore";
+      const body =
+        cluster(scoreLabel(def.metric) + " rankings", ranked, def.metric) +
+        cluster("Customer-rated picks", customers, "customerScore") +
+        cluster("Editorial guide picks", guides, guideMetric) +
+        cluster(
+          "Directory leads · unranked",
+          unrated,
+          null,
+          full
+            ? 15
+            : !ranked.length && !customers.length && !guides.length
+              ? 3
+              : 2,
+        );
+      return `<article class="power-card"><div class="power-card-head"><h3>${esc(k)}</h3><span>${total.toLocaleString()} matches</span></div>${body || empty("No documented matches yet.")}${total > 3 ? `<button class="power-expand" data-expand="${esc(k)}" aria-expanded="${full}">${full ? "Show compact list" : "Show more candidates"} ${full ? "−" : "+"}</button>` : ""}</article>`;
+    };
+    const draw = () => {
+      const q = clean(query);
+      const selection = groups
+        .filter((g) => activeGroup === "All" || g.name === activeGroup)
+        .map((g) => ({
+          ...g,
+          lists: g.lists.filter(
+            ([k]) => !q || clean(k + " " + g.name).includes(q),
+          ),
+        }))
+        .filter((g) => g.lists.length);
+      el.querySelector("#power-results").innerHTML =
+        selection
+          .map(
+            (g) =>
+              `<section class="power-section"><div class="power-section-heading"><h2>${esc(g.name)}</h2><p>${esc(g.description)}</p></div><div class="power-grid">${g.lists.map(([k]) => card(k)).join("")}</div></section>`,
+          )
+          .join("") || empty("No matching categories. Try a broader search.");
+    };
+    el.querySelector("#power-search").oninput = (e) => {
+      query = e.target.value;
+      draw();
+    };
+    el.querySelector(".power-tabs").onclick = (e) => {
+      const b = e.target.closest("[data-group]");
+      if (!b) return;
+      activeGroup = b.dataset.group;
+      el.querySelectorAll("[data-group]").forEach((x) =>
+        x.setAttribute("aria-pressed", x.dataset.group === activeGroup),
+      );
+      draw();
+    };
+    el.querySelector("#power-results").onclick = (e) => {
+      const b = e.target.closest("[data-expand]");
+      if (!b) return;
+      const k = b.dataset.expand;
+      expanded.has(k) ? expanded.delete(k) : expanded.add(k);
+      draw();
+      [...el.querySelectorAll("[data-expand]")]
+        .find((x) => x.dataset.expand === k)
+        ?.focus();
+    };
+    draw();
   } else if (page === "Signals") {
     const editions = history.editions || [];
     const latest = editions.at(-1),

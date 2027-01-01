@@ -1,3 +1,148 @@
 {
-  "records": []
+  "records": [
+    {
+      "kind": "category",
+      "id": "alo",
+      "title": "Documented dining format",
+      "categories": [
+        "Tasting menus",
+        "Chef's counter"
+      ],
+      "date": "2027-01-01",
+      "url": "https://alorestaurant.com/reservations/",
+      "note": "Alo offers multicourse tasting menus and a kitchen counter."
+    },
+    {
+      "kind": "category",
+      "id": "shoushin",
+      "title": "Documented dining format",
+      "categories": [
+        "Omakase",
+        "Sushi"
+      ],
+      "date": "2027-01-01",
+      "url": "https://guide.michelin.com/ca/en/ontario/toronto/restaurant/shoushin",
+      "note": "Edomae sushi omakase with seasonal seafood."
+    },
+    {
+      "kind": "category",
+      "id": "sushi-masaki-saito",
+      "title": "Documented dining format",
+      "categories": [
+        "Omakase",
+        "Sushi",
+        "Rare ingredients"
+      ],
+      "date": "2027-01-01",
+      "url": "https://guide.michelin.com/ca/en/ontario/toronto/restaurant/Sushi-Masaki-Saito",
+      "note": "Traditional sushi omakase; premium Japanese seafood and ingredients described by the guide."
+    },
+    {
+      "kind": "category",
+      "id": "okeya-kyujiro-toronto",
+      "title": "Documented dining format",
+      "categories": [
+        "Omakase",
+        "Sushi",
+        "Tasting menus"
+      ],
+      "date": "2027-01-01",
+      "url": "https://okeya.ca/toronto-reservation/",
+      "note": "Multicourse theatrical omakase, including lunch and dinner formats."
+    },
+    {
+      "kind": "category",
+      "id": "osm-node-7578540542",
+      "title": "Documented dining format",
+      "categories": [
+        "Omakase",
+        "Sushi",
+        "Tasting menus"
+      ],
+      "date": "2027-01-01",
+      "url": "https://kaitosushi.ca/",
+      "note": "Twelve-course sushi counter omakase."
+    },
+    {
+      "kind": "category",
+      "id": "danico",
+      "title": "Documented dining format",
+      "categories": [
+        "Tasting menus"
+      ],
+      "date": "2027-01-01",
+      "url": "https://www.opentable.ca/r/danico-toronto",
+      "note": "Signature tasting menu published on the reservation listing."
+    },
+    {
+      "kind": "category",
+      "id": "edulis",
+      "title": "Documented dining format",
+      "categories": [
+        "Tasting menus",
+        "Seafood",
+        "Rare ingredients"
+      ],
+      "date": "2027-01-01",
+      "url": "https://www.edulisrestaurant.com/",
+      "note": "Seasonally changing menus featuring seafood and wild mushrooms."
+    },
+    {
+      "kind": "category",
+      "id": "actinolite",
+      "title": "Documented dining format",
+      "categories": [
+        "Tasting menus"
+      ],
+      "date": "2027-01-01",
+      "url": "https://www.actinoliterestaurant.com/",
+      "note": "Seasonal set menu and optional sharing plates."
+    },
+    {
+      "kind": "category",
+      "id": "osm-node-12849848681",
+      "title": "Documented dining format",
+      "categories": [
+        "Tasting menus",
+        "Sushi",
+        "Kaiseki & kappo"
+      ],
+      "date": "2027-01-01",
+      "url": "https://mikutoronto.com/tasting-menu",
+      "note": "Kaiseki-inspired Aburi tasting menu."
+    },
+    {
+      "kind": "category",
+      "id": "cherry-st-bar-b-que",
+      "title": "Documented dining format",
+      "categories": [
+        "Smokehouse & BBQ"
+      ],
+      "date": "2027-01-01",
+      "url": "https://www.cherrystbbq.com/",
+      "note": "Pit-smoked meats prepared using oak fires."
+    },
+    {
+      "kind": "category",
+      "id": "osm-node-803223221",
+      "title": "Documented dining format",
+      "categories": [
+        "Smokehouse & BBQ"
+      ],
+      "date": "2027-01-01",
+      "url": "https://www.smoquenbones.com/",
+      "note": "Southern-style smoked meats at the Queen Street location."
+    },
+    {
+      "kind": "category",
+      "id": "osm-node-11800690264",
+      "title": "Documented dining format",
+      "categories": [
+        "Smokehouse & BBQ"
+      ],
+      "date": "2027-01-01",
+      "url": "https://www.smoquenbones.com/",
+      "note": "Southern-style smokehouse, Baldwin Street location."
+    }
+  ]
 }

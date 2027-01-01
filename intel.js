@@ -10,12 +10,12 @@ const validDate = (date) =>
 export function mergeDirectory(rows, directory) {
   const byName = new Map();
   const key = (name) => clean(name).replace(/[^a-z0-9]/g, "");
-  for (const row of rows) {
+  const result = rows.map((r) => ({ ...r, aliases: [...(r.aliases || [])] }));
+  for (const row of result) {
     const name = key(row.name);
     byName.set(name, [...(byName.get(name) || []), row]);
   }
-  const result = [...rows];
-  for (const row of directory) {
+  for (let row of directory) {
     if (
       !row.id ||
       !row.name ||
@@ -25,12 +25,17 @@ export function mergeDirectory(rows, directory) {
     )
       continue;
     const name = key(row.name);
-    if (
-      (byName.get(name) || []).some(
-        (x) => distanceKm(x.lat, x.lng, row.lat, row.lng) < 0.25,
-      )
-    )
+    const match = (byName.get(name) || []).find(
+      (x) => distanceKm(x.lat, x.lng, row.lat, row.lng) < 0.25,
+    );
+    if (match) {
+      if (row.id !== match.id && !match.aliases?.includes(row.id)) {
+        match.aliases ??= [];
+        match.aliases.push(row.id);
+      }
       continue;
+    }
+    row = { ...row, aliases: [...(row.aliases || [])] };
     result.push(row);
     byName.set(name, [...(byName.get(name) || []), row]);
   }
@@ -53,29 +58,11 @@ export function atlas(rows) {
     );
 }
 
-export const categories = {
-  "Best overall": (r) => r.score != null,
-  "Best value": (r) => r.value != null,
-  Brunch: (r) => r.features.includes("Brunch"),
-  Steak: (r) => /steak|beef|wagyu/.test(r.search || ""),
-  Seafood: (r) => /seafood|lobster|oyster|crab|fish/.test(r.search || ""),
-  "Tasting menus": (r) => /tasting menu|kaiseki|omakase/.test(r.search || ""),
-  "Date night": (r) => r.price?.length >= 3 && r.score != null,
-  Dessert: (r) =>
-    /dessert|pastry|ice cream|chocolate|bakery/.test(r.search || ""),
-  Affordable: (r) => r.price && r.price.length <= 2,
-  "Worth the drive": (r) => r.km >= 15 && r.score != null,
-  "Rare discoveries": (r) => !!r.dish && r.rare,
-};
-
+export { categories } from "./rankings.js";
+import { categories, classifyRankings } from "./rankings.js";
 export function powerRank(rows, category) {
-  const metric = ["Best value", "Affordable"].includes(category)
-    ? "value"
-    : "score";
-  return rows
-    .filter(categories[category] || categories["Best overall"])
-    .filter((r) => Number.isFinite(r[metric]))
-    .sort((a, b) => b[metric] - a[metric] || a.km - b.km);
+  const result = classifyRankings(rows, category);
+  return [...result.ranked, ...result.customers, ...result.guides];
 }
 
 export function verifiedRecords(records, now = todayToronto()) {
@@ -202,6 +189,8 @@ export function coverage(rows) {
     cities: group("city"),
     cuisines: group("cuisine"),
     scored: rows.filter((r) => r.score != null).length,
+    customerRated: rows.filter((r) => r.customerScore != null).length,
+    guideRated: rows.filter((r) => r.guideScore != null).length,
     dishes: rows.filter((r) => r.dish).length,
   };
 }

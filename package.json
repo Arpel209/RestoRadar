@@ -20,6 +20,7 @@
     "refresh": "python3 refresh.py && python3 listings.py",
     "smoke": "node smoke.mjs",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "ratings:import": "node import-ratings.mjs"
   }
 }

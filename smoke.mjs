@@ -41,6 +41,17 @@ try {
     await p.click("[data-page=Rankings]");
     await p.selectOption("[data-key=sort]", "Value");
     assert((await p.locator(".compact").count()) > 0);
+    await p.click('[data-page="Power Lists"]');
+    await p.fill("#power-search", "omakase");
+    assert.match(await p.innerText("#power-results"), /Omakase/);
+    assert.equal(await p.locator(".power-card").count(), 1);
+    await p.fill("#power-search", "smokehouse");
+    assert.match(await p.innerText("#power-results"), /Smokehouse/);
+    assert(
+      await p.evaluate(
+        () => document.documentElement.scrollWidth === innerWidth,
+      ),
+    );
     await p.click('[data-page="Deal Radar"]');
     await p.click('[data-col="5"]');
     await p.click("[data-page=Upcoming]");
