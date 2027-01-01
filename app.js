@@ -23,6 +23,7 @@ import { deals, calendars } from "./special";
 import { addSignals } from "./signals";
 import { mergeDirectory, verifiedRecords, todayToronto } from "./intel.js";
 import { scoreRatings, googleReviewUrl, WEIGHTS, LABELS } from "./ratings.js";
+import { mergeCivic, applyMunicipalities } from "./civic.js";
 import { renderIntel } from "./intelligence-ui.js";
 import observations from "./observations.json";
 import notes from "./notes.tsv?raw";
@@ -48,7 +49,6 @@ const pages = [
   "Briefing",
   "Discover",
   "Rankings",
-  "Power Lists",
   "Dish Atlas",
   "Deal Radar",
   "Upcoming",
@@ -58,7 +58,7 @@ const pages = [
 ];
 const intelligencePages = [
   "Briefing",
-  "Power Lists",
+  "Rankings",
   "Dish Atlas",
   "Signals",
   "Market",
@@ -66,7 +66,6 @@ const intelligencePages = [
 ];
 const pageSlugs = {
   Briefing: "briefing",
-  "Power Lists": "power-lists",
   "Dish Atlas": "atlas",
   Signals: "signals",
   Market: "market",
@@ -77,9 +76,7 @@ const pageSlugs = {
   Upcoming: "upcoming",
   Saved: "saved",
 };
-const slugToPage = Object.fromEntries(
-  Object.entries(pageSlugs).map(([k, v]) => [v, k]),
-);
+const slugToPage = {...Object.fromEntries(Object.entries(pageSlugs).map(([k,v])=>[v,k])),"power-lists":"Rankings"};
 
 const ORIGINS = [
   DEFAULT_ORIGIN,
@@ -131,6 +128,9 @@ function persistSaved() {
 let agenda = [];
 let rawRows = [];
 let ratingRecords = [];
+let civicData = {rows:[],stats:{}};
+let municipalData = {cities:{}};
+let websiteData = {records:[]};
 let origin = { ...DEFAULT_ORIGIN };
 let s = { ...defaults };
 let page = "Briefing";
@@ -179,7 +179,7 @@ function syncUrl() {
   ]) {
     if (s[key] !== defaults[key]) params.set(key, s[key]);
   }
-  const defaultSort = page === "Rankings" ? "Radar score" : "Featured";
+  const defaultSort = "Featured";
   if (s.sort !== defaultSort) params.set("sort", s.sort);
   if (map) params.set("view", "map");
   if (activeProfileId) params.set("id", activeProfileId);
@@ -194,7 +194,7 @@ function readUrl() {
   const params = new URLSearchParams(location.search);
   const p = params.get("page");
   if (p && slugToPage[p]) page = slugToPage[p];
-  s.sort = page === "Rankings" ? "Radar score" : "Featured";
+  s.sort = "Featured";
   const r = Number(params.get("radius"));
   if ([10, 15, 20, 25, 30, 40].includes(r)) s.radius = r;
   for (const key of [
@@ -265,22 +265,21 @@ function header() {
 }
 
 function reindex() {
-  const categoryFacts = new Map();
-  for (const x of verifiedRecords(intelligence))
-    if (x.kind === "category" && Array.isArray(x.categories)) {
-      if (!categoryFacts.has(x.id)) categoryFacts.set(x.id, []);
-      categoryFacts.get(x.id).push(x);
-    }
-  const enriched = rawRows.map((r) => ({
-    ...r,
-    categoryEvidence: [r.id, ...(r.aliases || [])].flatMap(
-      (id) => categoryFacts.get(id) || [],
-    ),
-  }));
-  rows = scoreRatings(
-    addSignals(index(enriched, Date.now(), origin), observations),
-    ratingRecords,
-  );
+  const categoryFacts=new Map();
+  for(const x of verifiedRecords(intelligence))if(x.kind==="category"&&Array.isArray(x.categories)){
+    if(!categoryFacts.has(x.id))categoryFacts.set(x.id,[]);categoryFacts.get(x.id).push(x);
+  }
+  const webById=new Map((websiteData.records||[]).map(x=>[x.id,x]));
+  const enriched=rawRows.map(r=>{
+    const ids=[r.id,...(r.aliases||[])];
+    const web=ids.map(id=>webById.get(id)).filter(Boolean).sort((a,b)=>b.date.localeCompare(a.date))[0];
+    return {...r,websiteEvidence:web,
+      cuisine:r.cuisine||(web?.branchVerified?web.cuisines?.[0]:""),
+      price:r.price||(web?.branchVerified?web.price:""),
+      site:r.site||(web?.source||""),
+      categoryEvidence:ids.flatMap(id=>categoryFacts.get(id)||[])};
+  });
+  rows = scoreRatings(addSignals(index(enriched, Date.now(), origin), observations),ratingRecords);
 }
 
 function render() {
@@ -289,7 +288,7 @@ function render() {
     page,
   );
   $("#intro").innerHTML =
-    `<div class="title"><h1>${{ Briefing: "Your dining <em>briefing</em>", "Power Lists": "Dining <em>power lists</em>", "Dish Atlas": "The culinary <em>atlas</em>", Signals: "Restaurant <em>signals</em>", Market: "Culinary <em>market</em>", Oracle: "The culinary <em>oracle</em>", Discover: "Discover <em>restaurants</em>", Rankings: "Restaurant <em>rankings</em>", Saved: "Saved <em>places</em>", Upcoming: "Upcoming <em>events</em>", "Deal Radar": "Deal <em>radar</em>" }[page]}<b>.</b></h1>${regular || intelligencePages.includes(page) ? `<button data-action="radius" class="location">${icon(MapPin, 19)}${esc(origin.name)} <span>·</span> ${s.radius} km ${icon(ChevronDown, 16)}</button>` : ""}</div>`;
+    `<div class="title"><h1>${{ Briefing: "Your dining <em>briefing</em>", "Dish Atlas": "The culinary <em>atlas</em>", Signals: "Restaurant <em>signals</em>", Market: "Culinary <em>market</em>", Oracle: "The culinary <em>oracle</em>", Discover: "Discover <em>restaurants</em>", Rankings: "Restaurant <em>rankings</em>", Saved: "Saved <em>places</em>", Upcoming: "Upcoming <em>events</em>", "Deal Radar": "Deal <em>radar</em>" }[page]}<b>.</b></h1>${regular || intelligencePages.includes(page) ? `<button data-action="radius" class="location">${icon(MapPin, 19)}${esc(origin.name)} <span>·</span> ${s.radius} km ${icon(ChevronDown, 16)}</button>` : ""}</div>`;
   $("#tools").innerHTML = regular
     ? `<div class="tools"><label class="search">${icon(Search, 21)}<input type="search" placeholder="Search restaurants, dishes, cuisines…" aria-label="Search restaurants" value="${esc(s.query)}">${s.query ? `<button type="button" class="clear-search" data-action="clear-query" aria-label="Clear search">${icon(X, 15)}</button>` : ""}</label>${options("cuisine", "Cuisine")}${options("city", "City")}${options("price", "Price")}<button data-action="filters" class="filters">${icon(SlidersHorizontal)} Filters${s.feature || s.area ? " •" : ""}</button><div class="toggle" role="group" aria-label="View mode"><button aria-label="Grid view" aria-pressed="${!map}" data-action="grid" class="${!map ? "on" : ""}">${icon(LayoutGrid)} Grid</button><button aria-label="Map view" aria-pressed="${map}" data-action="map" class="${map ? "on" : ""}">${icon(MapIcon)} Map</button></div></div>`
     : "";
@@ -327,7 +326,7 @@ const saveButton = (r) =>
   `<button class="mark ${saved.has(r.id) ? "marked" : ""}" data-save="${esc(r.id)}" aria-label="${saved.has(r.id) ? "Unsave" : "Save"} ${esc(r.name)}">${icon(Bookmark, 19)}</button>`;
 
 function activeMetric() {
-  return page === "Rankings" ? s.sort : "Radar score";
+  return "Radar score";
 }
 function scoreView(r) {
   const metric = activeMetric();
@@ -349,6 +348,15 @@ function score(r) {
     ? `<div class="score-stack"><button data-action="method" class="score" title="${label}: ${v}/100" aria-label="${label} ${v}, see methodology"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" pathLength="100" stroke-dasharray="${v} 100"/></svg>${v}</button><small>${label}</small></div>`
     : '<span class="rating-missing" title="No review evidence for this listing">Unrated</span>';
 }
+function civicPanel(r){
+  const c=r.civic||{};const i=c.inspection,l=c.licence,d=c.directory;
+  const inspectionLink=r.city==="Mississauga"||r.city==="Brampton"?"https://www.peelregion.ca/health/inspections-monitoring/health-inspections":r.city==="Oakville"||r.city==="Burlington"||r.city==="Milton"?"https://www.halton.ca/for-residents/food-safety/dinewise":r.city==="Toronto"?"https://open.toronto.ca/dataset/dinesafe/":"";
+  return `<div class="rating-panel"><h3>Independent public records</h3>${i?`<p><b>Latest recorded inspection: ${esc(i.status)}</b> · ${esc(i.date)} · ${link(i.url,"Toronto Public Health")}</p><p>Result applies at the inspection date, not necessarily today. <small>Matched by ${esc(r.civicMatch)}.</small></p>${i.visits.slice(1).map(v=>`<p>${esc(v.date)} · ${esc(v.status)}</p>`).join("")}`:`<p>${r.civicInspectionConflict?"Multiple possible official records; inspection withheld.":"No branch-matched inspection in this edition."} ${link(inspectionLink,"Check public health source")}</p>`}
+  ${l?`<p>Historical eating establishment licence record · issued ${esc(l.issued)} · ${esc(l.number)} · ${link(l.url,"Toronto licensing")}. Issued date is not an opening date or proof of current licensing.</p>`:""}
+  ${d?`<p>${esc(d.edition)} Mississauga directory · ${esc(d.type)} · ${link(d.url,"Municipal source")} · ${link("https://mississauga.maps.arcgis.com/sharing/rest/content/items/961c790805c14d8da258ec91bf4117e3/data","Terms of use")}</p>`:""}
+  ${r.municipalityDerived?`<p>Municipality derived from ${link("https://data.ontario.ca/dataset/municipal-boundaries","Ontario municipal boundaries")} (approximate).</p>`:""}
+  <p>These records are not consumer reviews or culinary quality scores.</p></div>`;
+}
 function ratingPanel(r) {
   return `<div class="rating-panel"><h3>Rating evidence</h3><p><b>${esc(r.ratingStatus)}</b> · ${r.coverage}% overall evidence coverage · ${esc(r.confidence)}</p>
   ${r.adjustedRating != null ? `<p>Adjusted customer score ${r.customerScore}/100 · ${r.ratingCount.toLocaleString()} reviews (largest source sample)</p>` : "<p>No licensed customer-review aggregate currently available.</p>"}
@@ -365,8 +373,8 @@ function ratingPanel(r) {
 }
 
 function card(r, i, forceCompact = false) {
-  const compact = forceCompact || r.image < 0 || page === "Rankings";
-  return `<article class="${compact ? "compact" : ""}">${page === "Rankings" ? "<strong>" + (scoreView(r)[0] != null ? String(i + 1).padStart(2, "0") : "—") + "</strong>" : ""}<div class="pic">${r.image >= 0 ? photo(r.image) : ""}${saveButton(r)}</div><div class="info"><div class="heading"><h2><button data-id="${esc(r.id)}">${esc(r.name)}</button></h2>${score(r)}</div><div class="meta">${esc([r.cuisine, r.price, r.area, r.approx ? "District estimate" : r.km.toFixed(1) + " km"].filter(Boolean).join("   ·   "))}</div>${r.dish ? `<div class="dish">${icon(Utensils, 15)} ${esc(r.dish)}</div>` : ""}<div class="card-review">${link(googleReviewUrl(r), "Google reviews")}</div></div></article>`;
+  const compact = forceCompact || r.image < 0;
+  return `<article class="${compact ? "compact" : ""}"><div class="pic">${r.image >= 0 ? photo(r.image) : ""}${saveButton(r)}</div><div class="info"><div class="heading"><h2><button data-id="${esc(r.id)}">${esc(r.name)}</button></h2>${score(r)}</div><div class="meta">${esc([r.cuisine, r.price, r.area, r.approx ? "District estimate" : r.km.toFixed(1) + " km"].filter(Boolean).join("   ·   "))}</div>${r.dish ? `<div class="dish">${icon(Utensils, 15)} ${esc(r.dish)}</div>` : ""}<div class="card-review">${link(googleReviewUrl(r), "Google reviews")}</div></div></article>`;
 }
 
 function results() {
@@ -377,6 +385,9 @@ function results() {
       rows,
       agenda,
       records: intelligence,
+      civicData,
+      municipalData,
+      websiteData,
       history: historyData,
       directoryDate,
       imported,
@@ -452,20 +463,6 @@ function results() {
   } else if (map) {
     bodyHtml =
       '<div id="map"></div><p>District estimates are approximate. Use Directions in the profile for the street address. Click a cluster to zoom in.</p>';
-  } else if (page === "Rankings") {
-    const cohorts = new Map();
-    for (const r of shown) {
-      const [v, label] = scoreView(r);
-      const key = v == null ? "Unrated directory listings" : label + " scores";
-      if (!cohorts.has(key)) cohorts.set(key, []);
-      cohorts.get(key).push(r);
-    }
-    bodyHtml = [...cohorts]
-      .map(
-        ([k, group]) =>
-          `<h3 class="section-label">${esc(k)}</h3><div class="rows">${group.map((r, i) => card(r, i, true)).join("")}</div>`,
-      )
-      .join("");
   } else {
     const featured = shown.filter((r) => r.image >= 0);
     const plain = shown.filter((r) => r.image < 0);
@@ -478,7 +475,7 @@ function results() {
         : "");
   }
 
-  content.innerHTML = `<div class="tabs"><div role="tablist" aria-label="Curated picks">${picks.map((p) => `<button role="tab" aria-selected="${s.pick === p}" class="${selected(s.pick, p)}" data-pick="${p}">${p}</button>`).join("")}</div><div class="sort">${icon(ArrowDownUp, 16)}${options("sort", "", page === "Rankings" ? ["Radar score", "Customer", "Guide", "Food", "Value", "Specialty", "Discovery", "Consistency"] : ["Featured", "Radar score", "Nearest"])}</div></div>
+  content.innerHTML = `<div class="tabs"><div role="tablist" aria-label="Curated picks">${picks.map((p) => `<button role="tab" aria-selected="${s.pick === p}" class="${selected(s.pick, p)}" data-pick="${p}">${p}</button>`).join("")}</div><div class="sort">${icon(ArrowDownUp, 16)}${options("sort", "", ["Featured", "Radar score", "Nearest"])}</div></div>
  ${s.pick === "Rare finds" ? "<p>Documented dishes from cuisines with four or fewer listings in this guide.</p>" : s.pick === "Best value" ? "<p>Documented value evidence and historical Bib Gourmand selections.</p>" : ""}
  ${hasFilters || page === "Rankings" ? `<div class="result-bar">${hasFilters ? `<p>${visible.length} matches · <button data-action="reset">Clear filters ×</button></p>` : `<p>${visible.length.toLocaleString()} listings · ${visible.filter((r) => r.customerScore != null).length} customer-rated · ${visible.filter((r) => r.guideScore != null).length} guide-rated</p>`}${page === "Rankings" ? `<span class="metric-note">Sorted by ${esc(metric)} · score types labelled</span>` : ""}</div>` : ""}
  ${bodyHtml}${!map && visible.length > limit ? `<button class="more" data-action="more">Show more · ${visible.length - limit} remaining</button>` : ""}`;
@@ -505,15 +502,18 @@ function profile(r) {
  <p>${esc([r.cuisine, r.price, r.area].filter(Boolean).join(" · "))}</p>
  ${r.dish ? `<h3>What to look for</h3><b>${esc(r.dish)}</b><p>${esc(r.note)} Check the current menu for availability.</p>` : ""}
  ${ratingPanel(r)}
+ ${civicPanel(r)}
  <h3>Plan a visit</h3>${esc(r.address)} · ${r.approx ? "District estimate only" : `${r.km.toFixed(1)} km from ${esc(origin.name)}`}
  ${r.features.length ? `<p>${esc(r.features.join(" · "))}</p>` : ""}
  ${r.hours ? `<p>Mapped hours (unverified): ${esc(r.hours)}</p>` : ""}
+ ${r.websiteEvidence?`<p>${link(r.websiteEvidence.menu,"Restaurant menu / dining format")} · observed ${esc(r.websiteEvidence.date)} · ${link(r.websiteEvidence.source,"Website source")}</p>${r.websiteEvidence.hours?.length?`<p>Website hours: ${esc(r.websiteEvidence.hours.join(" · "))}</p>`:""}`:""}
+ ${r.phone?`<p>Listed business phone: ${esc(r.phone)}</p>`:""}
  ${r.operator || r.brand ? `<p>Mapped operator / brand: ${esc(r.operator || r.brand)}</p>` : ""}
  <div class="links">${link(r.site, "Website & hours")}${link("https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(r.name + " " + r.address), "Directions")}<button data-save="${esc(r.id)}">${saved.has(r.id) ? "Remove from saved" : "Save restaurant"}</button></div>
  ${related.length ? `<h3>Compare ${esc(r.cuisine)} price tiers</h3>${related.map((o) => `<button class="line" data-id="${esc(o.id)}">${esc(o.name)} <span>${esc(o.price)} →</span></button>`).join("")}` : ""}
  <h3>Evidence</h3>
  ${verifiedRecords(intelligence)
-   .filter((x) => x.id === r.id)
+   .filter((x) => x.id === r.id || r.aliases?.includes(x.id))
    .map(
      (x) =>
        `<p><b>${esc(x.title)}</b> · ${esc(x.date)} · ${link(x.url, "Source")}<br>${esc(x.note || "")}</p>`,
@@ -538,7 +538,7 @@ function method() {
  <h3>Customer satisfaction</h3><p>Licensed or first-party review aggregates are adjusted for review volume, source reliability and age. The score uses a 30-review prior at the local cuisine mean (at least 10 other supported venues), otherwise 4.0/5. Latest observation per publisher; each contribution is capped at 500 reviews and decays over 365 days. Review counts are not combined across overlapping sources.</p>
  <h3>Completeness & confidence</h3><p>Each dimension requires source-supported evidence. The six weights total 100%; the overall score appears only when all six dimensions are present. Otherwise we show the customer-only rating or a separately labelled editorial guide indicator. Conflicting sources are flagged; absence of ratings does not mean poor quality. Current Google ratings can be checked directly by following the review link. No Google ratings are stored or bulk scraped.</p>
  <h3>Other dimensions</h3><p>Value compares satisfaction against documented prices; specialty measures repeated praise for identifiable dishes; consistency requires comparable review evidence; discovery measures documented unusual dishes and ingredients; service reflects service and atmosphere. A cuisine tag, menu wording, or price tier alone is not a customer evaluation. Old guide selections are provisional editorial evidence only.</p>
- <h3>Sources</h3><div class="links">${link("https://www.openstreetmap.org/copyright", "OpenStreetMap contributors · ODbL")}${link("https://github.com/AlbertFranquet/michelin-map", "Guide archive")}${link("https://github.com/abobabo91/michelin-map", "Date cross-check")}${link("https://github.com/petedilworth/happy-hour-toronto", "Deal archive")}${link("https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/blob/HEAD/events.json", "Events & local venues")}</div><p>Featured is a curated order. Distances are straight-line from the selected origin (default Port Credit). Images are AI illustrations of cuisines.</p></div>`,
+ <h3>Sources</h3><div class="links">${link("https://open.toronto.ca/dataset/dinesafe/", "Toronto Public Health")}${link("https://open.toronto.ca/open-data-license/", "Toronto open-data terms")}${link("https://www.arcgis.com/home/item.html?id=073787e3977e4e2e9c68ff13093b6d9e","Mississauga business directory")}${link("https://mississauga.maps.arcgis.com/sharing/rest/content/items/961c790805c14d8da258ec91bf4117e3/data","Mississauga data terms")}${link("https://data.ontario.ca/dataset/municipal-boundaries","Ontario municipal boundaries")}${link("https://www.ontario.ca/page/open-government-licence-ontario","Ontario data licence")}${link("https://www.openstreetmap.org/copyright", "OpenStreetMap contributors · ODbL")}${link("https://github.com/AlbertFranquet/michelin-map", "Guide archive")}${link("https://github.com/abobabo91/michelin-map", "Date cross-check")}${link("https://github.com/petedilworth/happy-hour-toronto", "Deal archive")}${link("https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/blob/HEAD/events.json", "Events & local venues")}</div><p>Featured is a curated order. Distances are straight-line from the selected origin (default Port Credit). Images are AI illustrations of cuisines.</p></div>`,
     "Sources & scoring",
   );
 }
@@ -661,7 +661,7 @@ document.onclick = (e) => {
     s = {
       ...defaults,
       radius: s.radius,
-      sort: p === "Rankings" ? "Radar score" : "Featured",
+      sort: "Featured",
     };
     limit = 12;
     map = false;
@@ -781,14 +781,14 @@ document.onclick = (e) => {
   if (a === "done") dialog.close();
   if (a === "reset") {
     dialog.close();
-    s = { ...defaults, sort: page === "Rankings" ? "Radar score" : "Featured" };
+    s = { ...defaults, sort: "Featured" };
     render();
   }
 };
 
 async function boot() {
   readUrl();
-  const [guide, local, events, directory, intel, archive, ratingData] =
+  const [guide, local, events, directory, intel, archive, ratingData, civic, municipalities, websites] =
     await Promise.all(
       [
         "guide",
@@ -797,9 +797,9 @@ async function boot() {
         "directory",
         "intelligence",
         "history",
-        "ratings",
+        "ratings", "civic", "municipalities", "websites",
       ].map(async (n) => {
-        const compressed = ["directory", "history"].includes(n);
+        const compressed = ["directory", "history", "civic", "municipalities"].includes(n);
         const res = await fetch("./" + n + ".json" + (compressed ? ".gz" : ""));
         if (!res.ok) throw Error("Failed to load " + n);
         if (!compressed) return res.json();
@@ -819,7 +819,8 @@ async function boot() {
   intelligence = intel.records;
   ratingRecords = Array.isArray(ratingData.records) ? ratingData.records : [];
   historyData = archive;
-  rawRows = mergeDirectory([...guide.rows, ...local], directory.rows);
+  civicData=civic; municipalData=municipalities;websiteData=websites;
+  rawRows = mergeCivic(mergeDirectory([...guide.rows, ...local], applyMunicipalities(directory.rows,municipalities.cities)),civic.rows);
   reindex();
   render();
   if (activeProfileId) {

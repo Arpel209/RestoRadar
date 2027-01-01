@@ -39,9 +39,7 @@ try {
     await p.click("[data-action=map]");
     await p.waitForSelector(".leaflet-interactive");
     await p.click("[data-page=Rankings]");
-    await p.selectOption("[data-key=sort]", "Value");
-    assert((await p.locator(".compact").count()) > 0);
-    await p.click('[data-page="Power Lists"]');
+    assert.equal(await p.locator('[data-page="Power Lists"]').count(), 0);
     await p.fill("#power-search", "omakase");
     assert.match(await p.innerText("#power-results"), /Omakase/);
     assert.equal(await p.locator(".power-card").count(), 1);

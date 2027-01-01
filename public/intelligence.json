@@ -143,6 +143,88 @@
       "date": "2027-01-01",
       "url": "https://www.smoquenbones.com/",
       "note": "Southern-style smokehouse, Baldwin Street location."
+    },
+    {
+      "kind": "menu",
+      "id": "osm-node-7578540542",
+      "title": "12-course omakase",
+      "dish": "12-course omakase",
+      "portion": "one guest",
+      "currency": "CAD",
+      "price": 69.95,
+      "date": "2027-01-01",
+      "url": "https://kaitosushi.ca/",
+      "note": "Before tax; published set menu."
+    },
+    {
+      "kind": "menu",
+      "id": "okeya-kyujiro-toronto",
+      "title": "Omakase lunch",
+      "dish": "Omakase lunch",
+      "portion": "one guest",
+      "currency": "CAD",
+      "price": 180,
+      "date": "2027-01-01",
+      "url": "https://okeya.ca/toronto-reservation/",
+      "note": "15+ courses; before tax and gratuity."
+    },
+    {
+      "kind": "menu",
+      "id": "okeya-kyujiro-toronto",
+      "title": "Omakase dinner",
+      "dish": "Omakase dinner",
+      "portion": "one guest",
+      "currency": "CAD",
+      "price": 360,
+      "date": "2027-01-01",
+      "url": "https://okeya.ca/toronto-reservation/",
+      "note": "25+ courses; before tax and gratuity."
+    },
+    {
+      "kind": "menu",
+      "id": "actinolite",
+      "title": "January–April four-course menu",
+      "dish": "January–April four-course menu",
+      "portion": "one guest",
+      "currency": "CAD",
+      "price": 85,
+      "date": "2027-01-01",
+      "url": "https://www.actinoliterestaurant.com/",
+      "note": "Published seasonal set menu."
+    },
+    {
+      "kind": "menu",
+      "id": "osm-way-116296003",
+      "title": "Seasonal prix fixe menu",
+      "dish": "Seasonal prix fixe menu",
+      "portion": "one guest",
+      "currency": "CAD",
+      "price": 60,
+      "date": "2027-01-01",
+      "url": "https://www.snugharbourrestaurant.com/menus/",
+      "note": "Check offer terms and timing."
+    },
+    {
+      "kind": "menu",
+      "id": "osm-way-116296003",
+      "title": "Premium seasonal prix fixe menu",
+      "dish": "Premium seasonal prix fixe menu",
+      "portion": "one guest",
+      "currency": "CAD",
+      "price": 85,
+      "date": "2027-01-01",
+      "url": "https://www.snugharbourrestaurant.com/menus/",
+      "note": "Check offer terms and timing."
+    },
+    {
+      "kind": "deal",
+      "id": "osm-way-116296003",
+      "title": "Snug Harbour Appy Hour",
+      "date": "2027-01-01",
+      "starts": "2026-10-01",
+      "expires": "2027-04-30",
+      "url": "https://www.snugharbourrestaurant.com/menus/",
+      "note": "Published October 2026–April 2027 appy-hour menu; website lists weekday 3–5 pm and $10 select draft beer or wine. Confirm dates and terms."
     }
   ]
 }
