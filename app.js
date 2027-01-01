@@ -21,6 +21,8 @@ import {
 import { index, filter, DEFAULT_ORIGIN } from "./engine";
 import { deals, calendars } from "./special";
 import { addSignals } from "./signals";
+import { mergeDirectory, verifiedRecords, todayToronto } from "./intel.js";
+import { renderIntel } from "./intelligence-ui.js";
 import observations from "./observations.json";
 import notes from "./notes.tsv?raw";
 
@@ -41,8 +43,33 @@ const link = (url, label) =>
 
 const dialog = $("dialog");
 const content = $("#content");
-const pages = ["Discover", "Rankings", "Deal Radar", "Upcoming"];
+const pages = [
+  "Briefing",
+  "Discover",
+  "Rankings",
+  "Power Lists",
+  "Dish Atlas",
+  "Deal Radar",
+  "Upcoming",
+  "Signals",
+  "Market",
+  "Oracle",
+];
+const intelligencePages = [
+  "Briefing",
+  "Power Lists",
+  "Dish Atlas",
+  "Signals",
+  "Market",
+  "Oracle",
+];
 const pageSlugs = {
+  Briefing: "briefing",
+  "Power Lists": "power-lists",
+  "Dish Atlas": "atlas",
+  Signals: "signals",
+  Market: "market",
+  Oracle: "oracle",
   Discover: "discover",
   Rankings: "rankings",
   "Deal Radar": "deals",
@@ -104,7 +131,20 @@ let agenda = [];
 let rawRows = [];
 let origin = { ...DEFAULT_ORIGIN };
 let s = { ...defaults };
-let page = "Discover";
+let page = "Briefing";
+let directoryDate = null,
+  intelligence = [],
+  historyData = { editions: [] };
+let tried = new Set();
+try {
+  tried = new Set(JSON.parse(localStorage.getItem("tried-dishes") || "[]"));
+} catch {}
+function toggleSeen(key) {
+  tried.has(key) ? tried.delete(key) : tried.add(key);
+  try {
+    localStorage.setItem("tried-dishes", JSON.stringify([...tried]));
+  } catch {}
+}
 let rows = [];
 let saved = loadSaved();
 let map = false;
@@ -124,7 +164,7 @@ const selected = (a, b) => (a === b ? " active" : "");
 
 function syncUrl() {
   const params = new URLSearchParams();
-  if (page !== "Discover") params.set("page", pageSlugs[page]);
+  if (page !== "Briefing") params.set("page", pageSlugs[page]);
   if (s.radius !== defaults.radius) params.set("radius", String(s.radius));
   for (const key of [
     "query",
@@ -228,9 +268,11 @@ function reindex() {
 
 function render() {
   header();
-  const regular = !["Deal Radar", "Upcoming"].includes(page);
+  const regular = !["Deal Radar", "Upcoming", ...intelligencePages].includes(
+    page,
+  );
   $("#intro").innerHTML =
-    `<div class="title"><h1>${{ Discover: "Discover <em>restaurants</em>", Rankings: "Restaurant <em>rankings</em>", Saved: "Saved <em>places</em>", Upcoming: "Upcoming <em>events</em>", "Deal Radar": "Deal <em>radar</em>" }[page]}<b>.</b></h1>${regular ? `<button data-action="radius" class="location">${icon(MapPin, 19)}${esc(origin.name)} <span>·</span> ${s.radius} km ${icon(ChevronDown, 16)}</button>` : ""}</div>`;
+    `<div class="title"><h1>${{ Briefing: "Your dining <em>briefing</em>", "Power Lists": "Dining <em>power lists</em>", "Dish Atlas": "The culinary <em>atlas</em>", Signals: "Restaurant <em>signals</em>", Market: "Culinary <em>market</em>", Oracle: "The culinary <em>oracle</em>", Discover: "Discover <em>restaurants</em>", Rankings: "Restaurant <em>rankings</em>", Saved: "Saved <em>places</em>", Upcoming: "Upcoming <em>events</em>", "Deal Radar": "Deal <em>radar</em>" }[page]}<b>.</b></h1>${regular || intelligencePages.includes(page) ? `<button data-action="radius" class="location">${icon(MapPin, 19)}${esc(origin.name)} <span>·</span> ${s.radius} km ${icon(ChevronDown, 16)}</button>` : ""}</div>`;
   $("#tools").innerHTML = regular
     ? `<div class="tools"><label class="search">${icon(Search, 21)}<input type="search" placeholder="Search restaurants, dishes, cuisines…" aria-label="Search restaurants" value="${esc(s.query)}">${s.query ? `<button type="button" class="clear-search" data-action="clear-query" aria-label="Clear search">${icon(X, 15)}</button>` : ""}</label>${options("cuisine", "Cuisine")}${options("city", "City")}${options("price", "Price")}<button data-action="filters" class="filters">${icon(SlidersHorizontal)} Filters${s.feature || s.area ? " •" : ""}</button><div class="toggle" role="group" aria-label="View mode"><button aria-label="Grid view" aria-pressed="${!map}" data-action="grid" class="${!map ? "on" : ""}">${icon(LayoutGrid)} Grid</button><button aria-label="Map view" aria-pressed="${map}" data-action="map" class="${map ? "on" : ""}">${icon(MapIcon)} Map</button></div></div>`
     : "";
@@ -291,6 +333,19 @@ function card(r, i, forceCompact = false) {
 function results() {
   destroy?.();
   destroy = null;
+  if (intelligencePages.includes(page))
+    return renderIntel(page, content, {
+      rows,
+      agenda,
+      records: intelligence,
+      history: historyData,
+      directoryDate,
+      imported,
+      radius: s.radius,
+      seen: tried,
+      toggleSeen,
+      deals,
+    });
   if (page === "Deal Radar") return offers(activeDealCol);
   if (page === "Upcoming") return events();
   visible = filter(rows, s).filter((r) =>
@@ -371,11 +426,20 @@ function profile(r) {
  ${r.dish ? `<h3>What to look for</h3><b>${esc(r.dish)}</b><p>${esc(r.note)} Check the current menu for availability.</p>` : ""}
  <h3>Plan a visit</h3>${esc(r.address)} · ${r.approx ? "District estimate only" : `${r.km.toFixed(1)} km from ${esc(origin.name)}`}
  ${r.features.length ? `<p>${esc(r.features.join(" · "))}</p>` : ""}
+ ${r.hours ? `<p>Mapped hours (unverified): ${esc(r.hours)}</p>` : ""}
+ ${r.operator || r.brand ? `<p>Mapped operator / brand: ${esc(r.operator || r.brand)}</p>` : ""}
  <div class="links">${link(r.site, "Website & hours")}${link("https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(r.name + " " + r.address), "Directions")}<button data-save="${esc(r.id)}">${saved.has(r.id) ? "Remove from saved" : "Save restaurant"}</button></div>
  ${related.length ? `<h3>Compare ${esc(r.cuisine)} price tiers</h3>${related.map((o) => `<button class="line" data-id="${esc(o.id)}">${esc(o.name)} <span>${esc(o.price)} →</span></button>`).join("")}` : ""}
  <h3>Evidence</h3>
- ${r.evidence.latest.length ? `<p>${r.gem ? "Hidden gem candidate · " : ""}${esc(r.evidence.trend)} · ${r.evidence.count} recent reviews ${r.evidence.conflict ? "· Sources disagree" : ""}</p>${r.evidence.latest.map((o) => link(o.url, o.date + " · " + o.count + " reviews")).join("")}` : ""}${link(r.url, r.award ? "Michelin Guide · " + r.award : "Mentioned in local event")}
- <p>${r.award ? `Historical listing · ${r.date ? "Review dated " + esc(r.date) : "Review date unavailable"} · Imported ${esc(imported)}. ${r.date && !r.flags.length ? "Moderate" : "Low"} confidence in historical details. ${esc(r.flags.join(", "))}` : "Low confidence · Listed event date " + esc(r.date) + " · Unrated (discovered via local event listing)."} Current service unconfirmed.</p>
+ ${verifiedRecords(intelligence)
+   .filter((x) => x.id === r.id)
+   .map(
+     (x) =>
+       `<p><b>${esc(x.title)}</b> · ${esc(x.date)} · ${link(x.url, "Source")}<br>${esc(x.note || "")}</p>`,
+   )
+   .join("")}
+ ${r.evidence.latest.length ? `<p>${r.gem ? "Hidden gem candidate · " : ""}${esc(r.evidence.trend)} · ${r.evidence.count} recent reviews ${r.evidence.conflict ? "· Sources disagree" : ""}</p>${r.evidence.latest.map((o) => link(o.url, o.date + " · " + o.count + " reviews")).join("")}` : ""}${link(r.url, r.award ? "Michelin Guide · " + r.award : r.source === "OpenStreetMap" ? "OpenStreetMap listing" : "Mentioned in local event")}
+ <p>${r.award ? `Historical listing · ${r.date ? "Review dated " + esc(r.date) : "Review date unavailable"} · Imported ${esc(imported)}. ${r.date && !r.flags.length ? "Moderate" : "Low"} confidence in historical details. ${esc(r.flags.join(", "))}` : r.source === "OpenStreetMap" ? "Unrated · OpenStreetMap community listing · Import " + esc(directoryDate) + ". " : "Low confidence · Listed event date " + esc(r.date) + " · Unrated (discovered via local event listing)."} Current service unconfirmed.</p>
  <button data-action="method">How we score ↗</button><p>Images are AI illustrations.</p></div>`,
     r.name,
   );
@@ -388,7 +452,7 @@ function method() {
  <h3>Value · 17%</h3>Food plus 12, less 8 per dollar sign above $, with a 10-point Bib Gourmand bonus, capped at 100. Price tiers describe the venue, not a particular dish.
  <h3>Rarity · 5%</h3>5 divided by the square root of the number of listings in the cuisine (minimum denominator 2). Rarity acts as a gentle discovery tiebreaker rather than dominating tier order.
  <h3>Confidence</h3>One professional review source per venue. We shrink the weighted result toward 70, retaining 75% plus up to 25% that decays exponentially with review age (730-day time constant, zero extra if undated). Conflicts halve that weight. Two exports of the same guide do not count as independent reviews. We withhold popularity and quality trends without independent observations. Where available, recent review samples adjust food by up to 60%, weighted by source credibility, count divided by count plus 25, and 120-day exponential decay. A spread above 15 halves the adjustment. The composite receives 78% of the food adjustment.
- <h3>Sources</h3><div class="links">${link("https://github.com/AlbertFranquet/michelin-map", "Guide archive")}${link("https://github.com/abobabo91/michelin-map", "Date cross-check")}${link("https://github.com/petedilworth/happy-hour-toronto", "Deal archive")}${link("https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/blob/HEAD/events.json", "Events & local venues")}</div><p>Featured is a curated order. Distances are straight-line from the selected origin (default Port Credit). Images are AI illustrations of cuisines.</p></div>`,
+ <h3>Sources</h3><div class="links">${link("https://www.openstreetmap.org/copyright", "OpenStreetMap contributors · ODbL")}${link("https://github.com/AlbertFranquet/michelin-map", "Guide archive")}${link("https://github.com/abobabo91/michelin-map", "Date cross-check")}${link("https://github.com/petedilworth/happy-hour-toronto", "Deal archive")}${link("https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/blob/HEAD/events.json", "Events & local venues")}</div><p>Featured is a curated order. Distances are straight-line from the selected origin (default Port Credit). Images are AI illustrations of cuisines.</p></div>`,
     "Sources & scoring",
   );
 }
@@ -397,7 +461,19 @@ $("#method").onclick = method;
 
 function offers(col) {
   activeDealCol = col;
-  content.innerHTML = `<p>Historical happy hours · Low confidence. Confirm prices and times with the venue. Starting prices in CAD, serving sizes may vary.</p><div class="tabs"><div role="tablist" aria-label="Drink categories">${["Beer", "Wine", "Cocktails"].map((t, i) => `<button role="tab" aria-selected="${i + 4 === col}" data-col="${i + 4}" class="${selected(i + 4, col)}">${t}</button>`).join("")}</div></div>
+  const today = todayToronto();
+  const verified = verifiedRecords(intelligence).filter(
+    (x) =>
+      x.kind === "deal" &&
+      x.expires >= today &&
+      (!x.starts || x.starts <= today),
+  );
+  const verifiedHtml = verified.length
+    ? `<h3>Current dated offers</h3>${verified.map((x) => `<div class="line offer"><div><h2>${esc(x.title)}</h2><p>${esc(x.note)} · Reported ${esc(x.date)} · Ends ${esc(x.expires)}</p></div>${link(x.url, "Offer source")}</div>`).join("")}<h3>Historical archive</h3>`
+    : "";
+  content.innerHTML =
+    verifiedHtml +
+    `<p>Historical happy hours · Low confidence. Confirm prices and times with the venue. Starting prices in CAD, serving sizes may vary.</p><div class="tabs"><div role="tablist" aria-label="Drink categories">${["Beer", "Wine", "Cocktails"].map((t, i) => `<button role="tab" aria-selected="${i + 4 === col}" data-col="${i + 4}" class="${selected(i + 4, col)}">${t}</button>`).join("")}</div></div>
  ${deals
    .filter((d) => d[col])
    .sort((a, b) => a[col] - b[col])
@@ -496,7 +572,11 @@ document.onclick = (e) => {
   } = btn.dataset;
   if (p) {
     page = p;
-    s = { ...defaults, sort: p === "Rankings" ? "Radar score" : "Featured" };
+    s = {
+      ...defaults,
+      radius: s.radius,
+      sort: p === "Rankings" ? "Radar score" : "Featured",
+    };
     limit = 12;
     map = false;
     activeProfileId = null;
@@ -622,14 +702,30 @@ document.onclick = (e) => {
 
 async function boot() {
   readUrl();
-  const [guide, local, events] = await Promise.all(
-    ["guide", "local", "events"].map(async (n) =>
-      (await fetch("./" + n + ".json")).json(),
+  const [guide, local, events, directory, intel, archive] = await Promise.all(
+    ["guide", "local", "events", "directory", "intelligence", "history"].map(
+      async (n) => {
+        const compressed = ["directory", "history"].includes(n);
+        const res = await fetch("./" + n + ".json" + (compressed ? ".gz" : ""));
+        if (!res.ok) throw Error("Failed to load " + n);
+        if (!compressed) return res.json();
+        const bytes = new Uint8Array(await res.arrayBuffer());
+        if (bytes[0] !== 31 || bytes[1] !== 139)
+          return JSON.parse(new TextDecoder().decode(bytes));
+        return new Response(
+          new Blob([bytes])
+            .stream()
+            .pipeThrough(new DecompressionStream("gzip")),
+        ).json();
+      },
     ),
   );
   agenda = events;
   imported = guide.imported;
-  rawRows = [...guide.rows, ...local];
+  directoryDate = directory.imported;
+  intelligence = intel.records;
+  historyData = archive;
+  rawRows = mergeDirectory([...guide.rows, ...local], directory.rows);
   reindex();
   render();
   if (activeProfileId) {

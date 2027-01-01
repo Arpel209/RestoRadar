@@ -1,0 +1,417 @@
+import {
+  atlas,
+  categories,
+  powerRank,
+  coverage,
+  recommend,
+  verifiedRecords,
+  menuIntelligence,
+  optimalOrders,
+  todayToronto,
+} from "./intel.js";
+import { clean } from "./engine.js";
+const esc = (s) =>
+  String(s ?? "").replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
+const link = (url, label) =>
+  /^https?:\/\//.test(url || "")
+    ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`
+    : "";
+const money = (n) =>
+  n.toLocaleString("en-CA", { style: "currency", currency: "CAD" });
+const date = (s) => esc(s || "Not yet collected");
+const name = (r) =>
+  `<button class="intel-name" data-id="${esc(r.id)}">${esc(r.name)}</button>`;
+const empty = (t) => `<p class="intel-empty">${esc(t)}</p>`;
+const row = (r, detail = "") =>
+  `<div class="intel-row"><div>${name(r)}<p>${esc([r.area, r.cuisine, r.price, r.km.toFixed(1) + " km"].filter(Boolean).join(" · "))}</p>${detail ? `<p>${esc(detail)}</p>` : ""}</div>${r.score != null ? `<b class="intel-score">${r.score}</b>` : ""}</div>`;
+const list = (rows, msg, detail) =>
+  rows.length ? rows.map((r) => row(r, detail?.(r))).join("") : empty(msg);
+const section = (heading, body, sub = "") =>
+  `<section class="intel-panel"><h2>${heading}</h2>${sub ? `<p class="intel-sub">${sub}</p>` : ""}${body}</section>`;
+const record = (r) =>
+  `<div class="intel-row"><div><strong>${esc(r.title)}</strong><p>${esc(r.note || "")}</p><p>${date(r.date)} · ${link(r.url, "Evidence")}</p></div></div>`;
+const groupBars = (pairs) =>
+  pairs.length
+    ? pairs
+        .slice(0, 10)
+        .map(
+          ([key, n]) =>
+            `<div class="intel-bar"><span>${esc(key)}</span><div><i style="width:${(100 * n) / pairs[0][1]}%"></i></div><b>${n}</b></div>`,
+        )
+        .join("")
+    : empty("No tagged listings.");
+const btn = (page, text) =>
+  `<button class="intel-link" data-page="${page}">${text} →</button>`;
+const detail = (r) => r.dish || r.award || "";
+const eventLine = (e) =>
+  `<div class="intel-row"><div><strong>${esc(e.title)}</strong><p>${date(e.date)} · ${esc(e.place)}</p></div>${link(e.url, e.source)}</div>`;
+const prompts = [
+  "Best dining opportunity tonight",
+  "Exceptional value for two",
+  "Rare discoveries I've never tried",
+  "Best brunch in Mississauga",
+  "Worth the drive",
+  "Best steak",
+  "Date night",
+];
+const typeLabels = {
+  opening: "Opening leads",
+  inspection: "Inspection records",
+  chef: "Chef changes",
+  ownership: "Ownership changes",
+  closure: "Closure reports",
+  deal: "Verified offers",
+  menu: "Menu observations",
+};
+
+export function renderIntel(page, el, state) {
+  const {
+    rows,
+    agenda,
+    records,
+    history,
+    directoryDate,
+    imported,
+    radius,
+    seen,
+    toggleSeen,
+    deals,
+  } = state;
+  const scoped = rows.filter((r) => r.km <= radius);
+  const ids = new Set(scoped.map((r) => r.id));
+  const facts = verifiedRecords(records).filter((x) => !x.id || ids.has(x.id));
+  const menu = menuIntelligence(facts);
+  const cov = coverage(scoped),
+    dishes = atlas(scoped);
+  const rising = scoped.filter((r) => r.evidence?.trend === "Improving");
+  const gems = scoped.filter((r) => r.gem);
+  const events = agenda
+    .filter((e) => e.date >= todayToronto())
+    .sort((a, b) => a.date.localeCompare(b.date));
+  const active = facts.filter(
+    (x) =>
+      x.kind === "deal" &&
+      x.expires &&
+      x.expires >= todayToronto() &&
+      (!x.starts || x.starts <= todayToronto()),
+  );
+  const datedOpen = facts.filter((x) => x.kind === "opening");
+  const declines = scoped.filter(
+    (r) => r.evidence?.trend === "Declining" || r.evidence?.conflict,
+  );
+  const note =
+    "Guide scores use historical editorial evidence. Unrated directory listings are not ranked.";
+  const leadList = (kind) => {
+    const matching = facts
+      .filter((x) => x.kind === kind)
+      .sort((a, b) => b.date.localeCompare(a.date));
+    return matching.length
+      ? matching.map(record).join("")
+      : empty("No sourced records in this edition.");
+  };
+  if (page === "Briefing") {
+    const top = powerRank(scoped, "Best value").slice(0, 3);
+    const rare = powerRank(scoped, "Rare discoveries").slice(0, 3);
+    el.innerHTML = `<div class="intel-edition">PORT CREDIT & GTA · ${date(todayToronto())}<span>Guide: ${date(imported)} · Directory: ${date(directoryDate)}</span></div>
+      <div class="intel-kpis">${[
+        [scoped.length, "Mapped listings"],
+        [cov.scored, "Scored selections"],
+        [dishes.length, "Documented dishes"],
+        [active.length, "Dated offer leads"],
+        [datedOpen.length, "Opening leads"],
+      ]
+        .map(
+          ([n, t]) =>
+            `<div><strong>${n.toLocaleString()}</strong><span>${t}</span></div>`,
+        )
+        .join("")}</div>
+      <div class="intel-grid"><div class="intel-feature">${section("The dining opportunity", list(top, "No scored options.", (r) => r.award + " · Value " + r.value + "/100") + btn("Rankings", "Full rankings"), "Historical quality and relative price tiers")}</div>
+      ${section("Something new to try", list(rare, "No rare dish annotations.", detail) + btn("Dish Atlas", "Explore the atlas"), "Rare within the current dataset")}
+      ${section("Rising stars", list(rising, "No corroborated positive trends yet.", (r) => r.evidence.trend) + btn("Signals", "View signals"))}
+      ${section("Hidden gems", list(gems, "No candidates meet the independent evidence threshold yet.") + btn("Signals", "View signals"))}
+      ${section("Upcoming", events.slice(0, 4).map(eventLine).join("") || empty("No dated events."))}
+      ${section("Deals & openings", active.slice(0, 3).map(record).join("") + datedOpen.slice(0, 3).map(record).join("") + (active.length + datedOpen.length === 0 ? empty("No current verified leads. Historical deal archive available.") : "") + btn("Deal Radar", "Deal archive") + btn("Signals", "Opening watch"))}</div>
+      <p class="intel-foot">${note}</p>`;
+  } else if (page === "Dish Atlas") {
+    el.innerHTML = `<div class="intel-edition">${dishes.length} DOCUMENTED DISHES<span>Availability and prices need confirmation</span></div><div class="intel-controls"><input id="dish-query" type="search" placeholder="Search dishes, cuisines, restaurants…" aria-label="Search dishes"><button id="dish-untried">Untried only</button></div><div id="dish-results" class="intel-grid"></div>`;
+    let untried = false;
+    const draw = () => {
+      const q = clean(el.querySelector("#dish-query").value);
+      const matches = dishes.filter(
+        (d) =>
+          clean(
+            [d.name, d.cuisine, ...d.venues.map((r) => r.name)].join(" "),
+          ).includes(q) &&
+          (!untried || !seen.has("dish:" + clean(d.name))),
+      );
+      el.querySelector("#dish-results").innerHTML =
+        matches
+          .map((d) =>
+            section(
+              esc(d.name),
+              `<p>${esc(d.cuisine)} · ${d.venues.length} documented venue${d.venues.length === 1 ? "" : "s"}</p>${d.venues.map((r) => row(r, r.note)).join("")}<button class="intel-link" data-tried="${esc("dish:" + clean(d.name))}">${seen.has("dish:" + clean(d.name)) ? "✓ Tried · undo" : "Mark as tried"}</button>`,
+            ),
+          )
+          .join("") || empty("No matching dishes.");
+    };
+    el.querySelector("#dish-query").oninput = draw;
+    el.querySelector("#dish-untried").onclick = (e) => {
+      untried = !untried;
+      e.target.setAttribute("aria-pressed", untried);
+      draw();
+    };
+    el.querySelector("#dish-results").onclick = (e) => {
+      const b = e.target.closest("[data-tried]");
+      if (b) {
+        toggleSeen(b.dataset.tried);
+        draw();
+      }
+    };
+    draw();
+  } else if (page === "Oracle") {
+    el.innerHTML = `<div class="oracle-box"><h2>Find the right dining opportunity.</h2><form id="oracle-form" class="intel-controls"><input id="oracle-query" aria-label="Ask the culinary oracle" placeholder="Best seafood within 20 km…" required><button class="oracle-submit">Find places</button></form><div class="oracle-prompts">${prompts.map((p) => `<button data-prompt="${esc(p)}">${esc(p)}</button>`).join("")}</div><p class="intel-sub">Evidence-based local search; no paid AI or live booking API.</p></div><div id="oracle-results"></div>`;
+    const draw = (q) => {
+      const result = recommend(scoped, q, seen);
+      const matches = /never tried/.test(clean(q))
+        ? result.rows.filter((r) => !seen.has("dish:" + clean(r.dish)))
+        : result.rows;
+      const budgetMatch = q.match(
+        /(?:\$\s*|under\s+|budget\s+)(\d+(?:\.\d+)?)(?![\d.])/i,
+      );
+      const budget =
+        budgetMatch &&
+        !/km\b/i.test(
+          q.slice(
+            budgetMatch.index,
+            budgetMatch.index + budgetMatch[0].length + 3,
+          ),
+        )
+          ? +budgetMatch[1]
+          : 0;
+      const people = /for four|4 people|for 4/i.test(q) ? 4 : 2;
+      const orders = budget
+        ? optimalOrders(facts, budget, people).filter((o) => ids.has(o.id))
+        : [];
+      const orderHtml = budget
+        ? section(
+            "Three-course orders",
+            orders.length
+              ? orders
+                  .slice(0, 5)
+                  .map(
+                    (o) =>
+                      `<div class="intel-row"><div>${name(scoped.find((r) => r.id === o.id))}<p>${o.items.map((x) => esc(x.dish) + " " + money(x.price)).join(" · ")}</p><p>${o.items.map((x) => link(x.url, "Menu")).join(" · ")}</p></div><b>${money(o.total)}</b></div>`,
+                  )
+                  .join("")
+              : empty(
+                  "No recent sourced starter, main and dessert prices support this party budget.",
+                ),
+            "For " +
+              people +
+              " diners, before tax and tip. Lowest documented total.",
+          )
+        : "";
+      el.querySelector("#oracle-results").innerHTML =
+        section(
+          esc(result.category),
+          list(
+            matches,
+            "No evidence-supported matches. Try a broader cuisine or distance.",
+            (r) =>
+              [
+                r.dish,
+                r.award,
+                r.value != null ? "Value " + r.value + "/100" : "",
+                r.score != null ? "Radar " + r.score + "/100" : "",
+              ]
+                .filter(Boolean)
+                .join(" · "),
+          ) +
+            (result.budget
+              ? empty(
+                  "Exact spend cannot be verified from price tiers. Check menus for current prices.",
+                )
+              : "") +
+            (result.availability
+              ? empty(
+                  "Live hours, availability and reservations are not verified.",
+                )
+              : ""),
+          note,
+        ) + orderHtml;
+    };
+    el.querySelector("#oracle-form").onsubmit = (e) => {
+      e.preventDefault();
+      draw(el.querySelector("#oracle-query").value);
+    };
+    el.querySelector(".oracle-prompts").onclick = (e) => {
+      if (e.target.dataset.prompt) {
+        el.querySelector("#oracle-query").value = e.target.dataset.prompt;
+        draw(e.target.dataset.prompt);
+      }
+    };
+  } else if (page === "Power Lists") {
+    el.innerHTML = `<p class="intel-sub">${note} Category matches are based on recorded cuisine, features or dish descriptions.</p><div class="intel-grid">${Object.keys(
+      categories,
+    )
+      .map((k) =>
+        section(
+          k,
+          list(
+            powerRank(scoped, k).slice(0, 5),
+            "No sufficiently scored candidates.",
+            detail,
+          ),
+        ),
+      )
+      .join("")}</div>`;
+  } else if (page === "Signals") {
+    const editions = history.editions || [];
+    const latest = editions.at(-1),
+      prev = editions.at(-2);
+    const additions =
+      latest && prev
+        ? Object.entries(latest.venues).filter(([id]) => !prev.venues[id])
+        : [];
+    const removals =
+      latest && prev
+        ? Object.entries(prev.venues).filter(([id]) => !latest.venues[id])
+        : [];
+    const changes =
+      latest && prev
+        ? Object.entries(latest.venues).filter(
+            ([id, v]) =>
+              prev.venues[id] &&
+              JSON.stringify(v) !== JSON.stringify(prev.venues[id]),
+          )
+        : [];
+    const changeList = (items) =>
+      items.length
+        ? items
+            .slice(0, 30)
+            .map(
+              ([id, v]) =>
+                `<div class="intel-row"><div><strong>${esc(v[0])}</strong><p>${esc(id)} · ${date(latest.date)}</p></div></div>`,
+            )
+            .join("")
+        : empty(
+            prev ? "No changes recorded." : "Needs a second directory edition.",
+          );
+    el.innerHTML = `<div class="intel-grid">
+    ${section("Opening radar", leadList("opening"), "Only dated announcements or documented pre-opening leads.")}
+    ${section("Rising stars", list(rising, "Awaiting comparable independent reviews."))}
+    ${section("Hidden gems", list(gems, "Awaiting independent peer comparisons."))}
+    ${section(
+      "Quality & review forensics",
+      list(
+        declines,
+        "No corroborated declines or material disagreement.",
+        (r) =>
+          [
+            r.evidence.trend,
+            r.evidence.conflict ? "Publisher disagreement" : "",
+          ]
+            .filter(Boolean)
+            .join(" · "),
+      ),
+      "Disagreement is a research flag, not proof of manipulation.",
+    )}
+    ${section("Public health", leadList("inspection"), "No safety rating inferred without official inspection evidence.")}
+    ${section("Closure & ownership watch", leadList("closure") + leadList("ownership"))}
+    ${section("Chef tracker", leadList("chef"))}
+    ${section(
+      "Guide watch",
+      list(
+        scoped
+          .filter(
+            (r) => r.award === "Selected" && r.evidence?.trend === "Improving",
+          )
+          .sort((a, b) => b.score - a.score),
+        "No evidence-supported upgrade watch candidates.",
+      ),
+      "A qualifying trend is a research lead, not a Michelin prediction.",
+    )}
+    ${section("Newly indexed", changeList(additions), "Directory additions are not confirmed restaurant openings.")}
+    ${section("Removed from index", changeList(removals), "Removal is not proof of closure.")}
+    ${section("Listing changes", changeList(changes), "Recorded award, price band, operator or brand changed.")}
+    </div>`;
+  } else if (page === "Market") {
+    const editions = history.editions || [];
+    const latest = editions.at(-1);
+    const brands = new Map();
+    for (const r of scoped) {
+      const b = r.operator || r.brand;
+      if (b) brands.set(b, [...(brands.get(b) || []), r]);
+    }
+    const groups = [...brands.entries()]
+      .filter(([, v]) => v.length > 1)
+      .sort((a, b) => b[1].length - a[1].length);
+    el.innerHTML = `<div class="intel-grid">
+    ${section("Cuisine landscape", groupBars(cov.cuisines), "Count of tagged listings; not market share.")}
+    ${section("Geographic coverage", groupBars(cov.cities), "Sparse coverage may reflect incomplete data rather than unmet demand.")}
+    ${section(
+      "Culinary white space",
+      list(
+        scoped
+          .filter((r) => r.dish && r.rare)
+          .sort((a, b) => a.km - b.km)
+          .slice(0, 8),
+        "No rare annotated cuisines.",
+        detail,
+      ),
+      "Research starting points; no demand forecast.",
+    )}
+    ${section(
+      "Restaurant genealogy",
+      groups
+        .slice(0, 12)
+        .map(
+          ([b, v]) =>
+            `<h3>${esc(b)} · ${v.length} tagged locations</h3>${v
+              .slice(0, 8)
+              .map((r) => row(r))
+              .join("")}`,
+        )
+        .join("") ||
+        empty(
+          "No multi-location operator or brand relationships in the directory yet.",
+        ),
+      "OSM operator/brand tags; legal ownership unverified.",
+    )}
+    ${section(
+      "Menu price changes",
+      menu.changes
+        .slice(0, 20)
+        .map(
+          ({ latest, previous, percent }) =>
+            `<div class="intel-row"><div><strong>${esc(latest.dish)}</strong><p>${money(previous.price)} → ${money(latest.price)} · ${link(latest.url, "Source")}</p></div><b>${percent >= 0 ? "+" : ""}${percent.toFixed(1)}%</b></div>`,
+        )
+        .join("") || empty("Comparable, dated dish observations are required."),
+    )}
+    ${section(
+      "Culinary arbitrage",
+      menu.bargains
+        .slice(0, 12)
+        .map(
+          (x) =>
+            `<div class="intel-row"><div><strong>${esc(x.title)}</strong><p>${money(x.price)} vs ${money(x.median)} peer median · ${link(x.url, "Source")}</p></div><b>${Math.round(x.saving * 100)}% below</b></div>`,
+        )
+        .join("") ||
+        empty("No three-venue like-for-like price comparisons yet."),
+    )}
+    ${section("Menu archive", menu.latest.slice(0, 20).map(record).join("") || empty("No sourced dish prices yet. Historical menu additions/removals need complete snapshots."))}
+    ${section(
+      "Restaurant time machine",
+      editions
+        .slice(-12)
+        .reverse()
+        .map(
+          (e) =>
+            `<div class="intel-row"><time>${date(e.date)}</time><strong>${Object.keys(e.venues).length} indexed records</strong></div>`,
+        )
+        .join("") || empty("First edition pending."),
+      latest ? "Latest archive: " + date(latest.date) : "",
+    )}
+    </div>`;
+  }
+}

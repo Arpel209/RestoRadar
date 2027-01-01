@@ -11,6 +11,8 @@ try {
     const errors = [];
     p.on("pageerror", (error) => errors.push(error));
     await p.goto(process.env.APP_URL || "http://localhost:5173");
+    await p.waitForSelector(".intel-kpis");
+    await p.click("[data-page=Discover]");
     await p.waitForSelector("article");
     await p.evaluate(() => document.fonts.ready);
     await p.screenshot({ path: "/tmp/r" + width + ".png" });
@@ -25,7 +27,7 @@ try {
     await p.click(".close");
     await p.click(".saved");
     assert.equal(await p.locator("article").count(), 1);
-    await p.click(".logo");
+    await p.click("[data-page=Discover]");
     await p.fill("input", "dosa");
     assert.match(await p.innerText("article"), /Guru Lukshmi/);
     await p.fill("input", "");
@@ -42,6 +44,15 @@ try {
     await p.click('[data-page="Deal Radar"]');
     await p.click('[data-col="5"]');
     await p.click("[data-page=Upcoming]");
+    await p.click('[data-page="Dish Atlas"]');
+    await p.fill("#dish-query", "dosa");
+    assert.match(await p.innerText("#dish-results"), /dosa/i);
+    await p.click("[data-page=Oracle]");
+    await p.fill("#oracle-query", "Best value");
+    await p.click(".oracle-submit");
+    assert((await p.locator("#oracle-results .intel-row").count()) > 0);
+    await p.click("[data-page=Signals]");
+    await p.click("[data-page=Market]");
     assert.deepEqual(errors, []);
     console.log("Passed", width);
   }
