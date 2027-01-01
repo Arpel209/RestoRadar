@@ -9,7 +9,7 @@ concurrency: refresh-guide
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -19,6 +19,12 @@ jobs:
       - run: npm run refresh
       - name: Refresh mapped directory (retain previous on failure)
         run: python3 directory.py || echo "::warning::Directory refresh failed; retaining previous snapshot"
+      - name: Refresh civic food-premise and business sources
+        run: python3 civic.py || echo "::warning::Civic refresh failed; retaining previous edition"
+      - name: Resolve municipalities from Ontario boundaries
+        run: python3 municipalities.py || echo "::warning::Boundary refresh failed; retaining previous edition"
+      - name: Refresh first-party website evidence
+        run: python3 website_enrich.py || echo "::warning::No website refresh; retaining previous edition"
       - run: python3 history.py
       - name: Import authorized ratings when configured
         env:
@@ -27,7 +33,7 @@ jobs:
       - run: npm test && npm run build
       - name: Save validated data changes
         run: |
-          git add public/guide.json public/events.json public/local.json public/directory.json.gz public/history.json.gz public/ratings.json
+          git add public/guide.json public/events.json public/local.json public/directory.json.gz public/history.json.gz public/ratings.json public/civic.json.gz public/municipalities.json.gz public/websites.json
           git diff --cached --quiet && exit 0
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Refresh public dining listings"
           git push

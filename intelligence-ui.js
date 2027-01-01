@@ -9,6 +9,7 @@ import {
   optimalOrders,
   todayToronto,
 } from "./intel.js";
+import { civicCoverage, recentLicenceLeads } from "./civic.js";
 import { clean } from "./engine.js";
 import { groups, classifyRankings } from "./rankings.js";
 import { googleReviewUrl, LABELS } from "./ratings.js";
@@ -78,12 +79,14 @@ export function renderIntel(page, el, state) {
     radius,
     seen,
     toggleSeen,
-    deals,
+    deals, civicData, municipalData, websiteData,
   } = state;
   const scoped = rows.filter((r) => r.km <= radius);
-  const ids = new Set(scoped.map((r) => r.id));
-  const facts = verifiedRecords(records).filter((x) => !x.id || ids.has(x.id));
+  const ids = new Set(scoped.flatMap(r=>[r.id,...(r.aliases||[])]));
+  const canonical = new Map(scoped.flatMap(r=>[r.id,...(r.aliases||[])].map(id=>[id,r.id])));
+  const facts = verifiedRecords(records).filter((x) => !x.id || ids.has(x.id)).map(x=>x.id?{...x,id:canonical.get(x.id)}:x);
   const menu = menuIntelligence(facts);
+  const cc=civicCoverage(scoped);const licenceLeads=recentLicenceLeads(scoped);
   const cov = coverage(scoped),
     dishes = atlas(scoped);
   const rising = scoped.filter((r) => r.evidence?.trend === "Improving");
@@ -115,14 +118,18 @@ export function renderIntel(page, el, state) {
   if (page === "Briefing") {
     const top = powerRank(scoped, "Best value").slice(0, 3);
     const rare = powerRank(scoped, "Rare discoveries").slice(0, 3);
-    el.innerHTML = `<div class="intel-edition">PORT CREDIT & GTA · ${date(todayToronto())}<span>Guide: ${date(imported)} · Directory: ${date(directoryDate)}</span></div>
+    el.innerHTML = `<div class="intel-edition">PORT CREDIT & GTA · ${date(todayToronto())}<span>Guide: ${date(imported)} · Directory: ${date(directoryDate)} · Civic import: ${date(civicData?.imported)}</span></div>
       <div class="intel-kpis">${[
         [scoped.length, "Mapped listings"],
         [cov.customerRated, "Customer-rated"],
         [cov.guideRated, "Guide-rated"],
+        [cc.inspections,"Inspection records"],
+        [cc.licences,"Historical licence matches"],
+        [cc.websites,"Known websites"],
+        [scoped.filter(r=>r.websiteEvidence?.menu).length,"Documented menus"],
         [dishes.length, "Documented dishes"],
         [active.length, "Dated offer leads"],
-        [datedOpen.length, "Opening leads"],
+        [licenceLeads.length, "Recent licence leads"],
       ]
         .map(
           ([n, t]) =>
@@ -254,7 +261,7 @@ export function renderIntel(page, el, state) {
         draw(e.target.dataset.prompt);
       }
     };
-  } else if (page === "Power Lists") {
+  } else if (page === "Rankings") {
     const all = groups.flatMap((g) => g.lists.map(([name]) => name));
     const cache = new Map(all.map((k) => [k, classifyRankings(scoped, k)]));
     const scoreLabel = (m) =>
@@ -267,7 +274,7 @@ export function renderIntel(page, el, state) {
         consistency: "Consistency",
       })[m] || m;
     const rankRow = (r, metric, position, category) =>
-      `<div class="power-row"><span class="power-rank">${position != null ? String(position + 1).padStart(2, "0") : "·"}</span><div class="power-place">${name(r)}<p>${esc([r.cuisine, r.area || r.city, r.price, r.km.toFixed(1) + " km"].filter(Boolean).join(" · "))}</p>${r.dish ? `<p class="power-dish">${esc(r.dish)}</p>` : ""}${link(googleReviewUrl(r), "Google reviews")}${(
+      `<div class="power-row"><span class="power-rank">${position != null ? String(position + 1).padStart(2, "0") : "·"}</span><div class="power-place">${name(r)}<p>${esc([r.cuisine, r.area || r.city, r.price, r.km.toFixed(1) + " km"].filter(Boolean).join(" · "))}</p>${r.dish ? `<p class="power-dish">${esc(r.dish)}</p>` : ""}${r.civic?.inspection?`<p>Inspection: ${esc(r.civic.inspection.status)} · ${esc(r.civic.inspection.date)}</p>`:""}${link(googleReviewUrl(r), "Google reviews")}${r.websiteEvidence?.menu?" · "+link(r.websiteEvidence.menu,"Menu"):""}${(
         r.categoryEvidence || []
       )
         .filter((x) => x.categories.includes(category))
@@ -275,7 +282,7 @@ export function renderIntel(page, el, state) {
         .join(
           "",
         )}</div>${metric && r[metric] != null ? `<b class="power-score">${r[metric]}<small>${metric.startsWith("guide") ? "Guide" : scoreLabel(metric)}</small></b>` : '<span class="intel-unrated">Unrated</span>'}</div>`;
-    let activeGroup = "All",
+    let activeGroup = "The essentials",
       query = "",
       expanded = new Set();
     el.innerHTML = `<div class="power-intro"><div><strong>${all.length} dining categories</strong><p>Choose a style or experience. Each list separates sourced rankings from editorial picks and unrated matches.</p></div><button data-action="method" class="intel-link">Scoring methodology ↗</button></div>
@@ -311,7 +318,7 @@ export function renderIntel(page, el, state) {
     const draw = () => {
       const q = clean(query);
       const selection = groups
-        .filter((g) => activeGroup === "All" || g.name === activeGroup)
+        .filter((g) => query.trim() || activeGroup === "All" || g.name === activeGroup)
         .map((g) => ({
           ...g,
           lists: g.lists.filter(
@@ -384,7 +391,7 @@ export function renderIntel(page, el, state) {
             prev ? "No changes recorded." : "Needs a second directory edition.",
           );
     el.innerHTML = `<div class="intel-grid">
-    ${section("Opening radar", leadList("opening"), "Only dated announcements or documented pre-opening leads.")}
+    ${section("Opening radar", leadList("opening")+list(licenceLeads.slice(0,12),"No recent licence records in the available source.",r=>"Eating establishment licence issued "+r.civic.licence.issued), "Licence issuance is a research lead, not proof of an opening. The available source may be historical.")}
     ${section("Rising stars", list(rising, "Awaiting comparable independent reviews."))}
     ${section("Hidden gems", list(gems, "Awaiting independent peer comparisons."))}
     ${section(
@@ -402,7 +409,7 @@ export function renderIntel(page, el, state) {
       ),
       "Disagreement is a research flag, not proof of manipulation.",
     )}
-    ${section("Public health", leadList("inspection"), "No safety rating inferred without official inspection evidence.")}
+    ${section("Public health", list(scoped.filter(r=>r.civic?.inspection&&r.civic.inspection.status!=="Pass").sort((a,b)=>b.civic.inspection.date.localeCompare(a.civic.inspection.date)).slice(0,12),"No non-pass latest records in this selection.",r=>r.civic.inspection.status+" · inspected "+r.civic.inspection.date)+leadList("inspection"), "Historical inspection outcomes; check the date and official source. No culinary rating inferred.")}
     ${section("Closure & ownership watch", leadList("closure") + leadList("ownership"))}
     ${section("Chef tracker", leadList("chef"))}
     ${section(
