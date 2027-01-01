@@ -21,7 +21,7 @@
   "cuisine": ""
  },
  {
-  "id": "local-rita-caf-",
+  "id": "local-rita-cafe",
   "name": "Rita Café",
   "area": "Port Credit",
   "city": "Mississauga",
@@ -30,7 +30,7 @@
   "lng": -79.59,
   "km": 0.26,
   "date": "2026-12-30",
-  "address": "23 Helene St N, Mississauga, ON L5G 3B6, Canada, Mississauga, ON",
+  "address": "23 Helene St N, Mississauga, ON L5G 3B6",
   "url": "https://www.meetup.com/practical-philosophy-ontario/events/317782815/",
   "site": "",
   "features": [],

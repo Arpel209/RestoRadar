@@ -1071,9 +1071,7 @@
    "price": "$$$",
    "cuisine": "Fusion",
    "award": "Bib Gourmand",
-   "features": [
-    ""
-   ],
+   "features": [],
    "url": "https://guide.michelin.com/en/ontario/toronto/restaurant/r-d",
    "site": "https://www.rdspadina.com/",
    "date": "2025-09-18",
@@ -1359,9 +1357,7 @@
    "price": "$",
    "cuisine": "Thai",
    "award": "Selected",
-   "features": [
-    ""
-   ],
+   "features": [],
    "url": "https://guide.michelin.com/en/ontario/toronto/restaurant/som-tum-jinda-1210119",
    "site": "https://somtumjinda.ca/",
    "date": "2025-09-18",
@@ -1930,9 +1926,7 @@
    "price": "$$",
    "cuisine": "Armenian",
    "award": "Selected",
-   "features": [
-    ""
-   ],
+   "features": [],
    "url": "https://guide.michelin.com/en/ontario/toronto/restaurant/taline",
    "site": "https://www.talineto.ca/",
    "date": "2025-09-18",
@@ -2237,9 +2231,7 @@
    "price": "$$$",
    "cuisine": "Jamaican",
    "award": "Selected",
-   "features": [
-    ""
-   ],
+   "features": [],
    "url": "https://guide.michelin.com/en/ontario/toronto/restaurant/chubby-s-jamaican-kitchen",
    "site": "https://chubbysjamaican.com/",
    "date": "2025-09-18",

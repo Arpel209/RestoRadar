@@ -29,7 +29,6 @@ select {
   padding: 0;
 }
 button,
-a,
 .select,
 .search,
 .toggle,
@@ -46,6 +45,18 @@ a,
   align-items: center;
   gap: 9px;
 }
+a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  vertical-align: baseline;
+  text-decoration: none;
+  font-weight: 600;
+  color: var(--red);
+}
+a:hover {
+  text-decoration: underline;
+}
 button,
 a,
 select {
@@ -55,19 +66,11 @@ button {
   font-weight: 550;
 }
 button:hover,
-a,
 .active,
 h1 b,
 .location svg:first-child,
 .dish svg {
   color: var(--red);
-}
-a {
-  text-decoration: none;
-  font-weight: 600;
-}
-a:hover {
-  text-decoration: underline;
 }
 svg {
   flex: none;
@@ -128,6 +131,7 @@ nav .active:after,
 }
 .title {
   margin: 55px 0 27px;
+  gap: 16px;
 }
 h1 {
   font: 500 clamp(45px, 5.1vw, 76px)/1 var(--serif);
@@ -138,6 +142,7 @@ em {
 }
 .location {
   margin-bottom: 7px;
+  white-space: nowrap;
 }
 .location span {
   color: #848278;
@@ -160,12 +165,25 @@ em {
   flex: 1;
   gap: 12px;
   color: #716f67;
+  min-width: 0;
 }
-input {
+.search input {
   width: 100%;
   outline: none;
   color: var(--ink);
   min-width: 0;
+}
+.clear-search {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  justify-content: center;
+  flex: none;
+  color: #716f67;
+}
+.clear-search:hover {
+  background: #efeee8;
+  color: var(--ink);
 }
 .search:focus-within,
 .select:focus-within {
@@ -175,6 +193,11 @@ input {
   position: relative;
   justify-content: space-between;
   gap: 20px;
+}
+.select span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 select {
   position: absolute;
@@ -218,10 +241,39 @@ select {
   background: none;
   border: 0;
 }
+.result-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 14px 0;
+}
+.result-bar p {
+  margin: 0;
+}
+.metric-note {
+  font-size: 13px;
+  color: #686861;
+  font-weight: 500;
+}
 .grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 39px 25px;
+}
+.rows {
+  display: flex;
+  flex-direction: column;
+}
+.section-label {
+  margin: 48px 0 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #686861;
 }
 article,
 .pic {
@@ -245,13 +297,13 @@ article:hover .photo {
   position: absolute;
   right: 14px;
   top: 14px;
-  z-index: 2;
+  z-index: 3;
   background: var(--paper);
   width: 36px;
   height: 36px;
   justify-content: center;
   border-radius: 50%;
-  box-shadow: 0 1px 5px #0001;
+  box-shadow: 0 1px 5px #0002;
 }
 .marked svg {
   fill: var(--red);
@@ -308,36 +360,63 @@ h2 button:after {
   display: flex;
   align-items: center;
   gap: 20px;
-  grid-column: 1/-1;
   padding: 16px 0;
   border-bottom: 1px solid var(--line);
-  margin-bottom: -39px;
 }
 .compact .info {
   flex: 1;
   padding: 0;
+  min-width: 0;
 }
 .compact .pic {
-  width: 128px;
+  width: 118px;
+  min-height: 44px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+.compact .pic .photo {
+  width: 100%;
 }
 .compact .mark {
   top: 50%;
   transform: translateY(-50%);
   right: 8px;
 }
+.compact .meta {
+  margin-bottom: 4px;
+}
 .compact strong {
   font: italic 30px var(--serif);
+  font-variant-numeric: tabular-nums;
   color: var(--red);
+  min-width: 2.2ch;
+  text-align: right;
+  flex: none;
 }
 .more,
-.apply {
-  margin: 65px auto 0;
+.apply,
+.secondary {
   padding: 13px 24px;
   border-radius: 10px;
   border: 1px solid var(--line);
+  justify-content: center;
+}
+.more {
+  margin: 48px auto 0;
+}
+.apply {
+  border-color: var(--ink);
+}
+.secondary {
+  background: transparent;
+}
+.secondary:hover {
+  border-color: var(--red);
 }
 footer.wrap {
-  margin-top: 100px;
+  margin-top: 84px;
   border-top: 1px solid var(--line);
   padding: 30px 0;
   font-size: 14px;
@@ -355,12 +434,14 @@ p {
 }
 dialog {
   color: inherit;
-  width: min(94vw, 570px);
+  width: min(94vw, 590px);
   max-height: 90dvh;
   padding: 0;
   background: var(--paper);
   border: 0;
   border-radius: 18px;
+  overflow: hidden;
+  position: fixed;
 }
 dialog::backdrop {
   background: #16150fc2;
@@ -368,12 +449,17 @@ dialog::backdrop {
 body:has(dialog[open]) {
   overflow: hidden;
 }
+.dialog-body {
+  max-height: 90dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
 dialog .photo {
   border-radius: 0;
   aspect-ratio: 1.8;
 }
 .panel {
-  padding: 38px;
+  padding: 36px 38px;
   line-height: 1.6;
 }
 .panel h2 {
@@ -399,13 +485,78 @@ dialog .photo {
 .line h2 {
   margin-bottom: 9px;
 }
-.filterpanel > * {
-  margin: 15px 0;
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+}
+.filter-grid .full {
+  grid-column: 1 / -1;
+}
+.filter-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 22px;
+}
+.origin-btn {
+  width: 100%;
+  margin-top: 12px;
+}
+.origin-status {
+  font-size: 13px;
+  color: #686861;
+  margin-top: 8px;
 }
 #map {
-  height: 60vh;
+  height: min(60vh, 560px);
   border-radius: 15px;
   isolation: isolate;
+  background: #ebe8dc;
+}
+.leaflet-control-layers label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+.leaflet-control-layers-selector {
+  width: auto;
+  margin: 0;
+}
+div.leaflet-marker-icon.map-cluster {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  border-radius: 50%;
+  background: var(--red);
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+  border: 2.5px solid #fff;
+  box-shadow: 0 2px 6px #0003;
+}
+.leaflet-tooltip.origin-label {
+  background: rgba(250, 249, 245, 0.92);
+  border: 1px solid #174f59;
+  color: #174f59;
+  font-weight: 600;
+  font-size: 12px;
+  padding: 1px 6px;
+  box-shadow: none;
+}
+.leaflet-tooltip.origin-label::before {
+  display: none;
+}
+.cityLabel {
+  font-weight: 700;
+  font-size: 14px;
+  color: #534e41;
+  white-space: nowrap;
+  text-shadow: 0 1px white;
 }
 .empty {
   text-align: center;
@@ -414,6 +565,21 @@ dialog .photo {
 .empty button {
   display: inline;
   color: var(--red);
+}
+.event time {
+  color: var(--red);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.event > div {
+  flex: 1;
+  padding: 0 12px;
+}
+.event a {
+  flex: none;
+}
+.offer p {
+  margin: 8px 0 0;
 }
 @media (max-width: 1050px) {
   .wrap {
@@ -470,12 +636,12 @@ dialog .photo {
     margin: 0;
   }
   .tools {
-    gap: 7px;
+    gap: 8px;
     flex-wrap: wrap;
   }
   .search {
-    padding: 0 11px;
-    min-width: 0;
+    flex: 1 1 100%;
+    padding: 0 12px;
     font-size: 16px;
     height: 44px;
   }
@@ -488,20 +654,13 @@ dialog .photo {
     font-size: 14px;
   }
   .toggle {
-    height: 38px;
-    margin: 0;
-    position: absolute;
-    right: 0;
-    top: 110px;
-    z-index: 1;
+    height: 44px;
+    margin-left: auto;
   }
   .toggle button {
     font-size: 0;
-    padding: 0 9px;
+    padding: 0 10px;
     gap: 0;
-  }
-  #tools {
-    position: relative;
   }
   .tabs {
     display: block;
@@ -539,12 +698,19 @@ dialog .photo {
   .panel h2 {
     font-size: 29px;
   }
+  .filter-grid {
+    grid-template-columns: 1fr;
+  }
+  .filter-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
   .compact {
-    gap: 8px;
-    margin-bottom: -31px;
+    gap: 10px;
   }
   .compact .pic {
     width: 38px;
+    min-height: 36px;
   }
   .compact .photo {
     display: none;
@@ -557,6 +723,7 @@ dialog .photo {
   }
   .compact strong {
     font-size: 20px;
+    min-width: 2ch;
   }
   .line {
     font-size: 13px;
@@ -567,37 +734,10 @@ dialog .photo {
   .line a {
     flex: none;
   }
-}
-.event time {
-  color: var(--red);
-  font-weight: 600;
-  white-space: nowrap;
-}
-.event > div {
-  flex: 1;
-  padding: 0 12px;
-}
-.event a {
-  flex: none;
-}
-#map {
-  background: #ebe8dc;
-}
-.cityLabel {
-  font-weight: 700;
-  font-size: 14px;
-  color: #534e41;
-  white-space: nowrap;
-  text-shadow: 0 1px white;
-}
-@media (max-width: 760px) {
   .event {
     display: grid;
   }
   .event > div {
     padding: 0;
-  }
-  .tools .toggle {
-    top: 111px;
   }
 }

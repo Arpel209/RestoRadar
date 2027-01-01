@@ -12,7 +12,8 @@ def read(path):
     return csv.DictReader(io.StringIO(download(path)))
 def run():
     other={r['url'].split('/')[-1]:r for r in read(sources[1]) if r['country']=='CAN'}
-    notes={k:v for k,*v in (line.split('|') for line in open('notes.tsv').read().splitlines())}
+    notes={k:v for k,*v in (line.split('|') for line in open('notes.tsv').read().splitlines() if line.strip())}
+    closures=set(json.loads(pathlib.Path('closures.json').read_text())) if pathlib.Path('closures.json').exists() else set()
     records={}
     for r in read(sources[0]):
         if not r['Location'].endswith(', Canada'):continue
@@ -23,18 +24,19 @@ def run():
         if urlparse(url).hostname!='guide.michelin.com' or not url.startswith('https://'):continue
         key=url.split('/')[-1]
         match=other.get(key)
-        name=r['Name']
-        if name in ['Frilu','Fonda Balam','La Bartola']:continue # closure reports, pending review
-        city=r['Location'].split(',')[0]
+        name=r['Name'].strip()
+        if name in closures:continue
+        city=r['Location'].split(',')[0].strip()
         if any(x['name']==name and abs(x['lat']-lat)+abs(x['lng']-lng)<.002 for x in records.values()):continue
-        site=r['WebsiteUrl']
+        site=r['WebsiteUrl'].strip()
         info=notes.get(name,[city,'-1',''])
-        award=r['Award'].split(' Restaurants')[0]
+        award=r['Award'].split(' Restaurants')[0].strip()
+        features=[f.strip() for f in r['FacilitiesAndServices'].split(',') if f.strip()]
         flags=[]
         if match:
             if match['tier']!=award:flags.append('Guide category differs')
             if abs(float(match['lat'])-lat)+abs(float(match['lng'])-lng)>.003:flags.append('Location differs')
-        records[key]=dict(id=key,name=name,lat=lat,lng=lng,km=round(km,2),city=city,address=r['Address'],area=info[0],image=int(info[1]),dish=info[2],note=info[3] if len(info)>3 else '',price=r['Price'],cuisine=r['Cuisine'].split(',')[0],award=award,features=r['FacilitiesAndServices'].split(','),url=url,site=site if urlparse(site).scheme in ['http','https'] else '',date=match['review_date'][:10] if match else '',flags=flags)
+        records[key]=dict(id=key,name=name,lat=lat,lng=lng,km=round(km,2),city=city,address=r['Address'].strip(),area=info[0],image=int(info[1]),dish=info[2],note=info[3] if len(info)>3 else '',price=r['Price'].strip(),cuisine=r['Cuisine'].split(',')[0].strip(),award=award,features=features,url=url,site=site if urlparse(site).scheme in ['http','https'] else '',date=match['review_date'][:10] if match else '',flags=flags)
     if len(records)<80:raise ValueError('Incomplete regional feed')
     dest=pathlib.Path('public/guide.json')
     data=list(records.values())

@@ -1,21 +1,25 @@
 {
+  "name": "restoradar",
+  "private": true,
+  "type": "module",
   "dependencies": {
     "@fontsource-variable/dm-sans": "^6.0.2",
     "@fontsource-variable/newsreader": "^6.0.3",
     "leaflet": "^1.9.4",
-    "lucide": "^1.98.0",
+    "lucide": "^1.98.0"
+  },
+  "devDependencies": {
     "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3",
     "vite": "^7.3.8"
   },
-  "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "test": "node --test",
     "refresh": "python3 refresh.py && python3 listings.py",
-    "smoke": "node smoke.mjs"
-  },
-  "devDependencies": {
-    "prettier": "^3.10.3"
+    "smoke": "node smoke.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   }
 }
