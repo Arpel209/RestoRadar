@@ -1,0 +1,26 @@
+name: Refresh public listings
+on:
+  schedule:
+    - cron: "27 10 * * 2"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: refresh-guide
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run refresh
+      - run: npm test && npm run build
+      - name: Save validated data changes
+        run: |
+          git add public/guide.json public/events.json public/local.json
+          git diff --cached --quiet && exit 0
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Refresh public dining listings"
+          git push
