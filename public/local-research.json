@@ -2553,6 +2553,487 @@
       "address": "2458 Dundas St W, Unit 15, Mississauga, ON",
       "cuisine": "Japanese takeout",
       "site": "https://sushipark.ca/"
+    },
+    {
+      "id": "osm-node-11737742475",
+      "expectedName": "Mario’s BBQ",
+      "date": "2027-01-01",
+      "source": "https://www.mariosbbq.com/hurontario-mississauga",
+      "address": "2500 Hurontario St, Mississauga, ON",
+      "cuisine": "Portuguese barbecue",
+      "site": "https://www.mariosbbq.com/hurontario-mississauga",
+      "highlights": [
+        "Grilled chicken"
+      ]
+    },
+    {
+      "id": "osm-node-299652729",
+      "expectedName": "Mulligan's Pub and Grill",
+      "date": "2027-01-01",
+      "source": "https://mulliganspub.ca/contacts/",
+      "address": "2458 Dundas St W, Mississauga, ON",
+      "cuisine": "Pub food",
+      "site": "https://www.mulliganspub.ca/",
+      "highlights": [
+        "Haddock and chips"
+      ]
+    },
+    {
+      "id": "osm-node-11737742474",
+      "expectedName": "King Asian Restaurant",
+      "date": "2027-01-01",
+      "source": "https://kingasian.com/",
+      "address": "2500 Hurontario St, Mississauga, ON",
+      "cuisine": "Chinese",
+      "site": "https://kingasian.com/"
+    },
+    {
+      "id": "osm-node-1916534763",
+      "expectedName": "Tim Hortons",
+      "date": "2027-01-01",
+      "source": "https://locations.timhortons.ca/en/on/mississauga/2458-dundas-st-w/",
+      "address": "2458 Dundas St W, Mississauga, ON",
+      "cuisine": "Coffee shop",
+      "site": "https://locations.timhortons.ca/en/on/mississauga/2458-dundas-st-w/"
+    },
+    {
+      "id": "osm-node-3466883101",
+      "expectedName": "Amadio's Pizza",
+      "date": "2027-01-01",
+      "source": "https://www.amadiospizza.com/",
+      "address": "360 Revus Ave, Unit 6, Mississauga, ON",
+      "cuisine": "Pizza",
+      "site": "https://www.amadiospizza.com/",
+      "highlights": [
+        "Stone-baked pizza"
+      ]
+    },
+    {
+      "id": "osm-node-1853670909",
+      "expectedName": "Thyme Ristorante",
+      "date": "2027-01-01",
+      "source": "https://www.visitmississauga.ca/listing/thyme-ristorante/",
+      "address": "347 Lakeshore Rd E, Mississauga, ON",
+      "cuisine": "Italian",
+      "referenceType": "tourism office",
+      "highlights": [
+        "Fusilli rustica",
+        "Gnocchi gorgonzola",
+        "Rosemary grilled lamb"
+      ]
+    },
+    {
+      "id": "osm-node-2674284129",
+      "expectedName": "Chefs Door Shawarma Pita and Grill",
+      "date": "2027-01-01",
+      "source": "https://www.chefsdoor.ca/contact-us",
+      "address": "1140 Winston Churchill Blvd, Oakville, ON",
+      "cuisine": "Shawarma",
+      "site": "https://www.chefsdoor.ca/"
+    },
+    {
+      "id": "osm-node-12349129660",
+      "expectedName": "Tarboosh",
+      "date": "2027-01-01",
+      "source": "https://tarboosh.net/contact-us",
+      "address": "3050 Confederation Pkwy, Unit 105, Mississauga, ON",
+      "cuisine": "Middle Eastern",
+      "site": "https://tarboosh.net/",
+      "highlights": [
+        "Shawarma",
+        "Falafel"
+      ]
+    },
+    {
+      "id": "osm-node-12349148897",
+      "expectedName": "Mooon Rice",
+      "date": "2027-01-01",
+      "source": "https://www.waze.com/live-map/directions/ca/on/mississauga/moon-rice-nela-soru-%E0%AE%A8%E0%AE%BF%E0%AE%B2%E0%AE%BE%E0%AE%9A%E0%AF%8D%E0%AE%9A%E0%AF%8B%E0%AE%B1%E0%AF%81-south-indian-and-ceylon-restaurant-mississauga?to=place.ChIJyblmakFHK4gRtf5OHuurLVc",
+      "address": "2580 Shepard Ave, Unit 21, Mississauga, ON",
+      "cuisine": "South Indian and Sri Lankan",
+      "referenceType": "navigation",
+      "name": "Moon Rice – Nela Soru",
+      "googlePlaceId": "ChIJyblmakFHK4gRtf5OHuurLVc"
+    },
+    {
+      "id": "osm-node-2674284135",
+      "expectedName": "The Temple Bar",
+      "date": "2027-01-01",
+      "source": "https://dinepalace.com/listings/temple-bar-oakville/",
+      "address": "1140 Winston Churchill Blvd, Unit 1, Oakville, ON",
+      "cuisine": "Pub food",
+      "referenceType": "directory"
+    },
+    {
+      "id": "osm-node-1981037620",
+      "expectedName": "K & B Sushi",
+      "date": "2027-01-01",
+      "source": "https://kbsushi.com/contacts/",
+      "address": "2045 Winston Park Dr, Oakville, ON",
+      "cuisine": "Japanese and Asian",
+      "site": "https://kbsushi.com/",
+      "secondarySource": "https://visitoakville.com/partner/k-b-sushi/"
+    },
+    {
+      "id": "osm-node-12784694990",
+      "expectedName": "Case Kitchen",
+      "date": "2027-01-01",
+      "source": "https://casekitchen.ca/contact-us-african-restaurant/",
+      "address": "40 Dundas St W, Unit 1, Mississauga, ON",
+      "cuisine": "African",
+      "site": "https://casekitchen.ca/"
+    },
+    {
+      "id": "osm-node-4799230135",
+      "expectedName": "Daldongnae Korean BBQ",
+      "date": "2027-01-01",
+      "source": "https://www.daldongnaebbq.com/menu-mississauga-goldensquare",
+      "address": "1177 Central Pkwy W, Unit 72, Mississauga, ON",
+      "cuisine": "Korean BBQ",
+      "site": "https://www.daldongnaebbq.com/menu-mississauga-goldensquare",
+      "menu": "https://www.daldongnaebbq.com/menu-mississauga-goldensquare",
+      "highlights": [
+        "Tabletop barbecue",
+        "Steamed egg",
+        "Corn cheese",
+        "Soybean stew"
+      ]
+    },
+    {
+      "id": "osm-node-640870035",
+      "expectedName": "Broast Inn",
+      "date": "2027-01-01",
+      "source": "https://www.restaurantji.com/on/mississauga/broast-inn-chicken-and-waffles-/",
+      "address": "77 Dundas St W, Mississauga, ON",
+      "cuisine": "Fried chicken",
+      "referenceType": "directory",
+      "name": "Broast Chicken and Waffles",
+      "status": "verify",
+      "statusNote": "Directory reports temporarily closed; confirm before visiting.",
+      "reviewReference": "https://www.restaurantji.com/on/mississauga/broast-inn-chicken-and-waffles-/"
+    },
+    {
+      "id": "osm-node-7705368743",
+      "expectedName": "Perfect Meat Bowl",
+      "date": "2027-01-01",
+      "source": "https://www.realtor.ca/real-estate/30597481/70-1177-central-parkway-w-mississauga-mavis-erindale",
+      "address": "1177 Central Pkwy W, Unit 70, Mississauga, ON",
+      "cuisine": "Asian",
+      "referenceType": "commercial listing",
+      "status": "verify",
+      "statusNote": "December 2026 commercial listing advertises the business for sale. Prior Lion City website does not identify the current restaurant.",
+      "ratingIdentityUncertain": true
+    },
+    {
+      "id": "osm-node-640870036",
+      "expectedName": "Reyan",
+      "date": "2027-01-01",
+      "source": "https://www.yellowpages.ca/bus/Ontario/Mississauga/Reyan-Restaurant-Inc/5832668.html",
+      "address": "75 Dundas St W, Mississauga, ON",
+      "cuisine": "Middle Eastern",
+      "referenceType": "directory",
+      "name": "Reyan Restaurant",
+      "highlights": [
+        "Mansaf",
+        "Rice and lamb",
+        "Arabic shawarma"
+      ]
+    },
+    {
+      "id": "osm-node-6000972987",
+      "expectedName": "Chiuchow Man Chinese Restaurant",
+      "date": "2027-01-01",
+      "source": "https://www.enjoy2eat.ca/chiuchowman/index.php",
+      "address": "1177 Central Pkwy W, Unit 69, Mississauga, ON",
+      "cuisine": "Teochew Chinese",
+      "site": "https://www.enjoy2eat.ca/chiuchowman/index.php",
+      "name": "Chiu Chow Man Chinese Restaurant"
+    },
+    {
+      "id": "osm-node-640870057",
+      "expectedName": "Hot Plate",
+      "date": "2027-01-01",
+      "source": "https://www.skipthedishes.com/hot-plate-dundas-street-west",
+      "address": "69 Dundas St W, Mississauga, ON",
+      "cuisine": "Restaurant",
+      "referenceType": "delivery menu"
+    },
+    {
+      "id": "osm-node-708779931",
+      "expectedName": "Orchard Family Restaurant",
+      "date": "2027-01-01",
+      "source": "https://www.orchardfamilyrestaurant.com/ontat",
+      "address": "2550 Hurontario St, Mississauga, ON",
+      "cuisine": "Family diner",
+      "site": "https://www.orchardfamilyrestaurant.com/",
+      "features": [
+        "Brunch"
+      ]
+    },
+    {
+      "id": "osm-node-7705368744",
+      "expectedName": "Chi's Congee and Noodle house",
+      "date": "2027-01-01",
+      "source": "https://www.yellowpages.ca/bus/Ontario/Mississauga/Chi-s-Congee-Noodle-House/2178137.html",
+      "address": "1177 Central Pkwy W, Mississauga, ON",
+      "cuisine": "Chinese",
+      "referenceType": "directory",
+      "highlights": [
+        "Congee",
+        "Wonton soup",
+        "Chow mein"
+      ]
+    },
+    {
+      "id": "osm-node-7140125362",
+      "expectedName": "Star Fast Food",
+      "date": "2027-01-01",
+      "source": "https://www.starfastfood.ca/contact",
+      "address": "1177 Central Pkwy W, Unit 64, Mississauga, ON",
+      "cuisine": "Hong Kong-style café",
+      "site": "https://www.starfastfood.ca/",
+      "secondarySource": "https://starfastfoodrestaurant.com/location/"
+    },
+    {
+      "id": "osm-node-12993270334",
+      "expectedName": "Young St Karaoke Lounge",
+      "date": "2027-01-01",
+      "source": "https://www.ystktv.ca/contacts.html",
+      "address": "1177 Central Pkwy W, Unit 63, Mississauga, ON",
+      "cuisine": "Karaoke lounge",
+      "site": "https://www.ystktv.ca/",
+      "reviewReference": "https://www.opentable.ca/restaurant/profile/1392328"
+    },
+    {
+      "id": "osm-node-2111375373",
+      "expectedName": "Ice N Spice",
+      "date": "2027-01-01",
+      "source": "https://iceandspice.ca/contact/",
+      "address": "380 Lakeshore Rd E, Mississauga, ON",
+      "cuisine": "Indian and Hakka",
+      "site": "https://iceandspice.ca/"
+    },
+    {
+      "id": "osm-node-12993286283",
+      "expectedName": "Noodle Fans",
+      "date": "2027-01-01",
+      "source": "https://noodlefans.net/",
+      "address": "1177 Central Pkwy W, Mississauga, ON",
+      "cuisine": "Chinese noodles",
+      "site": "https://noodlefans.net/",
+      "highlights": [
+        "Hand-pulled beef noodles",
+        "Grilled oysters with garlic",
+        "Spicy BBQ tilapia"
+      ]
+    },
+    {
+      "id": "osm-node-12993286282",
+      "expectedName": "Shi Miao Dao Yunnan Rice Noodle",
+      "date": "2027-01-01",
+      "source": "https://www.tensecondsnoodle.ca/",
+      "address": "1177 Central Pkwy W, Mississauga, ON",
+      "cuisine": "Yunnan Chinese",
+      "site": "https://www.tensecondsnoodle.ca/",
+      "menu": "https://www.tensecondsnoodle.ca/menu",
+      "highlights": [
+        "Yunnan cross-bridge rice noodles"
+      ]
+    },
+    {
+      "id": "osm-node-1852344007",
+      "expectedName": "Bobby's Hideaway",
+      "date": "2027-01-01",
+      "source": "https://ca.bobbyshideaway.com/mississauga-bobby-s-hideaway-locations",
+      "address": "398 Lakeshore Rd E, Mississauga, ON",
+      "cuisine": "Breakfast and family dining",
+      "site": "https://ca.bobbyshideaway.com/mississauga-bobby-s-hideaway-locations",
+      "features": [
+        "Brunch"
+      ]
+    },
+    {
+      "id": "osm-node-13000091530",
+      "expectedName": "Starbucks",
+      "date": "2027-01-01",
+      "source": "https://api.metro.ca/en/services/starbucks",
+      "address": "910 Southdown Rd, inside Metro, Mississauga, ON",
+      "cuisine": "Coffee shop",
+      "referenceType": "host retailer"
+    },
+    {
+      "id": "osm-node-2687983389",
+      "expectedName": "KFC",
+      "date": "2027-01-01",
+      "source": "https://www.yellowpages.ca/bus/Ontario/Mississauga/KFC/103132842.html",
+      "address": "950 Southdown Rd, Unit 81, Mississauga, ON",
+      "cuisine": "Fried chicken",
+      "referenceType": "directory"
+    },
+    {
+      "id": "osm-way-260087152",
+      "expectedName": "Tim Hortons",
+      "date": "2027-01-01",
+      "source": "https://locations.timhortons.ca/en/on/mississauga/2165-royal-windsor-dr/",
+      "address": "2165 Royal Windsor Dr, Mississauga, ON",
+      "cuisine": "Coffee shop",
+      "site": "https://locations.timhortons.ca/en/on/mississauga/2165-royal-windsor-dr/"
+    },
+    {
+      "id": "osm-node-3956980917",
+      "expectedName": "Tim Hortons",
+      "date": "2027-01-01",
+      "source": "https://www.timhortons.com/store-locator/store/108163/1151-dundas-street-west--mississauga--ontario--l5c-1h7",
+      "address": "1151 Dundas St W, Mississauga, ON",
+      "cuisine": "Coffee shop",
+      "site": "https://www.timhortons.com/store-locator/store/108163/1151-dundas-street-west--mississauga--ontario--l5c-1h7"
+    },
+    {
+      "id": "osm-node-7195643365",
+      "expectedName": "Subway",
+      "date": "2027-01-01",
+      "source": "https://restaurants.subway.com/canada/on/mississauga/1151-dundas-street-west",
+      "address": "1151 Dundas St W, Mississauga, ON",
+      "cuisine": "Sandwiches",
+      "site": "https://restaurants.subway.com/canada/on/mississauga/1151-dundas-street-west"
+    },
+    {
+      "id": "osm-node-7195643366",
+      "expectedName": "Gino's Pizza",
+      "date": "2027-01-01",
+      "source": "https://www.tripadvisor.ca/Restaurant_Review-g154996-d5080571-Reviews-Gino_s_Pizza_Store_103-Mississauga_Ontario.html",
+      "address": "1151 Dundas St W, Mississauga, ON",
+      "cuisine": "Pizza",
+      "referenceType": "directory",
+      "reviewReference": "https://www.tripadvisor.ca/Restaurant_Review-g154996-d5080571-Reviews-Gino_s_Pizza_Store_103-Mississauga_Ontario.html"
+    },
+    {
+      "id": "osm-node-3412037008",
+      "expectedName": "Pizza Nova",
+      "date": "2027-01-01",
+      "source": "https://www.skipthedishes.com/pizza-nova-hurontario-street",
+      "address": "1211 Hurontario St, Mississauga, ON",
+      "cuisine": "Pizza",
+      "referenceType": "delivery menu"
+    },
+    {
+      "id": "osm-node-414941746",
+      "expectedName": "Tim Hortons",
+      "date": "2027-01-01",
+      "source": "https://locations.timhortons.ca/en/on/mississauga/1211-hurontario-st/",
+      "address": "1211 Hurontario St, Mississauga, ON",
+      "cuisine": "Coffee shop",
+      "site": "https://locations.timhortons.ca/en/on/mississauga/1211-hurontario-st/"
+    },
+    {
+      "id": "osm-node-3210878997",
+      "expectedName": "Thaï Express",
+      "date": "2027-01-01",
+      "source": "https://locations.thaiexpress.ca/on/mississauga/3077-mavis-rd",
+      "address": "3077 Mavis Rd, Mississauga, ON",
+      "cuisine": "Thai",
+      "site": "https://locations.thaiexpress.ca/on/mississauga/3077-mavis-rd"
+    },
+    {
+      "id": "osm-node-1236695785",
+      "expectedName": "Subway",
+      "date": "2027-01-01",
+      "source": "https://restaurants.subway.com/canada/on/mississauga/2100-hurontario-st",
+      "address": "2100 Hurontario St, inside Rabba, Mississauga, ON",
+      "cuisine": "Sandwiches",
+      "site": "https://restaurants.subway.com/canada/on/mississauga/2100-hurontario-st"
+    },
+    {
+      "id": "osm-node-4537712725",
+      "expectedName": "341 Pizza & Wings",
+      "date": "2027-01-01",
+      "source": "https://341-mississauga.ezonlinefoodorders.com/",
+      "address": "2325 Hurontario St, Mississauga, ON",
+      "cuisine": "Pizza",
+      "site": "https://341-mississauga.ezonlinefoodorders.com/"
+    },
+    {
+      "id": "osm-node-2181858474",
+      "expectedName": "Mary Brown's",
+      "date": "2027-01-01",
+      "source": "https://www.corner.inc/place/pUi7TLzLDohR",
+      "address": "2400 Dundas St W, Unit 1, Mississauga, ON",
+      "cuisine": "Fried chicken",
+      "referenceType": "directory",
+      "site": "https://marybrowns.com/locations/",
+      "secondarySource": "https://www.pivotalcommercialrealty.com/newpage785c211c"
+    },
+    {
+      "id": "osm-node-4011358234",
+      "expectedName": "Baskin-Robbins",
+      "date": "2027-01-01",
+      "source": "https://www.pivotalcommercialrealty.com/newpage785c211c",
+      "address": "2400 Dundas St W, Mississauga, ON",
+      "cuisine": "Ice cream",
+      "referenceType": "landlord"
+    },
+    {
+      "id": "osm-node-3987029646",
+      "expectedName": "Pita Pit",
+      "date": "2027-01-01",
+      "source": "https://pitapit.ca/restaurants/mississauga-woodchester-mall/",
+      "address": "2400 Dundas St W, Mississauga, ON",
+      "cuisine": "Pitas",
+      "site": "https://pitapit.ca/restaurants/mississauga-woodchester-mall/"
+    },
+    {
+      "id": "osm-way-140809745",
+      "expectedName": "Wendy's",
+      "date": "2027-01-01",
+      "source": "https://locations.wendys.com/canada/on/mississauga/2400-dundas-st-west",
+      "address": "2400 Dundas St W, Mississauga, ON",
+      "cuisine": "Burgers",
+      "site": "https://locations.wendys.com/canada/on/mississauga/2400-dundas-st-west"
+    },
+    {
+      "id": "osm-node-2960534533",
+      "expectedName": "Tim Hortons",
+      "date": "2027-01-01",
+      "source": "https://locations.timhortons.ca/en/on/mississauga/144-dundas-st-w/",
+      "address": "144 Dundas St W, Mississauga, ON",
+      "cuisine": "Coffee shop",
+      "site": "https://locations.timhortons.ca/en/on/mississauga/144-dundas-st-w/"
+    },
+    {
+      "id": "osm-node-2181858316",
+      "expectedName": "Subway",
+      "date": "2027-01-01",
+      "source": "https://restaurants.subway.com/canada/on/mississauga/2458-dundas-st-w",
+      "address": "2458 Dundas St W, Mississauga, ON",
+      "cuisine": "Sandwiches",
+      "site": "https://restaurants.subway.com/canada/on/mississauga/2458-dundas-st-w"
+    },
+    {
+      "id": "osm-node-3987028205",
+      "expectedName": "Booster Juice",
+      "date": "2027-01-01",
+      "source": "https://www.skipthedishes.com/booster-juice-2458-dundas-street-west",
+      "address": "2458 Dundas St W, Mississauga, ON",
+      "cuisine": "Juice and smoothies",
+      "referenceType": "delivery menu"
+    },
+    {
+      "id": "osm-node-1236501054",
+      "expectedName": "McDonald's",
+      "date": "2027-01-01",
+      "source": "https://www.yellowpages.ca/bus/Ontario/MISSISSAUGA/McDonald-s/6944162.html",
+      "address": "2500 Hurontario St, Mississauga, ON",
+      "cuisine": "Burgers",
+      "referenceType": "directory"
+    },
+    {
+      "id": "osm-node-1236502896",
+      "expectedName": "Pizza Pizza",
+      "date": "2027-01-01",
+      "source": "https://www.pizzapizza.ca/restaurant-locator/ontario/mississauga/2500-hurontario-st/",
+      "address": "2500 Hurontario St, Mississauga, ON",
+      "cuisine": "Pizza",
+      "site": "https://www.pizzapizza.ca/restaurant-locator/ontario/mississauga/2500-hurontario-st/"
     }
   ]
 }
