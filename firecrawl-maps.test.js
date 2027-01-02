@@ -26,7 +26,7 @@ test("licensed import retains aggregate, dated hours, review sample and trend; n
   assert.equal(r.maps.hours[0].date,date);
   assert.equal(r.upstream,"google-maps");
   assert.doesNotMatch(JSON.stringify(output),/PRIVATE EXAMPLE|Sample Name/);
-  assert.equal(scoreRatings([row],[r],now)[0].ratingStatus,"Customer only");
+  assert.equal(scoreRatings([row],[r],now)[0].ratingStatus,"Radar rating");
 });
 test("invalid observations cannot create bogus sample trends or rating records",()=>{
   const bad={...place,rating:8};

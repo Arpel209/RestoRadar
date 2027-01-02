@@ -27,7 +27,7 @@ import { renderDeals, dealFilters } from "./deals-ui.js";
 import { addSignals } from "./signals";
 import { mergeDirectory, menuIntelligence, verifiedRecords, todayToronto } from "./intel.js";
 import { itemLabel, offerState, windowLabel } from "./deals.js";
-import { scoreRatings, googleReviewUrl, WEIGHTS, LABELS } from "./ratings.js";
+import { scoreRatings, googleReviewUrl, addRatingGems } from "./ratings.js";
 import { sanitizeMaps } from "./maps-evidence.js";
 import { applyResearch, LORNE_PARK_ORIGIN } from "./research.js";
 import { mergeCivic, applyMunicipalities } from "./civic.js";
@@ -292,7 +292,7 @@ function reindex() {
       site:r.site||(web?.source||""),
       categoryEvidence:ids.flatMap(id=>categoryFacts.get(id)||[])};
   });
-  rows = scoreRatings(addSignals(index(enriched, Date.now(), origin), observations),ratingRecords);
+  rows = addRatingGems(scoreRatings(addSignals(index(enriched, Date.now(), origin), observations),ratingRecords));
 }
 
 function render() {
@@ -354,7 +354,7 @@ function scoreView(r) {
   if (metric === "Specialty") return [r.specialty, "Specialty"];
   if (metric === "Discovery") return [r.discovery, "Discovery"];
   if (metric === "Consistency") return [r.consistency, "Consistency"];
-  if (r.score != null) return [r.score, "Overall"];
+  if (r.score != null) return [r.score, "Radar"];
   if (r.customerScore != null) return [r.customerScore, "Customer"];
   return [r.guideScore, "Guide"];
 }
@@ -386,6 +386,7 @@ function manualPanel(r) {
   <p>${esc(e.date)} · ${link(e.source, "Research source")}${e.secondarySource?" · "+link(e.secondarySource,"Second source"):""}</p>
   ${e.statusNote?`<p><b>Check before visiting:</b> ${esc(e.statusNote)}</p>`:""}
   ${e.address?`<p>${esc(e.address)}</p>`:""}
+  ${e.hours?`<p><b>Published hours:</b> ${esc(e.hours)}</p>`:""}
   ${r.menuHighlights?.length?`<p>Documented menu items: ${esc(r.menuHighlights.join(" · "))}</p>`:""}
   ${e.menu?`<p>${link(e.menu,"Restaurant menu")}</p>`:""}
   ${e.reviewReference?`<p>${link(e.reviewReference,"External review reference")}</p>`:""}
@@ -406,17 +407,11 @@ function mapsPanel(r) {
     <p>${link(source.url,"View current source and individual reviews")}</p></div>`;
 }
 function ratingPanel(r) {
-  const dimensions = Object.entries(WEIGHTS).filter(([key]) => r.dimensions[key] != null);
-  return `<div class="rating-panel"><h3>Rating evidence</h3><p><b>${esc(r.ratingStatus)}</b>${r.coverage > 0 ? ` · ${r.coverage}% overall evidence coverage · ${esc(r.confidence)}` : ""}</p>
-  ${r.adjustedRating != null ? `<p>Adjusted customer score ${r.customerScore}/100 · ${r.ratingCount.toLocaleString()} reviews (largest source sample)</p>` : "<p>No licensed customer-review aggregate currently available.</p>"}
-  <div class="rating-dimensions">${dimensions
-    .map(
-      ([key, weight]) =>
-        `<div><span>${LABELS[key]} <small>${weight}%</small></span><div class="rating-track">${r.dimensions[key] != null ? `<i style="width:${r.dimensions[key]}%"></i>` : ""}</div><b>${r.dimensions[key] != null ? Math.round(r.dimensions[key]) : "—"}</b></div>`,
-    )
-    .join("")}</div>
+  return `<div class="rating-panel"><h3>Rating evidence</h3><p><b>${esc(r.ratingStatus)}</b> · ${esc(r.confidence)} confidence</p>
+  ${r.adjustedRating != null ? `<p>Radar ${r.score}/100 · observed consensus ${r.consensusRating.toFixed(2)}/5 · ${r.ratingCount.toLocaleString()} ratings (largest source)</p>` : "<p>No qualifying customer-review aggregate currently available.</p>"}
+  ${r.gem ? `<p><b>Hidden gem candidate</b> · ${esc(r.gemReason)}</p>` : ""}
   ${r.guideScore != null ? `<p>Editorial guide selection: ${r.guideScore}/100 · ${esc(r.award)}. Not a customer rating.</p>` : ""}
-  ${r.ratingSources.map((x) => `<p>${link(x.url, x.provider)} · ${x.rating.toFixed(1)}/5 · ${x.count.toLocaleString()} reviews · ${esc(x.date)}</p>`).join("")}
+  ${r.ratingSources.map((x) => `<p>${link(x.url, x.upstream && x.upstream!==x.provider ? x.upstream + " via " + x.provider : x.provider)} · ${x.rating.toFixed(1)}/5 · ${x.count.toLocaleString()} reviews · ${esc(x.date)}${x.sourceType==="public snapshot"?" · public snapshot (may lag)":""}</p>`).join("")}
   ${link(googleReviewUrl(r), "Check current Google ratings & reviews")}
   <p><a href="${esc(googleViewerUrl(r))}">View live Google reviews inside RestoRadar</a></p>
   </div>${mapsPanel(r)}`;
@@ -602,15 +597,9 @@ function profile(r) {
 function method() {
   modal(
     `<div class="panel"><h2>Inside the Radar</h2><p>Universal, evidence-led scores. Customer satisfaction takes priority over professional prestige; no personal taste weighting.</p>
- <div class="rating-dimensions">${Object.entries(WEIGHTS)
-   .map(
-     ([k, w]) =>
-       `<div><span>${LABELS[k]}</span><div class="rating-track"><i style="width:${w}%"></i></div><b>${w}%</b></div>`,
-   )
-   .join("")}</div>
- <h3>Customer satisfaction</h3><p>Licensed or first-party review aggregates are adjusted for review volume, source reliability and age. The score uses a 30-review prior at the local cuisine mean (at least 10 other supported venues), otherwise 4.0/5. Latest observation per publisher; each contribution is capped at 500 reviews and decays over 365 days. Review counts are not combined across overlapping sources.</p>
- <h3>Completeness & confidence</h3><p>Each dimension requires source-supported evidence. The six weights total 100%; the overall score appears only when all six dimensions are present. Otherwise we show the customer-only rating or a separately labelled editorial guide indicator. Conflicting sources are flagged; absence of ratings does not mean poor quality. Current Google ratings can be checked directly by following the review link. Maps-sourced rating observations are only imported from a feed with explicit publication and derived-ranking authorization. Review text and reviewer identities are never stored. Live source links remain available.</p>
- <h3>Other dimensions</h3><p>Value compares satisfaction against documented prices; specialty measures repeated praise for identifiable dishes; consistency requires comparable review evidence; discovery measures documented unusual dishes and ingredients; service reflects service and atmosphere. A cuisine tag, menu wording, or price tier alone is not a customer evaluation. Old guide selections are provisional editorial evidence only.</p>
+ <h3>Radar rating</h3><p>Customer-review consensus on a 100-point scale. Relative platform weights: Google 60, OpenTable 20, Tripadvisor 10, Yelp 10; other sources 10. Only available sources participate. Each weight is discounted for small samples, observation age and source reliability. Multiple copies of the same review platform count once. The score shrinks toward 4.0/5 with a 30-review prior and a conservative effective sample capped at 1,000. Review counts are never summed across platforms.</p>
+ <h3>Confidence & dates</h3><p>Public numerical snapshots are dated observations, sometimes from indexed or mirrored pages; they may lag. Direct sources receive higher reliability than mirrors. Substantial disagreements between sources with at least 30 ratings are flagged. Missing customer evidence stays unrated, and editorial guide selections remain separate. Value, specialty and other optional scores appear only when explicitly measured.</p>
+ <h3>Hidden gems</h3><p>Strong customer consensus and a modest review footprint: at least 30 ratings, 4.5/5 or better on Google (up to 750 ratings) or OpenTable (up to 300 if Google unavailable), consensus at least 4.4, and no major supported disagreement. Candidates are ordered by quality and relative obscurity; counts are an attention proxy, not foot traffic.</p>
  <h3>Sources</h3><div class="links">${link("https://open.toronto.ca/dataset/dinesafe/", "Toronto Public Health")}${link("https://open.toronto.ca/open-data-license/", "Toronto open-data terms")}${link("https://www.arcgis.com/home/item.html?id=073787e3977e4e2e9c68ff13093b6d9e","Mississauga business directory")}${link("https://mississauga.maps.arcgis.com/sharing/rest/content/items/961c790805c14d8da258ec91bf4117e3/data","Mississauga data terms")}${link("https://data.ontario.ca/dataset/municipal-boundaries","Ontario municipal boundaries")}${link("https://www.ontario.ca/page/open-government-licence-ontario","Ontario data licence")}${link("https://www.openstreetmap.org/copyright", "OpenStreetMap contributors · ODbL")}${link("https://github.com/AlbertFranquet/michelin-map", "Guide archive")}${link("https://github.com/abobabo91/michelin-map", "Date cross-check")}${link("https://github.com/petedilworth/happy-hour-toronto", "Deal archive")}${link("https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/blob/HEAD/events.json", "Events & local venues")}</div><p>Featured is a curated order. Distances are straight-line from the selected origin (default Lorne Park neighbourhood). Images are AI illustrations of cuisines.</p></div>`,
     "Sources & scoring",
   );

@@ -14,7 +14,7 @@ import { civicCoverage, recentLicenceLeads } from "./civic.js";
 import { clean } from "./engine.js";
 import { filterDeals, itemLabel, windowLabel, torontoClock } from "./deals.js";
 import { groups, classifyRankings } from "./rankings.js";
-import { googleReviewUrl, LABELS } from "./ratings.js";
+import { googleReviewUrl, rankGems } from "./ratings.js";
 const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
 const link = (url, label) =>
@@ -28,7 +28,7 @@ const name = (r) =>
   `<button class="intel-name" data-id="${esc(r.id)}">${esc(r.name)}</button>`;
 const empty = (t) => `<p class="intel-empty">${esc(t)}</p>`;
 const row = (r, detail = "") =>
-  `<div class="intel-row"><div>${name(r)}<p>${esc([r.area, r.cuisine, r.price, r.km.toFixed(1) + " km"].filter(Boolean).join(" · "))}</p>${detail ? `<p>${esc(detail)}</p>` : ""}</div>${r.score != null ? `<b class="intel-score">${r.score}<small>Overall</small></b>` : r.customerScore != null ? `<b class="intel-score">${r.customerScore}<small>Customer</small></b>` : r.guideScore != null ? `<b class="intel-score guide-badge">${r.guideScore}<small>Guide</small></b>` : `<span class="intel-unrated">Unrated</span>`}</div>`;
+  `<div class="intel-row"><div>${name(r)}<p>${esc([r.area, r.cuisine, r.price, r.km.toFixed(1) + " km"].filter(Boolean).join(" · "))}</p>${detail ? `<p>${esc(detail)}</p>` : ""}</div>${r.score != null ? `<b class="intel-score">${r.score}<small>Radar</small></b>` : r.customerScore != null ? `<b class="intel-score">${r.customerScore}<small>Customer</small></b>` : r.guideScore != null ? `<b class="intel-score guide-badge">${r.guideScore}<small>Guide</small></b>` : `<span class="intel-unrated">Unrated</span>`}</div>`;
 const list = (rows, msg, detail) =>
   rows.length ? rows.map((r) => row(r, detail?.(r))).join("") : empty(msg);
 const section = (heading, body, sub = "") =>
@@ -92,7 +92,7 @@ export function renderIntel(page, el, state) {
   const cov = page==="Briefing"||page==="Market"?coverage(scoped):null,
     dishes = page === "Dish Atlas" ? atlas(scoped, menuIntelligence(facts).latest) : page === "Briefing" ? atlas(scoped) : [];
   const rising = scoped.filter((r) => r.evidence?.trend === "Improving");
-  const gems = scoped.filter((r) => r.gem);
+  const gems = rankGems(scoped);
   const events = agenda
     .filter((e) => e.date >= todayToronto())
     .sort((a, b) => a.date.localeCompare(b.date));
@@ -127,18 +127,18 @@ export function renderIntel(page, el, state) {
     const top = (localTop.length?localTop:powerRank(scoped, "Best value")).slice(0, 3);
     const rare = powerRank(scoped, "Rare discoveries").slice(0, 3);
     const today = todayToronto();
-    const popular = scoped.filter(r=>r.km<=Math.min(radius,10)&&r.manualEvidence?.reportedGoogle?.count>0&&!r.ratingIdentityUncertain&&r.manualEvidence?.status!=="verify").sort((a,b)=>b.manualEvidence.reportedGoogle.count-a.manualEvidence.reportedGoogle.count||a.km-b.km).slice(0,8);
-    const popularList=popular.map(r=>{const c=r.manualEvidence.reportedGoogle;return `<div class="intel-row"><div>${name(r)}<p>${r.km.toFixed(1)} km · ${c.count.toLocaleString()}${c.qualifier==="at least"?"+":""} reported reviews · ${link(c.source,"Venue source")}</p></div><b class="intel-score">${c.rating.toFixed(1)}<small>Claim /5</small></b></div>`}).join("");
+    const popular = scoped.filter(r=>r.km<=Math.min(radius,10)&&r.ratingCount>0).sort((a,b)=>b.ratingCount-a.ratingCount||a.km-b.km).slice(0,8);
+    const popularList=list(popular,"No sourced rating counts in this radius.",r=>r.ratingCount.toLocaleString()+" ratings (largest source) · "+r.confidence+" confidence");
     const ratingPct = coveragePercent(cov.customerRated,scoped.length);
     const source = (label, stamp, days) => `<div><small>${label}</small><strong>${date(stamp)}</strong><span>${sourceStatus(stamp,today,days)}</span></div>`;
     el.innerHTML = `<div class="intel-edition">${esc(origin?.name||"GTA")} · ${date(today)}<span>${scoped.length.toLocaleString()} mapped listings</span></div>
       <div class="intel-grid">
-      ${section("Popular nearby",popularList||empty("No venue-published review counts in this radius."),"Within "+Math.min(radius,10)+" km · ordered by venue-reported Google review volume, not quality. Not live or used for rankings.")}
+      ${section("Popular nearby",popularList,"Within "+Math.min(radius,10)+" km · ordered by largest observed review count, not quality. Counts are dated snapshots.")}
       ${section("Today’s deals", todaysDeals.slice(0,3).map(dealBrief).join("") + (todaysDeals.length===0?empty("No venue-published offers for today in the selected radius."):"") + btn("Deal Radar","Find more deals"), "Published schedules, not live availability")}
       <div class="intel-feature">${section("The dining opportunity", list(top, "No scored options.", (r) => (r.value != null ? "Value " + r.value + "/100" : r.award + " · guide value " + r.guideValue + "/100")) + btn("Rankings", "Full rankings"), localTop.length?"Nearby customer value evidence or guide picks":"Wider-area picks; no qualifying nearby options")}</div>
       ${section("Something new to try", list(rare, "No rare dish annotations.", detail) + btn("Dish Atlas", "Explore the atlas"), "Rare within the current dataset")}
       ${section("Rising stars", list(rising, "No corroborated positive trends yet.", (r) => r.evidence.trend) + btn("Signals", "View signals"))}
-      ${section("Hidden gems", list(gems, "No candidates meet the independent evidence threshold yet.") + btn("Signals", "View signals"))}
+      ${section("Hidden gems", list(gems.slice(0,10), "No candidates meet the rating and audience thresholds in this radius.",r=>r.gemReason) + btn("Signals", "View signals"))}
       ${section("Upcoming", events.slice(0, 4).map(eventLine).join("") || empty("No dated events."))}
       </div>
       <section class="evidence-ledger" aria-label="Evidence coverage">
@@ -280,7 +280,7 @@ export function renderIntel(page, el, state) {
     const cache = new Map(all.map((k) => [k, classifyRankings(scoped, k)]));
     const scoreLabel = (m) =>
       ({
-        score: "Overall",
+        score: "Radar",
         customerScore: "Customer",
         value: "Value",
         specialty: "Specialty",
@@ -407,7 +407,7 @@ export function renderIntel(page, el, state) {
     el.innerHTML = `<div class="intel-grid">
     ${section("Opening radar", leadList("opening")+list(licenceLeads.slice(0,12),"No recent licence records in the available source.",r=>"Eating establishment licence issued "+r.civic.licence.issued), "Licence issuance is a research lead, not proof of an opening. The available source may be historical.")}
     ${section("Rising stars", list(rising, "Awaiting comparable independent reviews."))}
-    ${section("Hidden gems", list(gems, "Awaiting independent peer comparisons."))}
+    ${section("Hidden gems", list(gems, "No qualifying candidates in this radius.",r=>r.gemReason))}
     ${section(
       "Quality & review forensics",
       list(

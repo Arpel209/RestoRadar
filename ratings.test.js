@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   scoreRatings,
-  WEIGHTS,
+  addRatingGems, rankGems,
   googleReviewUrl,
   validRating,
 } from "./ratings.js";
@@ -11,6 +11,8 @@ import { index } from "./engine.js";
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { mergeDirectory } from "./intel.js";
+import { mergeCivic, applyMunicipalities } from "./civic.js";
+import { applyResearch, LORNE_PARK_ORIGIN } from "./research.js";
 const now = Date.parse("2027-01-01");
 const base = {
   provider: "Licensed source",
@@ -42,14 +44,10 @@ test("higher review volume and recent source support increase confidence", () =>
   const scored = scoreRatings(rows, [a, b, c], now);
   assert(scored[1].customerScore > scored[0].customerScore);
   assert(scored[0].customerScore > scored[2].customerScore);
-  assert.equal(scored[1].score, null);
-  assert.equal(scored[1].coverage, 40);
+  assert.equal(scored[1].score, scored[1].customerScore);
+  assert.equal(scored[1].coverage, 100);
 });
-test("complete evidence applies six exact weights, missing evidence stays missing", () => {
-  assert.equal(
-    Object.values(WEIGHTS).reduce((a, b) => a + b),
-    100,
-  );
+test("optional dimensions are reported independently and do not change the Radar score", () => {
   const source = {
     ...base,
     id: "a",
@@ -65,15 +63,9 @@ test("complete evidence applies six exact weights, missing evidence stays missin
   };
   const [r] = scoreRatings(rows, [source], now);
   assert.equal(r.coverage, 100);
-  assert.equal(
-    r.score,
-    Math.round(
-      Object.entries(WEIGHTS).reduce(
-        (sum, [k, w]) => sum + (r.dimensions[k] * w) / 100,
-        0,
-      ),
-    ),
-  );
+  assert.equal(r.score, scoreRatings(rows,[{...source,dimensions:undefined}],now)[0].score);
+  assert.equal(r.value,90);
+  assert.equal(scoreRatings(rows,[{...source,dimensions:undefined}],now)[0].value,null);
   assert(!validRating({ ...source, rights: "" }, now));
   assert(!validRating({ ...source, date: "2030-01-01" }, now));
 });
@@ -104,4 +96,40 @@ test("authorized mirrors sharing an upstream review pool are counted once",()=>{
   assert(result.ratingSources.includes(mirror));
   assert.equal(result.confidence,"Conflicting sources");
   assert(!validRating({...a,upstream:"!"},now));
+});
+
+test("public seed has matched IDs, no duplicate pools, and at least ten actual gem candidates",()=>{
+  const research=JSON.parse(readFileSync("public/local-research.json"));
+  const sources=JSON.parse(readFileSync("public/ratings.json")).records;
+  const directory=JSON.parse(gunzipSync(readFileSync("public/directory.json.gz"))).rows;
+  const {rows:guide}=JSON.parse(readFileSync("public/guide.json"));
+  const civic=JSON.parse(gunzipSync(readFileSync("public/civic.json.gz")));
+  const municipalities=JSON.parse(gunzipSync(readFileSync("public/municipalities.json.gz")));
+  const local=JSON.parse(readFileSync("public/local.json"));
+  const combined=applyResearch(mergeCivic(mergeDirectory([...guide,...local],applyMunicipalities(directory,municipalities.cities),research,"2027-01-02"),civic.rows),research,"2027-01-02");
+  const mapped=index(combined,Date.parse("2027-01-02"),LORNE_PARK_ORIGIN);
+  const scored=addRatingGems(scoreRatings(mapped,sources,Date.parse("2027-01-02")));
+  assert(sources.length>=135);
+  assert(new Set(sources.map(x=>[x.id,x.upstream,x.date].join("|"))).size===sources.length);
+  assert(sources.every(x=>validRating(x,Date.parse("2027-01-02"))));
+  const gems=rankGems(scored,40);
+  assert(gems.length>=10, "Only "+gems.length+" gems");
+  assert(gems.every(x=>x.ratingCount>=30&&x.gemReason&&x.score!=null));
+  assert(scored.filter(r=>r.score!=null).length>=70);
+  assert(gems.filter(r=>r.km<=5).length>=10);
+  assert(!scored.find(r=>r.name==="Hexagon"&&r.score!=null));
+});
+test("tiny conflicting sample is downweighted; supported disagreement is flagged",()=>{
+  const a={...base,id:"a",upstream:"Google",rating:4.8,count:400};
+  const b={...base,id:"a",upstream:"Tripadvisor",rating:1,count:1};
+  const [r]=scoreRatings(rows,[a,b],now);
+  assert(r.consensusRating>4.7);
+  assert.notEqual(r.confidence,"Conflicting sources");
+  assert.equal(scoreRatings(rows,[a,{...b,count:100}],now)[0].confidence,"Conflicting sources");
+});
+
+test("Google Maps and Google aliases cannot double-count",()=>{
+  const a={...base,id:"a",upstream:"google-maps",rating:4.5,count:300};
+  const b={...a,upstream:"Google",date:"2026-12-25",url:"https://mirror.example/a",rating:4.6};
+  assert.equal(scoreRatings(rows,[a,b],now)[0].ratingSources.length,1);
 });

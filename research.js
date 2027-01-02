@@ -33,7 +33,7 @@ export function applyResearch(rows, data, now) {
     if(!e)return [row];
     if(["closed","exclude"].includes(e.status))return [];
     const fields={};
-    for(const k of ["name","address","cuisine","category"])if(typeof e[k]==="string" && e[k].trim())fields[k]=e[k];
+    for(const k of ["name","address","cuisine","category","hours"])if(typeof e[k]==="string" && e[k].trim())fields[k]=e[k];
     if(safeUrl(e.site))fields.site=e.site;
     if(validPlaceId(e.googlePlaceId))fields.googlePlaceId=e.googlePlaceId;
     const highlights=Array.isArray(e.highlights)?e.highlights.filter(x=>typeof x==="string"&&x.trim()).slice(0,8):[];
