@@ -1,0 +1,5590 @@
+{
+  "version": 1,
+  "observed": "2027-01-02",
+  "venues": [
+    {
+      "id": "osm-node-900293867",
+      "restaurantId": "osm-node-900293867",
+      "name": "Pump House Grille Co.",
+      "address": "40 Lakeshore Rd E, Mississauga",
+      "offers": [
+        {
+          "id": "happy",
+          "title": "Daily happy hour",
+          "type": "happy-hour",
+          "source": "https://pumphousegrilleco.com/happy-hour/",
+          "checked": "2027-01-01",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "start": "15:00",
+              "end": "18:00"
+            },
+            {
+              "days": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "start": "21:00",
+              "end": "close"
+            }
+          ],
+          "items": [
+            {
+              "name": "High Grade IPA",
+              "kind": "beer",
+              "price": 7,
+              "currency": "CAD",
+              "unit": "16 oz"
+            },
+            {
+              "name": "Michelob Ultra",
+              "kind": "beer",
+              "price": 8,
+              "currency": "CAD",
+              "unit": "18 oz"
+            },
+            {
+              "name": "Alexander Keith's",
+              "kind": "beer",
+              "price": 8,
+              "currency": "CAD",
+              "unit": "18 oz"
+            },
+            {
+              "name": "Wine by the glass",
+              "kind": "wine",
+              "discount": "$3 off",
+              "unit": "glass"
+            },
+            {
+              "name": "Aperol Spritz",
+              "kind": "cocktail",
+              "price": 10,
+              "currency": "CAD"
+            },
+            {
+              "name": "Espresso Martini",
+              "kind": "cocktail",
+              "price": 10,
+              "currency": "CAD"
+            },
+            {
+              "name": "Old Fashioned",
+              "kind": "cocktail",
+              "price": 10,
+              "currency": "CAD"
+            },
+            {
+              "name": "Classic Margarita",
+              "kind": "cocktail",
+              "price": 10,
+              "currency": "CAD"
+            },
+            {
+              "name": "Nashville chicken sliders",
+              "kind": "food",
+              "price": 13,
+              "currency": "CAD",
+              "unit": "3 pieces"
+            },
+            {
+              "name": "Smash sliders",
+              "kind": "food",
+              "price": 13,
+              "currency": "CAD",
+              "unit": "3 pieces"
+            },
+            {
+              "name": "BBQ short rib sliders",
+              "kind": "food",
+              "price": 14,
+              "currency": "CAD",
+              "unit": "3 pieces"
+            },
+            {
+              "name": "Spicy tuna roll",
+              "kind": "food",
+              "price": 12,
+              "currency": "CAD"
+            },
+            {
+              "name": "Crispy tofu roll",
+              "kind": "food",
+              "price": 12,
+              "currency": "CAD"
+            },
+            {
+              "name": "Jalapeño spinach dip",
+              "kind": "food",
+              "price": 13,
+              "currency": "CAD"
+            },
+            {
+              "name": "Calamari",
+              "kind": "food",
+              "price": 13,
+              "currency": "CAD"
+            },
+            {
+              "name": "Truffle parmesan fries",
+              "kind": "food",
+              "price": 8,
+              "currency": "CAD"
+            },
+            {
+              "name": "Sweet potato fries",
+              "kind": "food",
+              "price": 8,
+              "currency": "CAD"
+            },
+            {
+              "name": "Wings",
+              "kind": "food",
+              "price": 15,
+              "currency": "CAD",
+              "unit": "1 lb"
+            }
+          ],
+          "note": "Wine discount excludes house wines."
+        },
+        {
+          "id": "wings",
+          "title": "Monday wings",
+          "type": "weekly",
+          "source": "https://pumphousegrilleco.com/daily-specials-pump-house-grille-co-port-credit-mississauga/",
+          "checked": "2027-01-01",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                1
+              ],
+              "start": null,
+              "end": null
+            }
+          ],
+          "items": [
+            {
+              "name": "Wings",
+              "kind": "food",
+              "discount": "$5 off",
+              "unit": "per lb"
+            }
+          ],
+          "note": "All day."
+        },
+        {
+          "id": "taco",
+          "title": "Tuesday tacos & tequila",
+          "type": "weekly",
+          "source": "https://pumphousegrilleco.com/daily-specials-pump-house-grille-co-port-credit-mississauga/",
+          "checked": "2027-01-01",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                2
+              ],
+              "start": null,
+              "end": null
+            }
+          ],
+          "items": [
+            {
+              "name": "Birria tacos",
+              "kind": "food"
+            },
+            {
+              "name": "Tequila specials",
+              "kind": "spirits"
+            }
+          ],
+          "note": "All day; price not published."
+        },
+        {
+          "id": "wine",
+          "title": "Wednesday wine",
+          "type": "weekly",
+          "source": "https://pumphousegrilleco.com/daily-specials-pump-house-grille-co-port-credit-mississauga/",
+          "checked": "2027-01-01",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                3
+              ],
+              "start": null,
+              "end": null
+            }
+          ],
+          "items": [
+            {
+              "name": "Wine bottles",
+              "kind": "wine",
+              "discount": "$15 off",
+              "unit": "bottle"
+            }
+          ],
+          "note": "All day."
+        },
+        {
+          "id": "craft",
+          "title": "Thursday craft beer",
+          "type": "weekly",
+          "source": "https://pumphousegrilleco.com/daily-specials-pump-house-grille-co-port-credit-mississauga/",
+          "checked": "2027-01-01",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                4
+              ],
+              "start": null,
+              "end": null
+            }
+          ],
+          "items": [
+            {
+              "name": "Ontario craft pint",
+              "kind": "beer",
+              "price": 7,
+              "currency": "CAD",
+              "unit": "pint"
+            }
+          ],
+          "note": "All day."
+        }
+      ]
+    },
+    {
+      "id": "osm-node-1349694418",
+      "restaurantId": "osm-node-1349694418",
+      "name": "The Clarkson Pump & Patio",
+      "address": "1744 Lakeshore Rd W, Mississauga",
+      "offers": [
+        {
+          "id": "happy",
+          "title": "Daily happy hour",
+          "type": "happy-hour",
+          "source": "https://clarksonpump.com/happy-hour/",
+          "checked": "2027-01-01",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "start": "15:00",
+              "end": "18:00"
+            },
+            {
+              "days": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "start": "21:00",
+              "end": "close"
+            }
+          ],
+          "items": [
+            {
+              "name": "Canadian",
+              "kind": "beer",
+              "price": 7,
+              "currency": "CAD",
+              "unit": "20 oz"
+            },
+            {
+              "name": "Coors Light",
+              "kind": "beer",
+              "price": 7,
+              "currency": "CAD",
+              "unit": "20 oz"
+            },
+            {
+              "name": "High Grade IPA",
+              "kind": "beer",
+              "price": 7,
+              "currency": "CAD",
+              "unit": "16 oz"
+            },
+            {
+              "name": "Rail double with mix",
+              "kind": "spirits",
+              "price": 7,
+              "currency": "CAD",
+              "unit": "2 oz"
+            },
+            {
+              "name": "Vineland Chardonnay or Cabernet",
+              "kind": "wine",
+              "price": 7,
+              "currency": "CAD",
+              "unit": "6 oz"
+            },
+            {
+              "name": "Jalapeño poppers",
+              "kind": "food",
+              "price": 9,
+              "currency": "CAD"
+            },
+            {
+              "name": "Cajun lattice fries",
+              "kind": "food",
+              "price": 9,
+              "currency": "CAD"
+            },
+            {
+              "name": "Junior firecracker chicken",
+              "kind": "food",
+              "price": 9,
+              "currency": "CAD",
+              "unit": "half portion"
+            }
+          ],
+          "note": "Dine-in; times and menu subject to change."
+        },
+        {
+          "id": "wings",
+          "title": "Monday wings",
+          "type": "weekly",
+          "source": "https://clarksonpump.com/daily-specials/",
+          "checked": "2027-01-01",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                1
+              ],
+              "start": null,
+              "end": null
+            }
+          ],
+          "items": [
+            {
+              "name": "Wings",
+              "kind": "food",
+              "discount": "$5 off",
+              "unit": "per lb"
+            }
+          ],
+          "note": "Dine-in."
+        },
+        {
+          "id": "taco",
+          "title": "Tuesday tacos",
+          "type": "weekly",
+          "source": "https://clarksonpump.com/daily-specials/",
+          "checked": "2027-01-01",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                2
+              ],
+              "start": null,
+              "end": null
+            }
+          ],
+          "items": [
+            {
+              "name": "Tacos",
+              "kind": "food",
+              "discount": "$5 off"
+            },
+            {
+              "name": "Margaritas",
+              "kind": "cocktail",
+              "price": 10,
+              "currency": "CAD"
+            },
+            {
+              "name": "Modelo",
+              "kind": "beer",
+              "price": 10,
+              "currency": "CAD"
+            }
+          ],
+          "note": "Dine-in."
+        },
+        {
+          "id": "craft",
+          "title": "Thursday craft beer",
+          "type": "weekly",
+          "source": "https://clarksonpump.com/daily-specials/",
+          "checked": "2027-01-01",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                4
+              ],
+              "start": null,
+              "end": null
+            }
+          ],
+          "items": [
+            {
+              "name": "Ontario craft pint",
+              "kind": "beer",
+              "price": 7,
+              "currency": "CAD",
+              "unit": "pint"
+            }
+          ],
+          "note": "Dine-in."
+        }
+      ]
+    },
+    {
+      "id": "osm-node-1818454092",
+      "restaurantId": "osm-node-1818454092",
+      "name": "Molkagtez Mexican Cuisine",
+      "address": "89 Lakeshore Rd E, Mississauga",
+      "offers": [
+        {
+          "id": "spritz",
+          "title": "Daily spritz",
+          "type": "happy-hour",
+          "source": "https://molkagtez.com/daily-specials-port-credit",
+          "checked": "2027-01-01",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "start": "12:00",
+              "end": "17:00"
+            }
+          ],
+          "items": [
+            {
+              "name": "Select spritz cocktails",
+              "kind": "cocktail",
+              "price": 12,
+              "currency": "CAD"
+            }
+          ]
+        },
+        {
+          "id": "mon",
+          "title": "Monday margaritas",
+          "type": "weekly",
+          "source": "https://molkagtez.com/daily-specials-port-credit",
+          "checked": "2027-01-01",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                1
+              ],
+              "start": null,
+              "end": null
+            }
+          ],
+          "items": [
+            {
+              "name": "Margaritas (10 flavours)",
+              "kind": "cocktail",
+              "price": 10,
+              "currency": "CAD"
+            },
+            {
+              "name": "Simple nachos",
+              "kind": "food",
+              "price": 10,
+              "currency": "CAD"
+            },
+            {
+              "name": "Guacamole",
+              "kind": "food",
+              "price": 10,
+              "currency": "CAD"
+            }
+          ]
+        },
+        {
+          "id": "tue",
+          "title": "Taco Tuesday",
+          "type": "weekly",
+          "source": "https://molkagtez.com/daily-specials-port-credit",
+          "checked": "2027-01-01",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                2
+              ],
+              "start": null,
+              "end": null
+            }
+          ],
+          "items": [
+            {
+              "name": "Tacos",
+              "kind": "food",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "each"
+            },
+            {
+              "name": "Domestic beer",
+              "kind": "beer",
+              "price": 6,
+              "currency": "CAD"
+            },
+            {
+              "name": "Tequila shot",
+              "kind": "spirits",
+              "price": 5,
+              "currency": "CAD"
+            },
+            {
+              "name": "Imported beer",
+              "kind": "beer",
+              "price": 7.5,
+              "currency": "CAD"
+            }
+          ],
+          "note": "Chilango tacos excluded."
+        },
+        {
+          "id": "wed",
+          "title": "Wednesday specials",
+          "type": "weekly",
+          "source": "https://molkagtez.com/daily-specials-port-credit",
+          "checked": "2027-01-01",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                3
+              ],
+              "start": null,
+              "end": null
+            }
+          ],
+          "items": [
+            {
+              "name": "Bulldog",
+              "kind": "cocktail",
+              "price": 17,
+              "currency": "CAD"
+            },
+            {
+              "name": "Quesabirrias",
+              "kind": "food",
+              "price": 22,
+              "currency": "CAD",
+              "unit": "4 pieces"
+            },
+            {
+              "name": "Choriqueso",
+              "kind": "food",
+              "price": 9.5,
+              "currency": "CAD"
+            },
+            {
+              "name": "Wine bottles and glasses",
+              "kind": "wine",
+              "discount": "50% off"
+            }
+          ]
+        },
+        {
+          "id": "thu",
+          "title": "Thursday specials",
+          "type": "weekly",
+          "source": "https://molkagtez.com/daily-specials-port-credit",
+          "checked": "2027-01-01",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                4
+              ],
+              "start": null,
+              "end": null
+            }
+          ],
+          "items": [
+            {
+              "name": "Molcajete",
+              "kind": "food",
+              "price": 47.99,
+              "currency": "CAD"
+            },
+            {
+              "name": "Fajitas",
+              "kind": "food",
+              "price": 22.99,
+              "currency": "CAD"
+            },
+            {
+              "name": "Mexican mule or mojito",
+              "kind": "cocktail",
+              "price": 10,
+              "currency": "CAD"
+            }
+          ]
+        },
+        {
+          "id": "fri",
+          "title": "Friday happy hour",
+          "type": "happy-hour",
+          "source": "https://molkagtez.com/daily-specials-port-credit",
+          "checked": "2027-01-01",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                5
+              ],
+              "start": "14:00",
+              "end": "17:00"
+            }
+          ],
+          "items": [
+            {
+              "name": "Appetizers",
+              "kind": "food",
+              "discount": "$3 off"
+            },
+            {
+              "name": "Selected cocktails",
+              "kind": "cocktail",
+              "price": 12,
+              "currency": "CAD"
+            },
+            {
+              "name": "Jose Cuervo shots",
+              "kind": "spirits",
+              "price": 5,
+              "currency": "CAD"
+            }
+          ]
+        },
+        {
+          "id": "sat",
+          "title": "Saturday afternoon happy hour",
+          "type": "happy-hour",
+          "source": "https://molkagtez.com/daily-specials-port-credit",
+          "checked": "2027-01-01",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                6
+              ],
+              "start": "14:00",
+              "end": "17:00"
+            }
+          ],
+          "items": [
+            {
+              "name": "Appetizers",
+              "kind": "food",
+              "discount": "$3 off"
+            },
+            {
+              "name": "Spritz",
+              "kind": "cocktail",
+              "price": 12,
+              "currency": "CAD"
+            }
+          ]
+        },
+        {
+          "id": "sat-late",
+          "title": "Saturday late-night happy hour",
+          "type": "happy-hour",
+          "source": "https://molkagtez.com/daily-specials-port-credit",
+          "checked": "2027-01-01",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                6
+              ],
+              "start": "23:00",
+              "end": "close"
+            }
+          ],
+          "items": [
+            {
+              "name": "Selected cocktails",
+              "kind": "cocktail",
+              "price": 12,
+              "currency": "CAD"
+            }
+          ]
+        },
+        {
+          "id": "sun",
+          "title": "Sunday sangria and seafood",
+          "type": "weekly",
+          "source": "https://molkagtez.com/daily-specials-port-credit",
+          "checked": "2027-01-01",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                0
+              ],
+              "start": null,
+              "end": null
+            }
+          ],
+          "items": [
+            {
+              "name": "Sangria",
+              "kind": "cocktail",
+              "price": 10,
+              "currency": "CAD",
+              "unit": "glass"
+            },
+            {
+              "name": "Sangria",
+              "kind": "cocktail",
+              "price": 30,
+              "currency": "CAD",
+              "unit": "pitcher"
+            },
+            {
+              "name": "Aguachile",
+              "kind": "food",
+              "price": 22,
+              "currency": "CAD"
+            },
+            {
+              "name": "Ceviche",
+              "kind": "food",
+              "price": 22,
+              "currency": "CAD"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "osm-node-2111375376",
+      "restaurantId": "osm-node-2111375376",
+      "name": "El Jefe",
+      "address": "66 Lakeshore Rd E, Mississauga",
+      "offers": [
+        {
+          "id": "happy",
+          "title": "Happy hour",
+          "type": "happy-hour",
+          "source": "https://eljefes.ca/mississauga",
+          "checked": "2027-01-01",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "start": "13:00",
+              "end": "17:00"
+            }
+          ],
+          "items": [
+            {
+              "name": "Margarita of the month",
+              "kind": "cocktail",
+              "price": 10,
+              "currency": "CAD"
+            },
+            {
+              "name": "All margaritas",
+              "kind": "cocktail",
+              "discount": "Buy one, second 50% off"
+            },
+            {
+              "name": "Guacamole and chips",
+              "kind": "food",
+              "price": 10,
+              "currency": "CAD"
+            },
+            {
+              "name": "Queso fundido",
+              "kind": "food",
+              "price": 12,
+              "currency": "CAD"
+            }
+          ],
+          "note": "Limited offer; confirm applicable margaritas."
+        }
+      ]
+    },
+    {
+      "id": "osm-way-116296003",
+      "restaurantId": "osm-way-116296003",
+      "name": "Snug Harbour",
+      "address": "14 Stavebank Rd S, Mississauga",
+      "offers": [
+        {
+          "id": "appy",
+          "title": "Seasonal appy hour",
+          "type": "happy-hour",
+          "source": "https://snugharbourrestaurant.com/",
+          "checked": "2027-01-02",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "start": "15:00",
+              "end": "17:00"
+            }
+          ],
+          "items": [
+            {
+              "name": "Kronenbourg Blanc or Lager",
+              "kind": "beer",
+              "price": 10,
+              "currency": "CAD",
+              "unit": "pint"
+            },
+            {
+              "name": "Smoky Bay Chardonnay or Cabernet",
+              "kind": "wine",
+              "price": 10,
+              "currency": "CAD",
+              "unit": "glass"
+            },
+            {
+              "name": "Selected appetizers",
+              "kind": "food"
+            }
+          ],
+          "note": "Seasonal October 5–April 30; excludes Thanksgiving, New Year's Eve, Good Friday, Easter Monday and Family Day. The food discount amount is not published.",
+          "expires": "2027-04-30",
+          "starts": "2026-10-05"
+        }
+      ]
+    },
+    {
+      "id": "osm-node-2498066690",
+      "restaurantId": "osm-node-2498066690",
+      "name": "Bo.Vine Burgers & Bar",
+      "address": "2051 Winston Park Dr, Oakville",
+      "offers": [
+        {
+          "id": "happy",
+          "title": "Happy hour",
+          "type": "happy-hour",
+          "source": "https://www.bovineburgersandbar.com/menu-1?menu=happy-hour",
+          "checked": "2027-01-01",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "start": "15:00",
+              "end": "18:00"
+            },
+            {
+              "days": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "start": "21:00",
+              "end": "close"
+            }
+          ],
+          "items": [
+            {
+              "name": "Selected draught beer",
+              "kind": "beer",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "16 oz"
+            },
+            {
+              "name": "Premium beer",
+              "kind": "beer",
+              "price": 6,
+              "currency": "CAD"
+            },
+            {
+              "name": "Rail liquor",
+              "kind": "spirits",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "1 oz"
+            },
+            {
+              "name": "House red or white",
+              "kind": "wine",
+              "price": 5,
+              "currency": "CAD"
+            },
+            {
+              "name": "Classic cheese slider",
+              "kind": "food",
+              "price": 5,
+              "currency": "CAD"
+            },
+            {
+              "name": "Lamb or Cajun shrimp taco",
+              "kind": "food",
+              "price": 5,
+              "currency": "CAD"
+            },
+            {
+              "name": "Vegetable gyoza",
+              "kind": "food",
+              "price": 10,
+              "currency": "CAD"
+            },
+            {
+              "name": "Tempura vegetables",
+              "kind": "food",
+              "price": 10,
+              "currency": "CAD"
+            },
+            {
+              "name": "Wings",
+              "kind": "food",
+              "price": 15,
+              "currency": "CAD"
+            }
+          ],
+          "note": "Portion sizes not stated for food."
+        }
+      ]
+    },
+    {
+      "id": "osm-node-6550393504",
+      "restaurantId": "osm-node-6550393504",
+      "name": "Reds Square One",
+      "address": "100 City Centre Dr, Mississauga",
+      "offers": [
+        {
+          "id": "happy",
+          "title": "Happy hour",
+          "type": "happy-hour",
+          "source": "https://redsrestaurants.com/happy-hour/?locationId=891",
+          "checked": "2027-01-01",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "start": "14:00",
+              "end": "17:00"
+            },
+            {
+              "days": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "start": "21:00",
+              "end": "close"
+            }
+          ],
+          "items": [
+            {
+              "name": "Truffle fries",
+              "kind": "food",
+              "price": 5,
+              "currency": "CAD"
+            },
+            {
+              "name": "Sweet potato fries",
+              "kind": "food",
+              "price": 5,
+              "currency": "CAD"
+            },
+            {
+              "name": "Angus beef sliders",
+              "kind": "food",
+              "price": 15.75,
+              "currency": "CAD"
+            },
+            {
+              "name": "Dragon roll",
+              "kind": "food",
+              "price": 18.25,
+              "currency": "CAD"
+            },
+            {
+              "name": "Mushroom truffle flatbread",
+              "kind": "food",
+              "price": 18.5,
+              "currency": "CAD"
+            },
+            {
+              "name": "Spinach and artichoke dip",
+              "kind": "food",
+              "price": 18.75,
+              "currency": "CAD"
+            },
+            {
+              "name": "House highball",
+              "kind": "spirits",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "1 oz"
+            },
+            {
+              "name": "Domestic and craft draught",
+              "kind": "beer",
+              "price": 6,
+              "currency": "CAD",
+              "unit": "14 oz"
+            },
+            {
+              "name": "Bellini",
+              "kind": "cocktail",
+              "price": 9,
+              "currency": "CAD",
+              "unit": "2 oz"
+            },
+            {
+              "name": "Moscow mule",
+              "kind": "cocktail",
+              "price": 10,
+              "currency": "CAD",
+              "unit": "2 oz"
+            },
+            {
+              "name": "Aperol Spritz",
+              "kind": "cocktail",
+              "price": 10,
+              "currency": "CAD",
+              "unit": "2.25 oz + 100 mL"
+            },
+            {
+              "name": "Red sangria",
+              "kind": "cocktail",
+              "price": 10,
+              "currency": "CAD",
+              "unit": "3.5 oz"
+            },
+            {
+              "name": "Stoneleigh Sauvignon Blanc",
+              "kind": "wine",
+              "price": 27.5,
+              "currency": "CAD",
+              "unit": "750 mL"
+            },
+            {
+              "name": "Forchir Rosadis Rosé",
+              "kind": "wine",
+              "price": 28,
+              "currency": "CAD",
+              "unit": "750 mL"
+            },
+            {
+              "name": "Serenissima Prosecco",
+              "kind": "wine",
+              "price": 28.5,
+              "currency": "CAD",
+              "unit": "750 mL"
+            },
+            {
+              "name": "Trius Pinot Noir",
+              "kind": "wine",
+              "price": 30.5,
+              "currency": "CAD",
+              "unit": "750 mL"
+            }
+          ],
+          "note": "Dine-in only; tax extra; limited-time offer."
+        },
+        {
+          "id": "wine",
+          "title": "Wine by the ounce",
+          "type": "weekly",
+          "source": "https://redsrestaurants.com/happy-hour/?locationId=891",
+          "checked": "2027-01-01",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "start": null,
+              "end": null
+            }
+          ],
+          "items": [
+            {
+              "name": "Wine",
+              "kind": "wine",
+              "price": 1,
+              "currency": "CAD",
+              "unit": "per oz"
+            }
+          ],
+          "note": "All day, every day."
+        }
+      ]
+    },
+    {
+      "id": "osm-way-74717012",
+      "restaurantId": "osm-way-74717012",
+      "name": "The Wilcox Gastropub",
+      "address": "30 Eglinton Ave W, Mississauga",
+      "offers": [
+        {
+          "id": "happy",
+          "title": "Happy hour",
+          "type": "happy-hour",
+          "source": "https://www.thewilcox.ca/happy-hour-menu/",
+          "checked": "2027-01-01",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "start": "15:00",
+              "end": "18:00"
+            }
+          ],
+          "items": [
+            {
+              "kind": "cocktail",
+              "name": "Selected cocktails",
+              "price": 10,
+              "currency": "CAD"
+            },
+            {
+              "kind": "beer",
+              "name": "Selected draft",
+              "price": 6,
+              "currency": "CAD",
+              "unit": "16 oz"
+            },
+            {
+              "kind": "wine",
+              "name": "Selected wine",
+              "price": 8,
+              "currency": "CAD",
+              "unit": "5 oz"
+            },
+            {
+              "kind": "food",
+              "name": "Selected small plates",
+              "price": 10,
+              "currency": "CAD"
+            }
+          ]
+        },
+        {
+          "id": "oyster",
+          "title": "Tuesday oysters",
+          "type": "weekly",
+          "source": "https://www.thewilcox.ca/",
+          "checked": "2027-01-01",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                2
+              ],
+              "start": "17:00",
+              "end": "close"
+            }
+          ],
+          "items": [
+            {
+              "name": "Oysters",
+              "kind": "food",
+              "price": 10,
+              "currency": "CAD",
+              "unit": "6 pieces"
+            },
+            {
+              "name": "Oysters",
+              "kind": "food",
+              "price": 20,
+              "currency": "CAD",
+              "unit": "12 pieces"
+            }
+          ],
+          "note": "From 5 PM."
+        }
+      ]
+    },
+    {
+      "id": "osm-node-6388354548",
+      "restaurantId": "osm-node-6388354548",
+      "name": "Posta Italbar Cucina",
+      "address": "31 Lakeshore Rd E, Mississauga",
+      "offers": [
+        {
+          "id": "happy",
+          "title": "Weekday bar & lounge menu",
+          "type": "happy-hour",
+          "source": "https://uploads.bettysuite.com/posta-italbar-cucina/posta_menu_happy-hour_lunch_fall2026.pdf",
+          "checked": "2027-01-01",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "start": "15:00",
+              "end": "18:00"
+            }
+          ],
+          "items": [
+            {
+              "kind": "spirits",
+              "name": "Bar rails",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "1 oz"
+            },
+            {
+              "kind": "wine",
+              "name": "House red or white",
+              "price": 11,
+              "currency": "CAD",
+              "unit": "6 oz"
+            },
+            {
+              "kind": "wine",
+              "name": "House red or white",
+              "price": 14,
+              "currency": "CAD",
+              "unit": "9 oz"
+            },
+            {
+              "kind": "beer",
+              "name": "Mill Street Organic",
+              "price": 7,
+              "currency": "CAD",
+              "unit": "20 oz"
+            },
+            {
+              "kind": "beer",
+              "name": "Mill Street Organic",
+              "price": 20,
+              "currency": "CAD",
+              "unit": "60 oz"
+            },
+            {
+              "kind": "beer",
+              "name": "Posta Lager",
+              "price": 7,
+              "currency": "CAD",
+              "unit": "20 oz"
+            },
+            {
+              "kind": "beer",
+              "name": "Posta Lager",
+              "price": 20,
+              "currency": "CAD",
+              "unit": "60 oz"
+            },
+            {
+              "kind": "beer",
+              "name": "Peroni",
+              "price": 7,
+              "currency": "CAD",
+              "unit": "16.9 oz"
+            },
+            {
+              "kind": "beer",
+              "name": "Peroni",
+              "price": 22,
+              "currency": "CAD",
+              "unit": "60 oz"
+            },
+            {
+              "kind": "cocktail",
+              "name": "Espresso martini",
+              "price": 15,
+              "currency": "CAD"
+            },
+            {
+              "kind": "cocktail",
+              "name": "Berry Blossom cocktail",
+              "price": 15,
+              "currency": "CAD"
+            },
+            {
+              "kind": "food",
+              "name": "Margherita pizza",
+              "price": 15,
+              "currency": "CAD"
+            },
+            {
+              "kind": "food",
+              "name": "Canadese pizza",
+              "price": 15,
+              "currency": "CAD"
+            },
+            {
+              "kind": "food",
+              "name": "Parmigiana pizza",
+              "price": 15,
+              "currency": "CAD"
+            },
+            {
+              "kind": "food",
+              "name": "Diavola pizza",
+              "price": 15,
+              "currency": "CAD"
+            },
+            {
+              "kind": "food",
+              "name": "Funghi pizza",
+              "price": 15,
+              "currency": "CAD"
+            },
+            {
+              "kind": "food",
+              "name": "Verde pizza",
+              "price": 15,
+              "currency": "CAD"
+            },
+            {
+              "kind": "food",
+              "name": "Focaccia of the day",
+              "price": 6,
+              "currency": "CAD"
+            },
+            {
+              "kind": "food",
+              "name": "Truffle fries",
+              "price": 11,
+              "currency": "CAD"
+            },
+            {
+              "kind": "food",
+              "name": "Bruschetta",
+              "price": 8,
+              "currency": "CAD"
+            },
+            {
+              "kind": "food",
+              "name": "Calamari fritti",
+              "price": 16,
+              "currency": "CAD"
+            },
+            {
+              "kind": "food",
+              "name": "Brussels sprouts",
+              "price": 10,
+              "currency": "CAD"
+            },
+            {
+              "kind": "food",
+              "name": "Mini arancini",
+              "price": 15,
+              "currency": "CAD",
+              "unit": "4 pieces"
+            },
+            {
+              "kind": "food",
+              "name": "Tiramisu",
+              "price": 12,
+              "currency": "CAD"
+            },
+            {
+              "kind": "food",
+              "name": "Panna cotta",
+              "price": 12,
+              "currency": "CAD"
+            },
+            {
+              "kind": "food",
+              "name": "Sicilian cannoli",
+              "price": 10,
+              "currency": "CAD",
+              "unit": "5 pieces"
+            },
+            {
+              "kind": "food",
+              "name": "Margherita calzone",
+              "price": 15,
+              "currency": "CAD"
+            },
+            {
+              "kind": "food",
+              "name": "Primavera calzone",
+              "price": 15,
+              "currency": "CAD"
+            },
+            {
+              "kind": "food",
+              "name": "Vodka Calabrese calzone",
+              "price": 15,
+              "currency": "CAD"
+            }
+          ],
+          "note": "Bar and lounge only; fall 2026 menu."
+        },
+        {
+          "id": "tue",
+          "title": "Tower Tuesday",
+          "type": "weekly",
+          "source": "https://uploads.bettysuite.com/posta-italbar-cucina/posta_drinklist_dailyfeatures_fall2026.pdf",
+          "checked": "2027-01-01",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                2
+              ],
+              "start": null,
+              "end": null
+            }
+          ],
+          "items": [
+            {
+              "kind": "cocktail",
+              "name": "Aperol or Malfy spritz tower",
+              "price": 50,
+              "currency": "CAD"
+            },
+            {
+              "kind": "cocktail",
+              "name": "Espresso martini or margarita tower",
+              "price": 55,
+              "currency": "CAD"
+            }
+          ],
+          "note": "Number of servings not stated."
+        },
+        {
+          "id": "wed",
+          "title": "Wine Wednesday",
+          "type": "weekly",
+          "source": "https://uploads.bettysuite.com/posta-italbar-cucina/posta_drinklist_dailyfeatures_fall2026.pdf",
+          "checked": "2027-01-01",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                3
+              ],
+              "start": null,
+              "end": null
+            }
+          ],
+          "items": [
+            {
+              "kind": "wine",
+              "name": "Wine bottles",
+              "discount": "50% off"
+            }
+          ],
+          "note": "Some exclusions."
+        },
+        {
+          "id": "thu",
+          "title": "Thursday drinks",
+          "type": "weekly",
+          "source": "https://uploads.bettysuite.com/posta-italbar-cucina/posta_drinklist_dailyfeatures_fall2026.pdf",
+          "checked": "2027-01-01",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                4
+              ],
+              "start": null,
+              "end": null
+            }
+          ],
+          "items": [
+            {
+              "kind": "cocktail",
+              "name": "Absolut martini",
+              "discount": "50% off",
+              "unit": "2 oz"
+            },
+            {
+              "kind": "beer",
+              "name": "Select draft pitcher",
+              "price": 24,
+              "currency": "CAD",
+              "unit": "60 oz"
+            }
+          ]
+        },
+        {
+          "id": "fri",
+          "title": "Sangria Friday",
+          "type": "weekly",
+          "source": "https://uploads.bettysuite.com/posta-italbar-cucina/posta_drinklist_dailyfeatures_fall2026.pdf",
+          "checked": "2027-01-01",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                5
+              ],
+              "start": null,
+              "end": null
+            }
+          ],
+          "items": [
+            {
+              "kind": "cocktail",
+              "name": "Sangria",
+              "price": 10,
+              "currency": "CAD",
+              "unit": "9 oz"
+            },
+            {
+              "kind": "cocktail",
+              "name": "Sangria",
+              "price": 32,
+              "currency": "CAD",
+              "unit": "60 oz"
+            }
+          ]
+        },
+        {
+          "id": "brunch",
+          "title": "Weekend brunch drinks",
+          "type": "weekly",
+          "source": "https://uploads.bettysuite.com/posta-italbar-cucina/posta_drinklist_dailyfeatures_fall2026.pdf",
+          "checked": "2027-01-01",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                0,
+                6
+              ],
+              "start": "open",
+              "end": "15:30"
+            }
+          ],
+          "items": [
+            {
+              "kind": "wine",
+              "name": "Brunch & bubbles",
+              "price": 34,
+              "currency": "CAD",
+              "unit": "750 mL"
+            },
+            {
+              "kind": "cocktail",
+              "name": "Spicy Caesar",
+              "price": 9,
+              "currency": "CAD",
+              "unit": "1 oz"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "osm-node-1853670921",
+      "restaurantId": "osm-node-1853670921",
+      "name": "Shore Grill & Grotto",
+      "address": "71 Lakeshore Rd E, Mississauga",
+      "offers": [
+        {
+          "id": "happy",
+          "title": "Daily happy hour",
+          "type": "happy-hour",
+          "source": "https://www.shoregrillandgrotto.ca/happy-hour",
+          "checked": "2027-01-01",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "start": "open",
+              "end": "18:00"
+            }
+          ],
+          "items": [
+            {
+              "kind": "food",
+              "name": "Vegetable spring rolls",
+              "price": 9,
+              "currency": "CAD"
+            },
+            {
+              "kind": "food",
+              "name": "Peel-and-eat shrimp",
+              "price": 9,
+              "currency": "CAD"
+            },
+            {
+              "kind": "food",
+              "name": "Loaded nachos",
+              "price": 9,
+              "currency": "CAD"
+            },
+            {
+              "kind": "food",
+              "name": "Philly steak quesadilla",
+              "price": 9,
+              "currency": "CAD"
+            },
+            {
+              "kind": "food",
+              "name": "Chicken bites",
+              "price": 9,
+              "currency": "CAD"
+            },
+            {
+              "kind": "food",
+              "name": "Crispy calamari",
+              "price": 9,
+              "currency": "CAD"
+            },
+            {
+              "kind": "food",
+              "name": "Poutine",
+              "price": 9,
+              "currency": "CAD"
+            },
+            {
+              "kind": "spirits",
+              "name": "Bar rail shot",
+              "price": 5,
+              "currency": "CAD"
+            },
+            {
+              "kind": "spirits",
+              "name": "Jägermeister shot",
+              "price": 5,
+              "currency": "CAD"
+            },
+            {
+              "kind": "spirits",
+              "name": "Jameson shot",
+              "price": 5,
+              "currency": "CAD"
+            },
+            {
+              "kind": "cocktail",
+              "name": "Espresso martini",
+              "price": 10,
+              "currency": "CAD"
+            },
+            {
+              "kind": "cocktail",
+              "name": "Seasonal cocktail",
+              "price": 10,
+              "currency": "CAD"
+            },
+            {
+              "kind": "wine",
+              "name": "Wine",
+              "price": 9,
+              "currency": "CAD",
+              "unit": "7 oz"
+            },
+            {
+              "kind": "beer",
+              "name": "Old Credit Amber",
+              "price": 8,
+              "currency": "CAD",
+              "unit": "20 oz"
+            },
+            {
+              "kind": "beer",
+              "name": "Old Credit Pilsner",
+              "price": 8,
+              "currency": "CAD",
+              "unit": "20 oz"
+            },
+            {
+              "kind": "beer",
+              "name": "Molson Canadian",
+              "price": 8,
+              "currency": "CAD",
+              "unit": "20 oz"
+            },
+            {
+              "kind": "beer",
+              "name": "Shore Light",
+              "price": 8,
+              "currency": "CAD",
+              "unit": "20 oz"
+            },
+            {
+              "kind": "beer",
+              "name": "Guinness",
+              "price": 9,
+              "currency": "CAD",
+              "unit": "20 oz"
+            },
+            {
+              "kind": "beer",
+              "name": "Stella",
+              "price": 9,
+              "currency": "CAD",
+              "unit": "20 oz"
+            }
+          ],
+          "note": "Venue's current image menu; sold daily until 6 PM."
+        }
+      ]
+    },
+    {
+      "id": "osm-node-6550190578",
+      "restaurantId": "osm-node-6550190578",
+      "name": "Earls Square One",
+      "address": "100 City Centre Dr, Mississauga",
+      "offers": [
+        {
+          "id": "happy",
+          "title": "Happy hour",
+          "type": "happy-hour",
+          "source": "https://earls.ca/locations/square-one/menu/happy-hour",
+          "checked": "2027-01-01",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "start": "15:00",
+              "end": "18:00"
+            },
+            {
+              "days": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "start": "21:00",
+              "end": "close"
+            }
+          ],
+          "items": [
+            {
+              "kind": "wine",
+              "name": "Alois Lageder Pinot Grigio",
+              "discount": "50% off",
+              "unit": "750 mL"
+            },
+            {
+              "kind": "wine",
+              "name": "Kew Rosalie Rosé Sparkling",
+              "discount": "50% off",
+              "unit": "750 mL"
+            },
+            {
+              "kind": "wine",
+              "name": "Pasqua Brasa Coèrta Cabernet Sauvignon",
+              "discount": "50% off",
+              "unit": "750 mL"
+            },
+            {
+              "kind": "wine",
+              "name": "Ornellaia Le Volte",
+              "discount": "50% off",
+              "unit": "750 mL"
+            },
+            {
+              "kind": "cocktail",
+              "name": "Frozen espresso martini",
+              "discount": "50% off",
+              "unit": "1.5 oz"
+            },
+            {
+              "kind": "beer",
+              "name": "Michelob Ultra",
+              "discount": "$3 off",
+              "unit": "18 oz"
+            },
+            {
+              "kind": "cocktail",
+              "name": "Peach bellini margarita",
+              "discount": "50% off",
+              "unit": "1 oz"
+            },
+            {
+              "kind": "nonalcoholic",
+              "name": "Red Bull",
+              "discount": "$3 off"
+            },
+            {
+              "kind": "beer",
+              "name": "Stella Artois",
+              "discount": "$3 off",
+              "unit": "50 cl"
+            },
+            {
+              "kind": "beer",
+              "name": "Rhino Draft",
+              "discount": "$3 off",
+              "unit": "12 or 18 oz"
+            },
+            {
+              "kind": "cocktail",
+              "name": "Moscow mule",
+              "discount": "50% off",
+              "unit": "1 oz"
+            },
+            {
+              "kind": "cocktail",
+              "name": "Sangria",
+              "discount": "50% off",
+              "unit": "7 oz"
+            },
+            {
+              "kind": "wine",
+              "name": "Rascal red or white",
+              "discount": "50% off",
+              "unit": "8 oz"
+            },
+            {
+              "kind": "cocktail",
+              "name": "Nitro espresso martini",
+              "discount": "50% off",
+              "unit": "2 oz"
+            },
+            {
+              "kind": "cocktail",
+              "name": "Aperol Spritz",
+              "discount": "50% off",
+              "unit": "3.5 oz"
+            },
+            {
+              "kind": "cocktail",
+              "name": "Lime margarita",
+              "discount": "50% off",
+              "unit": "1.5 oz"
+            },
+            {
+              "kind": "cocktail",
+              "name": "Crush cocktails",
+              "discount": "50% off",
+              "unit": "1 oz"
+            },
+            {
+              "kind": "food",
+              "name": "Truffle fries",
+              "price": 7,
+              "currency": "CAD"
+            },
+            {
+              "kind": "food",
+              "name": "Queen Bee pizza",
+              "price": 20,
+              "currency": "CAD"
+            },
+            {
+              "kind": "food",
+              "name": "Nashville chicken & pickle skewers",
+              "price": 13,
+              "currency": "CAD"
+            },
+            {
+              "kind": "food",
+              "name": "Crispy chili tofu",
+              "price": 13,
+              "currency": "CAD"
+            },
+            {
+              "kind": "food",
+              "name": "Oyster on half shell",
+              "price": 3.5,
+              "currency": "CAD",
+              "unit": "each"
+            },
+            {
+              "kind": "food",
+              "name": "Seafood platter",
+              "price": 75,
+              "currency": "CAD"
+            },
+            {
+              "kind": "food",
+              "name": "Petite steak frites",
+              "price": 16,
+              "currency": "CAD"
+            },
+            {
+              "kind": "food",
+              "name": "Crispy rice sushi",
+              "price": 16,
+              "currency": "CAD"
+            },
+            {
+              "kind": "food",
+              "name": "Szechuan shrimp & pork dumplings",
+              "price": 16,
+              "currency": "CAD"
+            },
+            {
+              "kind": "food",
+              "name": "Margherita pizza",
+              "price": 16,
+              "currency": "CAD"
+            },
+            {
+              "kind": "food",
+              "name": "Baja taco",
+              "price": 7,
+              "currency": "CAD",
+              "unit": "each"
+            },
+            {
+              "kind": "food",
+              "name": "Charred corn and avocado dip",
+              "price": 5,
+              "currency": "CAD"
+            },
+            {
+              "kind": "food",
+              "name": "Fries",
+              "price": 5,
+              "currency": "CAD"
+            }
+          ],
+          "note": "Bar, lounge and patio only. Prices for discounted drinks not inferred from regular menu."
+        }
+      ]
+    },
+    {
+      "id": "osm-way-58565886",
+      "restaurantId": "osm-way-58565886",
+      "name": "Earls Sherway",
+      "address": "199 North Queen St, Etobicoke",
+      "offers": [
+        {
+          "id": "happy",
+          "title": "Happy hour",
+          "type": "happy-hour",
+          "source": "https://www.earls.ca/locations/sherway/menu/",
+          "checked": "2027-01-01",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "start": "15:00",
+              "end": "18:00"
+            },
+            {
+              "days": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ],
+              "start": "21:00",
+              "end": "close"
+            },
+            {
+              "days": [
+                5,
+                6
+              ],
+              "start": "22:00",
+              "end": "close"
+            }
+          ],
+          "items": [
+            {
+              "kind": "wine",
+              "name": "Alois Lageder Pinot Grigio",
+              "discount": "50% off",
+              "unit": "750 mL"
+            },
+            {
+              "kind": "wine",
+              "name": "Kew Rosalie Rosé Sparkling",
+              "discount": "50% off",
+              "unit": "750 mL"
+            },
+            {
+              "kind": "wine",
+              "name": "Pasqua Brasa Coèrta Cabernet Sauvignon",
+              "discount": "50% off",
+              "unit": "750 mL"
+            },
+            {
+              "kind": "wine",
+              "name": "Ornellaia Le Volte",
+              "discount": "50% off",
+              "unit": "750 mL"
+            },
+            {
+              "kind": "cocktail",
+              "name": "Frozen espresso martini",
+              "discount": "50% off",
+              "unit": "1.5 oz"
+            },
+            {
+              "kind": "beer",
+              "name": "Michelob Ultra",
+              "discount": "$3 off",
+              "unit": "18 oz"
+            },
+            {
+              "kind": "cocktail",
+              "name": "Peach bellini margarita",
+              "discount": "50% off",
+              "unit": "1 oz"
+            },
+            {
+              "kind": "nonalcoholic",
+              "name": "Red Bull",
+              "discount": "$3 off"
+            },
+            {
+              "kind": "beer",
+              "name": "Stella Artois",
+              "discount": "$3 off",
+              "unit": "50 cl"
+            },
+            {
+              "kind": "beer",
+              "name": "Rhino Draft",
+              "discount": "$3 off",
+              "unit": "12 or 18 oz"
+            },
+            {
+              "kind": "cocktail",
+              "name": "Moscow mule",
+              "discount": "50% off",
+              "unit": "1 oz"
+            },
+            {
+              "kind": "cocktail",
+              "name": "Sangria",
+              "discount": "50% off",
+              "unit": "7 oz"
+            },
+            {
+              "kind": "wine",
+              "name": "Rascal red or white",
+              "discount": "50% off",
+              "unit": "8 oz"
+            },
+            {
+              "kind": "cocktail",
+              "name": "Nitro espresso martini",
+              "discount": "50% off",
+              "unit": "2 oz"
+            },
+            {
+              "kind": "cocktail",
+              "name": "Aperol Spritz",
+              "discount": "50% off",
+              "unit": "3.5 oz"
+            },
+            {
+              "kind": "cocktail",
+              "name": "Lime margarita",
+              "discount": "50% off",
+              "unit": "1.5 oz"
+            },
+            {
+              "kind": "cocktail",
+              "name": "Crush cocktails",
+              "discount": "50% off",
+              "unit": "1 oz"
+            },
+            {
+              "kind": "food",
+              "name": "Truffle fries",
+              "price": 7,
+              "currency": "CAD"
+            },
+            {
+              "kind": "food",
+              "name": "Queen Bee pizza",
+              "price": 20,
+              "currency": "CAD"
+            },
+            {
+              "kind": "food",
+              "name": "Nashville chicken & pickle skewers",
+              "price": 13,
+              "currency": "CAD"
+            },
+            {
+              "kind": "food",
+              "name": "Crispy chili tofu",
+              "price": 13,
+              "currency": "CAD"
+            },
+            {
+              "kind": "food",
+              "name": "Oyster on half shell",
+              "price": 3.5,
+              "currency": "CAD",
+              "unit": "each"
+            },
+            {
+              "kind": "food",
+              "name": "Seafood platter",
+              "price": 75,
+              "currency": "CAD"
+            },
+            {
+              "kind": "food",
+              "name": "Petite steak frites",
+              "price": 16,
+              "currency": "CAD"
+            },
+            {
+              "kind": "food",
+              "name": "Crispy rice sushi",
+              "price": 16,
+              "currency": "CAD"
+            },
+            {
+              "kind": "food",
+              "name": "Szechuan shrimp & pork dumplings",
+              "price": 16,
+              "currency": "CAD"
+            },
+            {
+              "kind": "food",
+              "name": "Margherita pizza",
+              "price": 16,
+              "currency": "CAD"
+            },
+            {
+              "kind": "food",
+              "name": "Baja taco",
+              "price": 7,
+              "currency": "CAD",
+              "unit": "each"
+            },
+            {
+              "kind": "food",
+              "name": "Charred corn and avocado dip",
+              "price": 5,
+              "currency": "CAD"
+            },
+            {
+              "kind": "food",
+              "name": "Fries",
+              "price": 5,
+              "currency": "CAD"
+            }
+          ],
+          "note": "Lounge and patio only."
+        }
+      ]
+    },
+    {
+      "id": "osm-way-96163902",
+      "restaurantId": "osm-way-96163902",
+      "name": "State & Main Oakville",
+      "address": "301 Hays Blvd, Oakville",
+      "offers": [
+        {
+          "id": "happy",
+          "title": "Daily happy hour",
+          "type": "happy-hour",
+          "source": "https://www.stateandmain.ca/en/menus/happy-hour/store-8433/on/oakville/301-hays-blvd.html",
+          "checked": "2027-01-01",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "start": "14:00",
+              "end": "17:00"
+            },
+            {
+              "days": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "start": "21:00",
+              "end": "close"
+            }
+          ],
+          "items": [
+            {
+              "kind": "wine",
+              "name": "House wine",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "5 oz"
+            },
+            {
+              "kind": "beer",
+              "name": "State Blonde or Red draft",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "14 oz"
+            },
+            {
+              "kind": "cocktail",
+              "name": "State Slush vodka soda",
+              "price": 6,
+              "currency": "CAD",
+              "unit": "1 oz"
+            },
+            {
+              "kind": "beer",
+              "name": "Tread Lightly",
+              "price": 7.5,
+              "currency": "CAD",
+              "unit": "16 oz"
+            },
+            {
+              "kind": "cocktail",
+              "name": "Tommy's margarita",
+              "price": 10.5,
+              "currency": "CAD",
+              "unit": "2 oz"
+            },
+            {
+              "kind": "cocktail",
+              "name": "Spicy honey margarita",
+              "price": 10.5,
+              "currency": "CAD",
+              "unit": "2 oz"
+            },
+            {
+              "kind": "cocktail",
+              "name": "House old fashioned",
+              "price": 11.5,
+              "currency": "CAD",
+              "unit": "2 oz"
+            },
+            {
+              "kind": "beer",
+              "name": "Stella Artois",
+              "price": 11.75,
+              "currency": "CAD",
+              "unit": "50 cl"
+            },
+            {
+              "kind": "food",
+              "name": "Baja fish taco",
+              "price": 5,
+              "currency": "CAD"
+            },
+            {
+              "kind": "food",
+              "name": "Soup dumplings",
+              "price": 8,
+              "currency": "CAD"
+            },
+            {
+              "kind": "food",
+              "name": "Baja Brussels sprouts",
+              "price": 8,
+              "currency": "CAD"
+            },
+            {
+              "kind": "food",
+              "name": "Pretzel bites",
+              "price": 8.75,
+              "currency": "CAD"
+            },
+            {
+              "kind": "food",
+              "name": "Chili coconut calamari",
+              "price": 9.5,
+              "currency": "CAD"
+            },
+            {
+              "kind": "food",
+              "name": "Truffle parmesan fries",
+              "price": 10,
+              "currency": "CAD"
+            },
+            {
+              "kind": "food",
+              "name": "Bang bang shrimp",
+              "price": 10,
+              "currency": "CAD"
+            }
+          ],
+          "note": "Dine-in only. Snack-size food. Taxes extra."
+        }
+      ]
+    },
+    {
+      "id": "osm-node-4762132794",
+      "restaurantId": "osm-node-4762132794",
+      "name": "State & Main Etobicoke",
+      "address": "396 The East Mall, Etobicoke",
+      "offers": [
+        {
+          "id": "happy",
+          "title": "Daily happy hour",
+          "type": "happy-hour",
+          "source": "https://www.stateandmain.ca/en/menus/happy-hour/store-8419/on/etobicoke/396-the-east-mall.html",
+          "checked": "2027-01-01",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "start": "14:00",
+              "end": "17:00"
+            },
+            {
+              "days": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "start": "21:00",
+              "end": "close"
+            }
+          ],
+          "items": [
+            {
+              "kind": "wine",
+              "name": "House wine",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "5 oz"
+            },
+            {
+              "kind": "beer",
+              "name": "State Blonde or Red draft",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "14 oz"
+            },
+            {
+              "kind": "cocktail",
+              "name": "State Slush vodka soda",
+              "price": 6,
+              "currency": "CAD",
+              "unit": "1 oz"
+            },
+            {
+              "kind": "beer",
+              "name": "Tread Lightly",
+              "price": 7.5,
+              "currency": "CAD",
+              "unit": "16 oz"
+            },
+            {
+              "kind": "cocktail",
+              "name": "Tommy's margarita",
+              "price": 10.5,
+              "currency": "CAD",
+              "unit": "2 oz"
+            },
+            {
+              "kind": "cocktail",
+              "name": "Spicy honey margarita",
+              "price": 10.5,
+              "currency": "CAD",
+              "unit": "2 oz"
+            },
+            {
+              "kind": "cocktail",
+              "name": "House old fashioned",
+              "price": 11.5,
+              "currency": "CAD",
+              "unit": "2 oz"
+            },
+            {
+              "kind": "beer",
+              "name": "Stella Artois",
+              "price": 11.75,
+              "currency": "CAD",
+              "unit": "50 cl"
+            },
+            {
+              "kind": "food",
+              "name": "Baja fish taco",
+              "price": 5,
+              "currency": "CAD"
+            },
+            {
+              "kind": "food",
+              "name": "Soup dumplings",
+              "price": 8,
+              "currency": "CAD"
+            },
+            {
+              "kind": "food",
+              "name": "Baja Brussels sprouts",
+              "price": 8,
+              "currency": "CAD"
+            },
+            {
+              "kind": "food",
+              "name": "Pretzel bites",
+              "price": 8.75,
+              "currency": "CAD"
+            },
+            {
+              "kind": "food",
+              "name": "Chili coconut calamari",
+              "price": 9.5,
+              "currency": "CAD"
+            },
+            {
+              "kind": "food",
+              "name": "Truffle parmesan fries",
+              "price": 10,
+              "currency": "CAD"
+            },
+            {
+              "kind": "food",
+              "name": "Bang bang shrimp",
+              "price": 10,
+              "currency": "CAD"
+            }
+          ],
+          "note": "Dine-in only. Snack-size food. Taxes extra."
+        }
+      ]
+    },
+    {
+      "id": "osm-node-11474838100",
+      "restaurantId": "osm-node-11474838100",
+      "name": "Kelseys Erin Mills Parkway",
+      "address": "6099 Erin Mills Pkwy, Mississauga",
+      "offers": [
+        {
+          "id": "happy",
+          "title": "Daily happy hour",
+          "type": "happy-hour",
+          "source": "https://www.kelseys.ca/en/menus/happy-hour/store-7133/on/mississauga/6099-erin-mills-parkway.html",
+          "checked": "2027-01-01",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "start": "15:00",
+              "end": "17:00"
+            },
+            {
+              "days": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "start": "20:00",
+              "end": "close"
+            }
+          ],
+          "items": [
+            {
+              "kind": "beer",
+              "name": "Domestic draught",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "size varies",
+              "qualifier": "from"
+            },
+            {
+              "kind": "beer",
+              "name": "Premium draught",
+              "price": 6,
+              "currency": "CAD",
+              "unit": "size varies",
+              "qualifier": "from"
+            },
+            {
+              "kind": "beer",
+              "name": "Imported draught",
+              "price": 7,
+              "currency": "CAD",
+              "unit": "size varies",
+              "qualifier": "from"
+            },
+            {
+              "kind": "wine",
+              "name": "Selected wine",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "size varies",
+              "qualifier": "from"
+            },
+            {
+              "kind": "spirits",
+              "name": "Mixed drinks",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "size varies",
+              "qualifier": "from"
+            },
+            {
+              "kind": "food",
+              "name": "Selected appetizers",
+              "price": 10,
+              "currency": "CAD",
+              "qualifier": "from"
+            },
+            {
+              "kind": "food",
+              "name": "Potato skins"
+            },
+            {
+              "kind": "food",
+              "name": "Garlic cheese toast"
+            },
+            {
+              "kind": "food",
+              "name": "Crispy chicken bites"
+            },
+            {
+              "kind": "food",
+              "name": "Cheese and veggie quesadilla"
+            },
+            {
+              "kind": "food",
+              "name": "Half-pan nachos"
+            },
+            {
+              "kind": "food",
+              "name": "Guacamole and chips"
+            }
+          ],
+          "note": "Advertised starting prices; per-item amounts not displayed."
+        },
+        {
+          "id": "wings",
+          "title": "Thursday wings & bites",
+          "type": "weekly",
+          "source": "https://www.kelseys.ca/en/locations/on/mississauga/6099-erin-mills-parkway",
+          "checked": "2027-01-01",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                4
+              ],
+              "start": null,
+              "end": null
+            }
+          ],
+          "items": [
+            {
+              "kind": "food",
+              "name": "Chicken wings and bites",
+              "discount": "50% off"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "osm-way-88585893",
+      "restaurantId": "osm-way-88585893",
+      "name": "Kelseys Grand Park",
+      "address": "3970 Grand Park Dr, Mississauga",
+      "offers": [
+        {
+          "id": "happy",
+          "title": "Daily happy hour",
+          "type": "happy-hour",
+          "source": "https://www.kelseys.ca/en/menus/happy-hour/store-7623/on/mississauga/3970-grand-park-dr.html",
+          "checked": "2027-01-01",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "start": "15:00",
+              "end": "17:00"
+            },
+            {
+              "days": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "start": "20:00",
+              "end": "close"
+            }
+          ],
+          "items": [
+            {
+              "kind": "beer",
+              "name": "Domestic draught",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "size varies",
+              "qualifier": "from"
+            },
+            {
+              "kind": "beer",
+              "name": "Premium draught",
+              "price": 6,
+              "currency": "CAD",
+              "unit": "size varies",
+              "qualifier": "from"
+            },
+            {
+              "kind": "beer",
+              "name": "Imported draught",
+              "price": 7,
+              "currency": "CAD",
+              "unit": "size varies",
+              "qualifier": "from"
+            },
+            {
+              "kind": "wine",
+              "name": "Selected wine",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "size varies",
+              "qualifier": "from"
+            },
+            {
+              "kind": "spirits",
+              "name": "Mixed drinks",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "size varies",
+              "qualifier": "from"
+            },
+            {
+              "kind": "food",
+              "name": "Selected appetizers",
+              "price": 10,
+              "currency": "CAD",
+              "qualifier": "from"
+            },
+            {
+              "kind": "food",
+              "name": "Potato skins"
+            },
+            {
+              "kind": "food",
+              "name": "Garlic cheese toast"
+            },
+            {
+              "kind": "food",
+              "name": "Crispy chicken bites"
+            },
+            {
+              "kind": "food",
+              "name": "Cheese and veggie quesadilla"
+            },
+            {
+              "kind": "food",
+              "name": "Half-pan nachos"
+            },
+            {
+              "kind": "food",
+              "name": "Guacamole and chips"
+            }
+          ],
+          "note": "Advertised starting prices; per-item amounts not displayed."
+        },
+        {
+          "id": "wings",
+          "title": "Thursday wings & bites",
+          "type": "weekly",
+          "source": "https://www.kelseys.ca/en/locations/on/mississauga/3970-grand-park-dr",
+          "checked": "2027-01-01",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                4
+              ],
+              "start": null,
+              "end": null
+            }
+          ],
+          "items": [
+            {
+              "kind": "food",
+              "name": "Chicken wings and bites",
+              "discount": "50% off"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "osm-node-12013260341",
+      "restaurantId": "osm-node-12013260341",
+      "name": "Piano Piano Oakville",
+      "address": "120 Thomas St, Oakville",
+      "offers": [
+        {
+          "id": "happy",
+          "title": "Happy hour",
+          "type": "happy-hour",
+          "source": "https://www.pianopianotherestaurant.com/specials",
+          "checked": "2027-01-01",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "start": "15:00",
+              "end": "17:00"
+            }
+          ],
+          "items": [
+            {
+              "kind": "food",
+              "name": "Donut & caviar",
+              "price": 18,
+              "currency": "CAD"
+            },
+            {
+              "kind": "food",
+              "name": "Marinated olives",
+              "price": 5,
+              "currency": "CAD"
+            },
+            {
+              "kind": "food",
+              "name": "Croquettes alla vodka",
+              "price": 5,
+              "currency": "CAD"
+            },
+            {
+              "kind": "food",
+              "name": "Cacio e pepe fries",
+              "price": 12,
+              "currency": "CAD"
+            },
+            {
+              "kind": "food",
+              "name": "Arancini cacio e pepe",
+              "price": 10,
+              "currency": "CAD"
+            },
+            {
+              "kind": "food",
+              "name": "Whipped ricotta",
+              "price": 10,
+              "currency": "CAD"
+            },
+            {
+              "kind": "food",
+              "name": "Shrimp cocktail",
+              "price": 10,
+              "currency": "CAD"
+            },
+            {
+              "kind": "food",
+              "name": "Calamari fritti",
+              "price": 15,
+              "currency": "CAD"
+            },
+            {
+              "kind": "cocktail",
+              "name": "All cocktails",
+              "price": 12,
+              "currency": "CAD"
+            },
+            {
+              "kind": "wine",
+              "name": "Wine by glass",
+              "price": 10,
+              "currency": "CAD"
+            },
+            {
+              "kind": "food",
+              "name": "Pizza",
+              "price": 18,
+              "currency": "CAD"
+            },
+            {
+              "kind": "wine",
+              "name": "Select wine bottles",
+              "discount": "50% off"
+            }
+          ],
+          "note": "Oakville daily 3–5 PM confirmed by reservation page."
+        },
+        {
+          "id": "sun",
+          "title": "Sunday supper",
+          "type": "prix-fixe",
+          "source": "https://www.pianopianotherestaurant.com/specials",
+          "checked": "2027-01-01",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                0
+              ],
+              "start": null,
+              "end": null
+            }
+          ],
+          "items": [
+            {
+              "kind": "food",
+              "name": "Five-course family style supper",
+              "price": 46,
+              "currency": "CAD",
+              "unit": "per person"
+            }
+          ],
+          "note": "Offered at all locations."
+        }
+      ]
+    },
+    {
+      "id": "osm-node-1853409380",
+      "restaurantId": "osm-node-1853409380",
+      "name": "Symposium Cafe Mississauga",
+      "address": "3055 Dundas St W, Mississauga",
+      "offers": [
+        {
+          "id": "happy",
+          "title": "Late afternoon and late-night drinks",
+          "type": "happy-hour",
+          "source": "https://symposiumcafe.com/daily-specials",
+          "checked": "2027-01-01",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "start": "15:00",
+              "end": "18:00"
+            },
+            {
+              "days": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "start": "21:00",
+              "end": "close"
+            }
+          ],
+          "items": [
+            {
+              "kind": "wine",
+              "name": "House wine"
+            },
+            {
+              "kind": "beer",
+              "name": "PBR draught"
+            }
+          ],
+          "note": "See in-house price; all daily offers subject to conditions and unavailable on holidays or special menu days."
+        },
+        {
+          "id": "late",
+          "title": "Late night appetizers",
+          "type": "happy-hour",
+          "source": "https://symposiumcafe.com/daily-specials",
+          "checked": "2027-01-01",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "start": "21:00",
+              "end": "close"
+            }
+          ],
+          "items": [
+            {
+              "kind": "food",
+              "name": "Select appetizers",
+              "price": 9.95,
+              "currency": "CAD"
+            }
+          ],
+          "note": "Holiday/special menu days excluded."
+        },
+        {
+          "id": "early",
+          "title": "Early-bird dinner",
+          "type": "prix-fixe",
+          "source": "https://symposiumcafe.com/daily-specials",
+          "checked": "2027-01-01",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "start": "15:00",
+              "end": "18:00"
+            }
+          ],
+          "items": [
+            {
+              "kind": "food",
+              "name": "Three-course prix fixe",
+              "price": 24.95,
+              "currency": "CAD",
+              "unit": "per person"
+            }
+          ],
+          "note": "Holiday/special menu days excluded; conditions apply."
+        },
+        {
+          "id": "sun",
+          "title": "Sunday desserts",
+          "type": "weekly",
+          "source": "https://symposiumcafe.com/daily-specials",
+          "checked": "2027-01-01",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                0
+              ],
+              "start": "11:00",
+              "end": "close"
+            }
+          ],
+          "items": [
+            {
+              "kind": "food",
+              "name": "Desserts",
+              "discount": "2 for 1"
+            }
+          ],
+          "note": "Conditions include beverage purchase; holidays and special menu days excluded."
+        },
+        {
+          "id": "mon",
+          "title": "Monday burger",
+          "type": "weekly",
+          "source": "https://symposiumcafe.com/daily-specials",
+          "checked": "2027-01-01",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                1
+              ],
+              "start": "11:00",
+              "end": "close"
+            }
+          ],
+          "items": [
+            {
+              "kind": "food",
+              "name": "Burger and fries",
+              "price": 6.99,
+              "currency": "CAD"
+            },
+            {
+              "kind": "food",
+              "name": "Double burger",
+              "price": 10.99,
+              "currency": "CAD"
+            },
+            {
+              "kind": "beer",
+              "name": "Beer pitchers",
+              "discount": "50% off"
+            }
+          ],
+          "note": "Conditions include beverage purchase; holidays and special menu days excluded."
+        },
+        {
+          "id": "tue",
+          "title": "Tuesday pasta",
+          "type": "weekly",
+          "source": "https://symposiumcafe.com/daily-specials",
+          "checked": "2027-01-01",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                2
+              ],
+              "start": "11:00",
+              "end": "close"
+            }
+          ],
+          "items": [
+            {
+              "kind": "food",
+              "name": "Pasta and bowls",
+              "discount": "50% off"
+            },
+            {
+              "kind": "wine",
+              "name": "Selected wine",
+              "price": 5,
+              "currency": "CAD"
+            },
+            {
+              "kind": "beer",
+              "name": "Selected beer",
+              "price": 5,
+              "currency": "CAD"
+            },
+            {
+              "kind": "beer",
+              "name": "Premium pints",
+              "price": 7,
+              "currency": "CAD"
+            }
+          ],
+          "note": "Conditions include beverage purchase; holidays and special menu days excluded."
+        },
+        {
+          "id": "wed",
+          "title": "Wednesday wings",
+          "type": "weekly",
+          "source": "https://symposiumcafe.com/daily-specials",
+          "checked": "2027-01-01",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                3
+              ],
+              "start": "11:00",
+              "end": "close"
+            }
+          ],
+          "items": [
+            {
+              "kind": "food",
+              "name": "Wings",
+              "discount": "50% off"
+            },
+            {
+              "kind": "cocktail",
+              "name": "Martinis and mules",
+              "price": 7,
+              "currency": "CAD"
+            }
+          ],
+          "note": "Conditions include beverage purchase; holidays and special menu days excluded."
+        },
+        {
+          "id": "thu",
+          "title": "Thursday dinner for two",
+          "type": "weekly",
+          "source": "https://symposiumcafe.com/daily-specials",
+          "checked": "2027-01-01",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                4
+              ],
+              "start": "11:00",
+              "end": "close"
+            }
+          ],
+          "items": [
+            {
+              "kind": "food",
+              "name": "Dinner for two",
+              "price": 69.95,
+              "currency": "CAD",
+              "unit": "2 people"
+            },
+            {
+              "kind": "wine",
+              "name": "Wine or prosecco bottle",
+              "discount": "$10 off"
+            }
+          ],
+          "note": "Conditions include beverage purchase; holidays and special menu days excluded."
+        },
+        {
+          "id": "fri",
+          "title": "Friday fish & chips",
+          "type": "weekly",
+          "source": "https://symposiumcafe.com/daily-specials",
+          "checked": "2027-01-01",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                5
+              ],
+              "start": "11:00",
+              "end": "close"
+            }
+          ],
+          "items": [
+            {
+              "kind": "food",
+              "name": "Fish & chips",
+              "price": 9.95,
+              "currency": "CAD",
+              "unit": "1 piece"
+            },
+            {
+              "kind": "food",
+              "name": "Fish & chips",
+              "price": 15.95,
+              "currency": "CAD",
+              "unit": "2 pieces"
+            }
+          ],
+          "note": "Conditions include beverage purchase; holidays and special menu days excluded."
+        },
+        {
+          "id": "sat",
+          "title": "Saturday ribs & wings",
+          "type": "weekly",
+          "source": "https://symposiumcafe.com/daily-specials",
+          "checked": "2027-01-01",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                6
+              ],
+              "start": "11:00",
+              "end": "close"
+            }
+          ],
+          "items": [
+            {
+              "kind": "food",
+              "name": "Ribs & wings dinner",
+              "price": 24.95,
+              "currency": "CAD"
+            },
+            {
+              "kind": "beer",
+              "name": "Draft pitchers",
+              "discount": "50% off"
+            },
+            {
+              "kind": "cocktail",
+              "name": "Sangria or margarita pitchers",
+              "discount": "50% off"
+            }
+          ],
+          "note": "Conditions include beverage purchase; holidays and special menu days excluded."
+        }
+      ]
+    },
+    {
+      "id": "osm-node-1960821026",
+      "restaurantId": "osm-node-1960821026",
+      "name": "Symposium Cafe Oakville",
+      "address": "1500 Upper Middle Rd W, Oakville",
+      "offers": [
+        {
+          "id": "happy",
+          "title": "Late afternoon and late-night drinks",
+          "type": "happy-hour",
+          "source": "https://symposiumcafe.com/daily-specials",
+          "checked": "2027-01-01",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "start": "15:00",
+              "end": "18:00"
+            },
+            {
+              "days": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "start": "21:00",
+              "end": "close"
+            }
+          ],
+          "items": [
+            {
+              "kind": "wine",
+              "name": "House wine"
+            },
+            {
+              "kind": "beer",
+              "name": "PBR draught"
+            }
+          ],
+          "note": "See in-house price; all daily offers subject to conditions and unavailable on holidays or special menu days."
+        },
+        {
+          "id": "late",
+          "title": "Late night appetizers",
+          "type": "happy-hour",
+          "source": "https://symposiumcafe.com/daily-specials",
+          "checked": "2027-01-01",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "start": "21:00",
+              "end": "close"
+            }
+          ],
+          "items": [
+            {
+              "kind": "food",
+              "name": "Select appetizers",
+              "price": 9.95,
+              "currency": "CAD"
+            }
+          ],
+          "note": "Holiday/special menu days excluded."
+        },
+        {
+          "id": "early",
+          "title": "Early-bird dinner",
+          "type": "prix-fixe",
+          "source": "https://symposiumcafe.com/daily-specials",
+          "checked": "2027-01-01",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "start": "15:00",
+              "end": "18:00"
+            }
+          ],
+          "items": [
+            {
+              "kind": "food",
+              "name": "Three-course prix fixe",
+              "price": 24.95,
+              "currency": "CAD",
+              "unit": "per person"
+            }
+          ],
+          "note": "Holiday/special menu days excluded; conditions apply."
+        },
+        {
+          "id": "sun",
+          "title": "Sunday desserts",
+          "type": "weekly",
+          "source": "https://symposiumcafe.com/daily-specials",
+          "checked": "2027-01-01",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                0
+              ],
+              "start": "11:00",
+              "end": "close"
+            }
+          ],
+          "items": [
+            {
+              "kind": "food",
+              "name": "Desserts",
+              "discount": "2 for 1"
+            }
+          ],
+          "note": "Conditions include beverage purchase; holidays and special menu days excluded."
+        },
+        {
+          "id": "mon",
+          "title": "Monday burger",
+          "type": "weekly",
+          "source": "https://symposiumcafe.com/daily-specials",
+          "checked": "2027-01-01",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                1
+              ],
+              "start": "11:00",
+              "end": "close"
+            }
+          ],
+          "items": [
+            {
+              "kind": "food",
+              "name": "Burger and fries",
+              "price": 6.99,
+              "currency": "CAD"
+            },
+            {
+              "kind": "food",
+              "name": "Double burger",
+              "price": 10.99,
+              "currency": "CAD"
+            },
+            {
+              "kind": "beer",
+              "name": "Beer pitchers",
+              "discount": "50% off"
+            }
+          ],
+          "note": "Conditions include beverage purchase; holidays and special menu days excluded."
+        },
+        {
+          "id": "tue",
+          "title": "Tuesday pasta",
+          "type": "weekly",
+          "source": "https://symposiumcafe.com/daily-specials",
+          "checked": "2027-01-01",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                2
+              ],
+              "start": "11:00",
+              "end": "close"
+            }
+          ],
+          "items": [
+            {
+              "kind": "food",
+              "name": "Pasta and bowls",
+              "discount": "50% off"
+            },
+            {
+              "kind": "wine",
+              "name": "Selected wine",
+              "price": 5,
+              "currency": "CAD"
+            },
+            {
+              "kind": "beer",
+              "name": "Selected beer",
+              "price": 5,
+              "currency": "CAD"
+            },
+            {
+              "kind": "beer",
+              "name": "Premium pints",
+              "price": 7,
+              "currency": "CAD"
+            }
+          ],
+          "note": "Conditions include beverage purchase; holidays and special menu days excluded."
+        },
+        {
+          "id": "wed",
+          "title": "Wednesday wings",
+          "type": "weekly",
+          "source": "https://symposiumcafe.com/daily-specials",
+          "checked": "2027-01-01",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                3
+              ],
+              "start": "11:00",
+              "end": "close"
+            }
+          ],
+          "items": [
+            {
+              "kind": "food",
+              "name": "Wings",
+              "discount": "50% off"
+            },
+            {
+              "kind": "cocktail",
+              "name": "Martinis and mules",
+              "price": 7,
+              "currency": "CAD"
+            }
+          ],
+          "note": "Conditions include beverage purchase; holidays and special menu days excluded."
+        },
+        {
+          "id": "thu",
+          "title": "Thursday dinner for two",
+          "type": "weekly",
+          "source": "https://symposiumcafe.com/daily-specials",
+          "checked": "2027-01-01",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                4
+              ],
+              "start": "11:00",
+              "end": "close"
+            }
+          ],
+          "items": [
+            {
+              "kind": "food",
+              "name": "Dinner for two",
+              "price": 69.95,
+              "currency": "CAD",
+              "unit": "2 people"
+            },
+            {
+              "kind": "wine",
+              "name": "Wine or prosecco bottle",
+              "discount": "$10 off"
+            }
+          ],
+          "note": "Conditions include beverage purchase; holidays and special menu days excluded."
+        },
+        {
+          "id": "fri",
+          "title": "Friday fish & chips",
+          "type": "weekly",
+          "source": "https://symposiumcafe.com/daily-specials",
+          "checked": "2027-01-01",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                5
+              ],
+              "start": "11:00",
+              "end": "close"
+            }
+          ],
+          "items": [
+            {
+              "kind": "food",
+              "name": "Fish & chips",
+              "price": 9.95,
+              "currency": "CAD",
+              "unit": "1 piece"
+            },
+            {
+              "kind": "food",
+              "name": "Fish & chips",
+              "price": 15.95,
+              "currency": "CAD",
+              "unit": "2 pieces"
+            }
+          ],
+          "note": "Conditions include beverage purchase; holidays and special menu days excluded."
+        },
+        {
+          "id": "sat",
+          "title": "Saturday ribs & wings",
+          "type": "weekly",
+          "source": "https://symposiumcafe.com/daily-specials",
+          "checked": "2027-01-01",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                6
+              ],
+              "start": "11:00",
+              "end": "close"
+            }
+          ],
+          "items": [
+            {
+              "kind": "food",
+              "name": "Ribs & wings dinner",
+              "price": 24.95,
+              "currency": "CAD"
+            },
+            {
+              "kind": "beer",
+              "name": "Draft pitchers",
+              "discount": "50% off"
+            },
+            {
+              "kind": "cocktail",
+              "name": "Sangria or margarita pitchers",
+              "discount": "50% off"
+            }
+          ],
+          "note": "Conditions include beverage purchase; holidays and special menu days excluded."
+        }
+      ]
+    },
+    {
+      "id": "osm-node-2498066687",
+      "restaurantId": "osm-node-2498066687",
+      "name": "3 Brewers Oakville",
+      "address": "2041 Winston Park Dr, Oakville",
+      "offers": [
+        {
+          "id": "happy",
+          "title": "Brewer's happy hour",
+          "type": "happy-hour",
+          "source": "https://www.3brasseurs.ca/en/special-offers/happy-hour",
+          "checked": "2027-01-01",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "start": "15:00",
+              "end": "19:00"
+            }
+          ],
+          "items": [
+            {
+              "kind": "beer",
+              "name": "House draught"
+            },
+            {
+              "kind": "wine",
+              "name": "Wine",
+              "unit": "6 oz"
+            },
+            {
+              "kind": "cocktail",
+              "name": "Sangria"
+            }
+          ],
+          "note": "Chain offer; prices and local participation should be confirmed."
+        }
+      ]
+    },
+    {
+      "id": "osm-way-32993178",
+      "restaurantId": "osm-way-32993178",
+      "name": "Milestones Dundas & 403",
+      "address": "3051 Vega Blvd, Mississauga",
+      "offers": [
+        {
+          "id": "happy-hour",
+          "title": "Happy hour",
+          "type": "happy-hour",
+          "source": "https://milestonesrestaurants.com/menus/dundas-403",
+          "checked": "2027-01-02",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "start": "15:00",
+              "end": "18:00"
+            },
+            {
+              "days": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "start": "21:00",
+              "end": "22:00"
+            },
+            {
+              "days": [
+                5,
+                6
+              ],
+              "start": "21:00",
+              "end": "23:00"
+            }
+          ],
+          "items": [
+            {
+              "name": "Garlic parmesan fries",
+              "kind": "food",
+              "price": 5,
+              "currency": "CAD"
+            },
+            {
+              "name": "Original Bellini",
+              "kind": "cocktail",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "2 oz"
+            },
+            {
+              "name": "Highball",
+              "kind": "spirits",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "1 oz"
+            },
+            {
+              "name": "The Shaft",
+              "kind": "cocktail",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "1 oz"
+            },
+            {
+              "name": "Budweiser",
+              "kind": "beer",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "14 oz"
+            },
+            {
+              "name": "Bud Light",
+              "kind": "beer",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "14 oz"
+            },
+            {
+              "name": "Corona Cero",
+              "kind": "nonalcoholic",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "330 ml"
+            },
+            {
+              "name": "Wagyu beef gyoza",
+              "kind": "food",
+              "price": 18,
+              "currency": "CAD"
+            },
+            {
+              "name": "Purple soup dumplings",
+              "kind": "food",
+              "price": 16,
+              "currency": "CAD"
+            },
+            {
+              "name": "Any 3 eligible starters",
+              "kind": "food",
+              "price": 39,
+              "currency": "CAD",
+              "unit": "3 starters"
+            },
+            {
+              "name": "Baja fish taco",
+              "kind": "food",
+              "price": 7,
+              "currency": "CAD",
+              "unit": "1 taco"
+            },
+            {
+              "name": "Chili lime chicken taco",
+              "kind": "food",
+              "price": 7,
+              "currency": "CAD",
+              "unit": "1 taco"
+            },
+            {
+              "name": "Crispy tofu taco",
+              "kind": "food",
+              "price": 7,
+              "currency": "CAD",
+              "unit": "1 taco"
+            },
+            {
+              "name": "Lobster and shrimp taco",
+              "kind": "food",
+              "price": 9,
+              "currency": "CAD",
+              "unit": "1 taco"
+            },
+            {
+              "name": "Sweet potato fries",
+              "kind": "food",
+              "price": 8,
+              "currency": "CAD"
+            },
+            {
+              "name": "Margarita",
+              "kind": "cocktail",
+              "price": 8,
+              "currency": "CAD",
+              "unit": "1 oz"
+            },
+            {
+              "name": "Espresso martini",
+              "kind": "cocktail",
+              "price": 12,
+              "currency": "CAD",
+              "unit": "2 oz"
+            },
+            {
+              "name": "Citrus gin spritz",
+              "kind": "cocktail",
+              "price": 12,
+              "currency": "CAD",
+              "unit": "4 oz"
+            },
+            {
+              "name": "Old Fashioned",
+              "kind": "cocktail",
+              "price": 12,
+              "currency": "CAD",
+              "unit": "2 oz"
+            },
+            {
+              "name": "Stella Artois",
+              "kind": "beer",
+              "price": 10,
+              "currency": "CAD",
+              "unit": "40 cl"
+            },
+            {
+              "name": "Corona bucket",
+              "kind": "beer",
+              "price": 25,
+              "currency": "CAD",
+              "unit": "4 × 330 ml"
+            },
+            {
+              "name": "Jackson Triggs Chardonnay",
+              "kind": "wine",
+              "price": 6,
+              "currency": "CAD",
+              "unit": "6 oz"
+            },
+            {
+              "name": "Jackson Triggs Cabernet blend",
+              "kind": "wine",
+              "price": 6,
+              "currency": "CAD",
+              "unit": "6 oz"
+            },
+            {
+              "name": "Free Spirit Cosmo",
+              "kind": "nonalcoholic",
+              "price": 10,
+              "currency": "CAD"
+            }
+          ],
+          "note": "Branch menu and branch-specific hours checked separately: https://milestonesrestaurants.com/locations/dundas-403. No Sunday late-night offer is listed on the branch hours page; confirm holiday exceptions."
+        }
+      ]
+    },
+    {
+      "id": "osm-way-170355449",
+      "restaurantId": "osm-way-170355449",
+      "name": "Milestones Burloak",
+      "address": "3529 Wyecroft Rd, Oakville",
+      "offers": [
+        {
+          "id": "happy-hour",
+          "title": "Happy hour",
+          "type": "happy-hour",
+          "source": "https://milestonesrestaurants.com/menus/burloak",
+          "checked": "2027-01-02",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "start": "15:00",
+              "end": "18:00"
+            },
+            {
+              "days": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "start": "21:00",
+              "end": "22:00"
+            },
+            {
+              "days": [
+                5,
+                6
+              ],
+              "start": "21:00",
+              "end": "23:00"
+            }
+          ],
+          "items": [
+            {
+              "name": "Garlic parmesan fries",
+              "kind": "food",
+              "price": 5,
+              "currency": "CAD"
+            },
+            {
+              "name": "Original Bellini",
+              "kind": "cocktail",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "2 oz"
+            },
+            {
+              "name": "Highball",
+              "kind": "spirits",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "1 oz"
+            },
+            {
+              "name": "The Shaft",
+              "kind": "cocktail",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "1 oz"
+            },
+            {
+              "name": "Budweiser",
+              "kind": "beer",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "14 oz"
+            },
+            {
+              "name": "Bud Light",
+              "kind": "beer",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "14 oz"
+            },
+            {
+              "name": "Corona Cero",
+              "kind": "nonalcoholic",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "330 ml"
+            },
+            {
+              "name": "Wagyu beef gyoza",
+              "kind": "food",
+              "price": 18,
+              "currency": "CAD"
+            },
+            {
+              "name": "Purple soup dumplings",
+              "kind": "food",
+              "price": 16,
+              "currency": "CAD"
+            },
+            {
+              "name": "Any 3 eligible starters",
+              "kind": "food",
+              "price": 39,
+              "currency": "CAD",
+              "unit": "3 starters"
+            },
+            {
+              "name": "Baja fish taco",
+              "kind": "food",
+              "price": 7,
+              "currency": "CAD",
+              "unit": "1 taco"
+            },
+            {
+              "name": "Chili lime chicken taco",
+              "kind": "food",
+              "price": 7,
+              "currency": "CAD",
+              "unit": "1 taco"
+            },
+            {
+              "name": "Crispy tofu taco",
+              "kind": "food",
+              "price": 7,
+              "currency": "CAD",
+              "unit": "1 taco"
+            },
+            {
+              "name": "Lobster and shrimp taco",
+              "kind": "food",
+              "price": 9,
+              "currency": "CAD",
+              "unit": "1 taco"
+            },
+            {
+              "name": "Sweet potato fries",
+              "kind": "food",
+              "price": 8,
+              "currency": "CAD"
+            },
+            {
+              "name": "Margarita",
+              "kind": "cocktail",
+              "price": 8,
+              "currency": "CAD",
+              "unit": "1 oz"
+            },
+            {
+              "name": "Espresso martini",
+              "kind": "cocktail",
+              "price": 12,
+              "currency": "CAD",
+              "unit": "2 oz"
+            },
+            {
+              "name": "Citrus gin spritz",
+              "kind": "cocktail",
+              "price": 12,
+              "currency": "CAD",
+              "unit": "4 oz"
+            },
+            {
+              "name": "Old Fashioned",
+              "kind": "cocktail",
+              "price": 12,
+              "currency": "CAD",
+              "unit": "2 oz"
+            },
+            {
+              "name": "Stella Artois",
+              "kind": "beer",
+              "price": 10,
+              "currency": "CAD",
+              "unit": "40 cl"
+            },
+            {
+              "name": "Corona bucket",
+              "kind": "beer",
+              "price": 25,
+              "currency": "CAD",
+              "unit": "4 × 330 ml"
+            },
+            {
+              "name": "Jackson Triggs Chardonnay",
+              "kind": "wine",
+              "price": 6,
+              "currency": "CAD",
+              "unit": "6 oz"
+            },
+            {
+              "name": "Jackson Triggs Cabernet blend",
+              "kind": "wine",
+              "price": 6,
+              "currency": "CAD",
+              "unit": "6 oz"
+            },
+            {
+              "name": "Free Spirit Cosmo",
+              "kind": "nonalcoholic",
+              "price": 10,
+              "currency": "CAD"
+            }
+          ],
+          "note": "Branch menu and branch-specific hours checked separately: https://milestonesrestaurants.com/locations/burloak. No Sunday late-night offer is listed on the branch hours page; confirm holiday exceptions."
+        }
+      ]
+    },
+    {
+      "id": "osm-node-6551293305",
+      "restaurantId": "osm-node-6551293305",
+      "name": "Moxies Square One",
+      "address": "100 City Centre Dr, Mississauga",
+      "offers": [
+        {
+          "id": "happy-hour",
+          "title": "Happy hour",
+          "type": "happy-hour",
+          "source": "https://moxies.ca/restaurants/mississauga-square-one/menus",
+          "checked": "2027-01-02",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "start": "14:00",
+              "end": "17:00"
+            },
+            {
+              "days": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "start": "21:00",
+              "end": "close"
+            }
+          ],
+          "items": [
+            {
+              "name": "Espresso martini",
+              "kind": "cocktail",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "1.5 oz"
+            },
+            {
+              "name": "Absolut Sippin’ Soda",
+              "kind": "cocktail",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "1 oz"
+            },
+            {
+              "name": "House highball",
+              "kind": "spirits",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "1 oz"
+            },
+            {
+              "name": "Pineapple Express",
+              "kind": "nonalcoholic",
+              "price": 5,
+              "currency": "CAD"
+            },
+            {
+              "name": "Big Life Euro Lager or Amber Ale",
+              "kind": "beer",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "16 oz"
+            },
+            {
+              "name": "Jackson Triggs Pinot Grigio or Cabernet Sauvignon",
+              "kind": "wine",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "6 oz"
+            },
+            {
+              "name": "Selected premium wine",
+              "kind": "wine",
+              "price": 10,
+              "currency": "CAD",
+              "unit": "6 oz"
+            },
+            {
+              "name": "Smoked Old Fashioned",
+              "kind": "cocktail",
+              "price": 10,
+              "currency": "CAD",
+              "unit": "2 oz"
+            },
+            {
+              "name": "Moxies Mule",
+              "kind": "cocktail",
+              "price": 10,
+              "currency": "CAD",
+              "unit": "2 oz"
+            },
+            {
+              "name": "Mojito",
+              "kind": "cocktail",
+              "price": 10,
+              "currency": "CAD",
+              "unit": "2 oz"
+            },
+            {
+              "name": "Pork belly bao",
+              "kind": "food",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "1 bao"
+            },
+            {
+              "name": "Chicken, shrimp or black bean taco",
+              "kind": "food",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "1 taco"
+            },
+            {
+              "name": "Smash Hit burger",
+              "kind": "food",
+              "price": 10,
+              "currency": "CAD"
+            },
+            {
+              "name": "Truffle parmesan fries",
+              "kind": "food",
+              "price": 10,
+              "currency": "CAD"
+            },
+            {
+              "name": "Smashed avocado dip",
+              "kind": "food",
+              "price": 10,
+              "currency": "CAD"
+            },
+            {
+              "name": "Miso tuna crispy rice",
+              "kind": "food",
+              "price": 15,
+              "currency": "CAD",
+              "unit": "6 pieces"
+            },
+            {
+              "name": "Roasted tomatoes and whipped feta",
+              "kind": "food",
+              "price": 15,
+              "currency": "CAD"
+            },
+            {
+              "name": "Calamari and shrimp",
+              "kind": "food",
+              "price": 15,
+              "currency": "CAD"
+            },
+            {
+              "name": "Cashew chicken lettuce wraps",
+              "kind": "food",
+              "price": 20,
+              "currency": "CAD"
+            },
+            {
+              "name": "Tofu cashew lettuce wraps",
+              "kind": "food",
+              "price": 20,
+              "currency": "CAD"
+            },
+            {
+              "name": "Steak frites",
+              "kind": "food",
+              "price": 25,
+              "currency": "CAD",
+              "unit": "5 oz steak"
+            }
+          ],
+          "note": "Dine-in only. Branch menu lists both windows daily. Closing times and holiday exceptions vary; confirm before visiting."
+        }
+      ]
+    },
+    {
+      "id": "osm-node-5291140722",
+      "restaurantId": "osm-node-5291140722",
+      "name": "Moxies Courtney Park",
+      "address": "75 Annagem Blvd, Mississauga",
+      "offers": [
+        {
+          "id": "happy-hour",
+          "title": "Happy hour",
+          "type": "happy-hour",
+          "source": "https://moxies.ca/restaurants/mississauga-courtney-park/menus",
+          "checked": "2027-01-02",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "start": "14:00",
+              "end": "17:00"
+            },
+            {
+              "days": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "start": "21:00",
+              "end": "close"
+            }
+          ],
+          "items": [
+            {
+              "name": "Espresso martini",
+              "kind": "cocktail",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "1.5 oz"
+            },
+            {
+              "name": "Absolut Sippin’ Soda",
+              "kind": "cocktail",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "1 oz"
+            },
+            {
+              "name": "House highball",
+              "kind": "spirits",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "1 oz"
+            },
+            {
+              "name": "Pineapple Express",
+              "kind": "nonalcoholic",
+              "price": 5,
+              "currency": "CAD"
+            },
+            {
+              "name": "Big Life Euro Lager or Amber Ale",
+              "kind": "beer",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "16 oz"
+            },
+            {
+              "name": "Jackson Triggs Pinot Grigio or Cabernet Sauvignon",
+              "kind": "wine",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "6 oz"
+            },
+            {
+              "name": "Selected premium wine",
+              "kind": "wine",
+              "price": 10,
+              "currency": "CAD",
+              "unit": "6 oz"
+            },
+            {
+              "name": "Smoked Old Fashioned",
+              "kind": "cocktail",
+              "price": 10,
+              "currency": "CAD",
+              "unit": "2 oz"
+            },
+            {
+              "name": "Moxies Mule",
+              "kind": "cocktail",
+              "price": 10,
+              "currency": "CAD",
+              "unit": "2 oz"
+            },
+            {
+              "name": "Mojito",
+              "kind": "cocktail",
+              "price": 10,
+              "currency": "CAD",
+              "unit": "2 oz"
+            },
+            {
+              "name": "Pork belly bao",
+              "kind": "food",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "1 bao"
+            },
+            {
+              "name": "Chicken, shrimp or black bean taco",
+              "kind": "food",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "1 taco"
+            },
+            {
+              "name": "Smash Hit burger",
+              "kind": "food",
+              "price": 10,
+              "currency": "CAD"
+            },
+            {
+              "name": "Truffle parmesan fries",
+              "kind": "food",
+              "price": 10,
+              "currency": "CAD"
+            },
+            {
+              "name": "Smashed avocado dip",
+              "kind": "food",
+              "price": 10,
+              "currency": "CAD"
+            },
+            {
+              "name": "Miso tuna crispy rice",
+              "kind": "food",
+              "price": 15,
+              "currency": "CAD",
+              "unit": "6 pieces"
+            },
+            {
+              "name": "Roasted tomatoes and whipped feta",
+              "kind": "food",
+              "price": 15,
+              "currency": "CAD"
+            },
+            {
+              "name": "Calamari and shrimp",
+              "kind": "food",
+              "price": 15,
+              "currency": "CAD"
+            },
+            {
+              "name": "Cashew chicken lettuce wraps",
+              "kind": "food",
+              "price": 20,
+              "currency": "CAD"
+            },
+            {
+              "name": "Tofu cashew lettuce wraps",
+              "kind": "food",
+              "price": 20,
+              "currency": "CAD"
+            },
+            {
+              "name": "Steak frites",
+              "kind": "food",
+              "price": 25,
+              "currency": "CAD",
+              "unit": "5 oz steak"
+            }
+          ],
+          "note": "Dine-in only. Branch menu lists both windows daily. Closing times and holiday exceptions vary; confirm before visiting."
+        }
+      ]
+    },
+    {
+      "id": "osm-way-184016078",
+      "restaurantId": "osm-way-184016078",
+      "name": "The Keg Oakville",
+      "address": "300 Hays Blvd, Oakville",
+      "offers": [
+        {
+          "id": "happy-hour",
+          "title": "Happy hour",
+          "type": "happy-hour",
+          "source": "https://thekeg.com/en/locations/oakville",
+          "checked": "2027-01-02",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "start": "16:00",
+              "end": "17:30"
+            },
+            {
+              "days": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "start": "21:00",
+              "end": "close"
+            }
+          ],
+          "items": [
+            {
+              "name": "Happy-hour menu",
+              "kind": "other"
+            }
+          ],
+          "note": "Bar, lounge or patio when applicable; location confirms weekday hours. Item prices were not independently verified."
+        }
+      ]
+    },
+    {
+      "id": "osm-node-2013944263",
+      "restaurantId": "osm-node-2013944263",
+      "name": "La Vita Port Credit",
+      "address": "100 Lakeshore Rd E, Mississauga",
+      "offers": [
+        {
+          "id": "lunch",
+          "title": "Brunch & lunch menu",
+          "type": "lunch",
+          "source": "https://lavitaportcredit.ca/menu/",
+          "checked": "2027-01-02",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                0,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "start": "12:00",
+              "end": "17:00"
+            }
+          ],
+          "items": [
+            {
+              "name": "Soup of the day",
+              "kind": "food",
+              "price": 10,
+              "currency": "CAD"
+            },
+            {
+              "name": "Traditional bruschetta",
+              "kind": "food",
+              "price": 13,
+              "currency": "CAD"
+            },
+            {
+              "name": "Greek salad",
+              "kind": "food",
+              "price": 16.95,
+              "currency": "CAD"
+            },
+            {
+              "name": "Chicken parmigiana",
+              "kind": "food",
+              "price": 17,
+              "currency": "CAD"
+            }
+          ],
+          "note": "Separate daytime menu; no regular-price comparison assumed."
+        }
+      ]
+    },
+    {
+      "id": "osm-node-2497952185",
+      "restaurantId": "osm-node-2497952185",
+      "name": "Harpers Landing",
+      "address": "481 Cornwall Road, Oakville",
+      "offers": [
+        {
+          "id": "happy",
+          "title": "Daily happy hour",
+          "type": "happy-hour",
+          "source": "https://www.thelandinggroup.ca/en/menu/harpers/happy-hour.html",
+          "checked": "2027-01-02",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "start": "15:00",
+              "end": "17:00"
+            },
+            {
+              "days": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "start": "21:00",
+              "end": "close"
+            }
+          ],
+          "items": [
+            {
+              "name": "Steak frites",
+              "kind": "food",
+              "price": 27,
+              "currency": "CAD"
+            },
+            {
+              "name": "Carbonara",
+              "kind": "food",
+              "price": 20,
+              "currency": "CAD"
+            },
+            {
+              "name": "Moroccan curried chicken",
+              "kind": "food",
+              "price": 20,
+              "currency": "CAD"
+            },
+            {
+              "name": "Beef tenderloin rigatoni",
+              "kind": "food",
+              "price": 25,
+              "currency": "CAD"
+            },
+            {
+              "name": "Landing burger",
+              "kind": "food",
+              "price": 15,
+              "currency": "CAD"
+            },
+            {
+              "name": "Naan chicken club",
+              "kind": "food",
+              "price": 15,
+              "currency": "CAD"
+            },
+            {
+              "name": "Fish tacos and fries (2 pieces)",
+              "kind": "food",
+              "price": 15,
+              "currency": "CAD"
+            },
+            {
+              "name": "Tuna poke bowl",
+              "kind": "food",
+              "price": 20,
+              "currency": "CAD"
+            },
+            {
+              "name": "Brie and prosciutto pizza",
+              "kind": "food",
+              "price": 15,
+              "currency": "CAD"
+            },
+            {
+              "name": "Margherita pizza",
+              "kind": "food",
+              "price": 15,
+              "currency": "CAD"
+            },
+            {
+              "name": "Pepperoni pizza",
+              "kind": "food",
+              "price": 15,
+              "currency": "CAD"
+            },
+            {
+              "name": "Personal nachos",
+              "kind": "food",
+              "price": 12,
+              "currency": "CAD"
+            },
+            {
+              "name": "Korean cauliflower",
+              "kind": "food",
+              "price": 12,
+              "currency": "CAD"
+            },
+            {
+              "name": "Wagyu beef gyoza (7 pieces)",
+              "kind": "food",
+              "price": 12,
+              "currency": "CAD"
+            },
+            {
+              "name": "Wings (6 pieces)",
+              "kind": "food",
+              "price": 12,
+              "currency": "CAD"
+            },
+            {
+              "name": "Lemon herb parmesan fries",
+              "kind": "food",
+              "price": 6,
+              "currency": "CAD"
+            },
+            {
+              "name": "Sweet potato fries",
+              "kind": "food",
+              "price": 6,
+              "currency": "CAD"
+            },
+            {
+              "name": "Sapporo",
+              "kind": "beer",
+              "price": 7,
+              "currency": "CAD",
+              "unit": "14 oz"
+            },
+            {
+              "name": "Michelob Ultra",
+              "kind": "beer",
+              "price": 7,
+              "currency": "CAD",
+              "unit": "14 oz"
+            },
+            {
+              "name": "Stella",
+              "kind": "beer",
+              "price": 7,
+              "currency": "CAD",
+              "unit": "14 oz"
+            },
+            {
+              "name": "Modelo",
+              "kind": "beer",
+              "price": 7,
+              "currency": "CAD",
+              "unit": "14 oz"
+            },
+            {
+              "name": "Peroni",
+              "kind": "beer",
+              "price": 7,
+              "currency": "CAD",
+              "unit": "14 oz"
+            },
+            {
+              "name": "Kronenbourg Lager",
+              "kind": "beer",
+              "price": 7,
+              "currency": "CAD",
+              "unit": "14 oz"
+            },
+            {
+              "name": "Kronenbourg Blanc",
+              "kind": "beer",
+              "price": 7,
+              "currency": "CAD",
+              "unit": "14 oz"
+            },
+            {
+              "name": "Wine",
+              "kind": "wine",
+              "price": 8,
+              "currency": "CAD",
+              "unit": "5 oz"
+            },
+            {
+              "name": "House mixed drink",
+              "kind": "spirits",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "1 oz"
+            },
+            {
+              "name": "White sangria",
+              "kind": "wine",
+              "price": 6,
+              "currency": "CAD",
+              "unit": "5 oz"
+            },
+            {
+              "name": "Red sangria",
+              "kind": "wine",
+              "price": 6,
+              "currency": "CAD",
+              "unit": "5 oz"
+            },
+            {
+              "name": "Espresso martini",
+              "kind": "cocktail",
+              "price": 9,
+              "currency": "CAD"
+            },
+            {
+              "name": "Paloma",
+              "kind": "cocktail",
+              "price": 9,
+              "currency": "CAD"
+            },
+            {
+              "name": "Margarita",
+              "kind": "cocktail",
+              "price": 9,
+              "currency": "CAD"
+            },
+            {
+              "name": "Bulletproof lemonade",
+              "kind": "cocktail",
+              "price": 9,
+              "currency": "CAD"
+            },
+            {
+              "name": "Old fashioned",
+              "kind": "cocktail",
+              "price": 9,
+              "currency": "CAD"
+            }
+          ]
+        },
+        {
+          "id": "wine",
+          "title": "Wednesday wine",
+          "type": "weekly",
+          "source": "https://www.thelandinggroup.ca/en/locations/on/oakville/481-cornwall-road",
+          "checked": "2027-01-02",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                3
+              ],
+              "start": null,
+              "end": null
+            }
+          ],
+          "items": [
+            {
+              "name": "Wine bottles",
+              "kind": "wine",
+              "discount": "50% off"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "osm-node-8975602026",
+      "restaurantId": "osm-node-8975602026",
+      "name": "The Oakville Pump & Patio",
+      "address": "1011 Upper Middle Rd E, Oakville",
+      "offers": [
+        {
+          "id": "happy",
+          "title": "Daily happy hour",
+          "type": "happy-hour",
+          "source": "https://theoakvillepump.com/oakville-happy-hour/",
+          "checked": "2027-01-02",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "start": "15:00",
+              "end": "18:00"
+            },
+            {
+              "days": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "start": "21:00",
+              "end": "close"
+            }
+          ],
+          "items": [
+            {
+              "name": "Budweiser or Bud Light",
+              "kind": "beer",
+              "price": 7,
+              "currency": "CAD",
+              "unit": "20 oz"
+            },
+            {
+              "name": "Keith’s or Michelob",
+              "kind": "beer",
+              "price": 8,
+              "currency": "CAD",
+              "unit": "20 oz"
+            },
+            {
+              "name": "High Grade IPA",
+              "kind": "beer",
+              "price": 7,
+              "currency": "CAD",
+              "unit": "16 oz"
+            },
+            {
+              "name": "House highball",
+              "kind": "spirits",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "1 oz"
+            },
+            {
+              "name": "House wine",
+              "kind": "wine",
+              "price": 7,
+              "currency": "CAD",
+              "unit": "6 oz"
+            },
+            {
+              "name": "Garlic cheesy bread",
+              "kind": "food",
+              "price": 9,
+              "currency": "CAD"
+            },
+            {
+              "name": "Wagyu potstickers",
+              "kind": "food",
+              "price": 13,
+              "currency": "CAD"
+            },
+            {
+              "name": "Cauliflower bites",
+              "kind": "food",
+              "price": 16,
+              "currency": "CAD"
+            },
+            {
+              "name": "Mini steak frites",
+              "kind": "food",
+              "price": 21,
+              "currency": "CAD"
+            }
+          ],
+          "note": "18% gratuity for groups of 8 or more."
+        },
+        {
+          "id": "wings",
+          "title": "Monday wings",
+          "type": "weekly",
+          "source": "https://theoakvillepump.com/",
+          "checked": "2027-01-02",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                1
+              ],
+              "start": null,
+              "end": null
+            }
+          ],
+          "items": [
+            {
+              "name": "Wings",
+              "kind": "food",
+              "discount": "$5 off per pound"
+            }
+          ]
+        },
+        {
+          "id": "tacos",
+          "title": "Tuesday tacos",
+          "type": "weekly",
+          "source": "https://theoakvillepump.com/",
+          "checked": "2027-01-02",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                2
+              ],
+              "start": null,
+              "end": null
+            }
+          ],
+          "items": [
+            {
+              "name": "Tacos",
+              "kind": "food",
+              "price": 15,
+              "currency": "CAD"
+            },
+            {
+              "name": "Margarita",
+              "kind": "cocktail",
+              "price": 10,
+              "currency": "CAD"
+            },
+            {
+              "name": "Cencerro draught or Sol",
+              "kind": "beer",
+              "price": 7,
+              "currency": "CAD"
+            }
+          ]
+        },
+        {
+          "id": "wine",
+          "title": "Wednesday wine",
+          "type": "weekly",
+          "source": "https://theoakvillepump.com/",
+          "checked": "2027-01-02",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                3
+              ],
+              "start": null,
+              "end": null
+            }
+          ],
+          "items": [
+            {
+              "name": "Wine bottle",
+              "kind": "wine",
+              "discount": "$15 off"
+            },
+            {
+              "name": "Sangria pitcher",
+              "kind": "wine",
+              "discount": "$5 off"
+            }
+          ]
+        },
+        {
+          "id": "craft",
+          "title": "Thursday craft beer",
+          "type": "weekly",
+          "source": "https://theoakvillepump.com/",
+          "checked": "2027-01-02",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                4
+              ],
+              "start": null,
+              "end": null
+            }
+          ],
+          "items": [
+            {
+              "name": "Craft pint",
+              "kind": "beer",
+              "price": 7,
+              "currency": "CAD"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "osm-node-9813249086",
+      "restaurantId": "osm-node-9813249086",
+      "name": "Plank Restobar Bronte",
+      "address": "67 Bronte Rd, Oakville",
+      "offers": [
+        {
+          "id": "appy",
+          "title": "Appy hour",
+          "type": "happy-hour",
+          "source": "https://www.plankrestobar.ca/wp-content/uploads/2026/11/Plank-Bronte-appy-hour-menu.pdf",
+          "checked": "2027-01-02",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "start": "14:00",
+              "end": "17:00"
+            }
+          ],
+          "items": [
+            {
+              "name": "Beef risotto balls",
+              "kind": "food",
+              "price": 10,
+              "currency": "CAD"
+            },
+            {
+              "name": "Cauliflower fritters",
+              "kind": "food",
+              "price": 10,
+              "currency": "CAD"
+            },
+            {
+              "name": "Tuna poke spoons",
+              "kind": "food",
+              "price": 10,
+              "currency": "CAD"
+            },
+            {
+              "name": "Margherita pizza",
+              "kind": "food",
+              "price": 10,
+              "currency": "CAD"
+            },
+            {
+              "name": "Reuben egg roll",
+              "kind": "food",
+              "price": 10,
+              "currency": "CAD"
+            },
+            {
+              "name": "Vegetable samosas",
+              "kind": "food",
+              "price": 10,
+              "currency": "CAD"
+            },
+            {
+              "name": "Draft pint",
+              "kind": "beer",
+              "price": 7.5,
+              "currency": "CAD",
+              "unit": "20 oz"
+            },
+            {
+              "name": "Old fashioned",
+              "kind": "cocktail",
+              "price": 10,
+              "currency": "CAD",
+              "unit": "2 oz"
+            },
+            {
+              "name": "Negroni",
+              "kind": "cocktail",
+              "price": 10,
+              "currency": "CAD",
+              "unit": "2.25 oz"
+            },
+            {
+              "name": "Classic margarita",
+              "kind": "cocktail",
+              "price": 10,
+              "currency": "CAD",
+              "unit": "1.5 oz"
+            },
+            {
+              "name": "Plank cosmo",
+              "kind": "cocktail",
+              "price": 10,
+              "currency": "CAD",
+              "unit": "1.5 oz"
+            }
+          ],
+          "note": "Dine-in only; excludes holidays."
+        },
+        {
+          "id": "wine",
+          "title": "Wednesday wine",
+          "type": "weekly",
+          "source": "https://www.plankrestobar.ca/wp-content/uploads/2026/11/Plank-Bronte-appy-hour-menu.pdf",
+          "checked": "2027-01-02",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                3
+              ],
+              "start": null,
+              "end": null
+            }
+          ],
+          "items": [
+            {
+              "name": "Crush Pinot Grigio or Cabernet (6 oz)",
+              "kind": "wine",
+              "discount": "2 for 1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "osm-node-731031871",
+      "restaurantId": "osm-node-731031871",
+      "name": "Scaddabush Square One",
+      "address": "209 Rathburn Rd W, Mississauga",
+      "offers": [
+        {
+          "id": "happy",
+          "title": "Weekday happy hour",
+          "type": "happy-hour",
+          "source": "https://scaddabush.com/happy-hour/square-one/?locationId=843",
+          "checked": "2027-01-02",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "start": "14:00",
+              "end": "17:00"
+            },
+            {
+              "days": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "start": "21:00",
+              "end": "close"
+            }
+          ],
+          "items": [
+            {
+              "name": "Import draught (18 oz)",
+              "kind": "beer",
+              "discount": "$2 off"
+            },
+            {
+              "name": "Sangria or spritz",
+              "kind": "cocktail",
+              "discount": "$2 off"
+            },
+            {
+              "name": "Selected wine",
+              "kind": "wine",
+              "price": 6,
+              "currency": "CAD",
+              "unit": "5 oz"
+            }
+          ]
+        },
+        {
+          "id": "wine",
+          "title": "Wednesday wine",
+          "type": "weekly",
+          "source": "https://scaddabush.com/?locationId=843",
+          "checked": "2027-01-02",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                3
+              ],
+              "start": null,
+              "end": null
+            }
+          ],
+          "items": [
+            {
+              "name": "Wine bottles",
+              "kind": "wine",
+              "discount": "50% off"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "osm-node-1981079145",
+      "restaurantId": "osm-node-1981079145",
+      "name": "Scaddabush Oakville",
+      "address": "2015 Winston Park Drive, Oakville",
+      "offers": [
+        {
+          "id": "wine",
+          "title": "Wednesday wine",
+          "type": "weekly",
+          "source": "https://scaddabush.com/?locationId=841",
+          "checked": "2027-01-02",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                3
+              ],
+              "start": null,
+              "end": null
+            }
+          ],
+          "items": [
+            {
+              "name": "Wine bottles",
+              "kind": "wine",
+              "discount": "50% off"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "osm-node-1313004755",
+      "restaurantId": "osm-node-1313004755",
+      "name": "Papa Giuseppe's",
+      "address": "26 Lakeshore Rd E, Mississauga",
+      "offers": [
+        {
+          "id": "mon-prosecco",
+          "title": "Prosecco Night",
+          "type": "weekly",
+          "source": "https://papagiuseppes.com/menu/",
+          "checked": "2027-01-02",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                1
+              ],
+              "start": null,
+              "end": null
+            }
+          ],
+          "items": [
+            {
+              "name": "Prosecco",
+              "kind": "wine",
+              "price": 7,
+              "currency": "CAD",
+              "unit": "glass"
+            }
+          ]
+        },
+        {
+          "id": "tue-lasagna",
+          "title": "Serata Lasagne",
+          "type": "weekly",
+          "source": "https://papagiuseppes.com/menu/",
+          "checked": "2027-01-02",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                2
+              ],
+              "start": null,
+              "end": null
+            }
+          ],
+          "items": [
+            {
+              "name": "Lasagna Bolognese",
+              "kind": "food",
+              "price": 16,
+              "currency": "CAD"
+            }
+          ]
+        },
+        {
+          "id": "tue-wed-wine",
+          "title": "Notte Del Vino",
+          "type": "weekly",
+          "source": "https://papagiuseppes.com/menu/",
+          "checked": "2027-01-02",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                2,
+                3
+              ],
+              "start": null,
+              "end": null
+            }
+          ],
+          "items": [
+            {
+              "name": "Bottles of wine",
+              "kind": "wine",
+              "discount": "$10 off",
+              "unit": "bottle"
+            }
+          ]
+        },
+        {
+          "id": "thu-date-night",
+          "title": "Date Night: dinner for two",
+          "type": "prix-fixe",
+          "source": "https://papagiuseppes.com/menu/",
+          "checked": "2027-01-02",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                4
+              ],
+              "start": null,
+              "end": null
+            }
+          ],
+          "items": [
+            {
+              "name": "Salad, pizza and Bosco Albano wine",
+              "kind": "food",
+              "price": 75,
+              "currency": "CAD",
+              "unit": "for two"
+            }
+          ]
+        },
+        {
+          "id": "sun-sangria",
+          "title": "Sangria Sunday",
+          "type": "weekly",
+          "source": "https://papagiuseppes.com/menu/",
+          "checked": "2027-01-02",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                0
+              ],
+              "start": null,
+              "end": null
+            }
+          ],
+          "items": [
+            {
+              "name": "Sangria",
+              "kind": "cocktail",
+              "discount": "$5 off",
+              "unit": "pitcher"
+            }
+          ]
+        },
+        {
+          "type": "lunch",
+          "source": "https://papagiuseppes.com/menu/",
+          "checked": "2027-01-02",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "start": "11:00",
+              "end": "15:00"
+            }
+          ],
+          "id": "lunch-daily",
+          "title": "Pizza or pasta of the day",
+          "items": [
+            {
+              "name": "Pizza or pasta of the day",
+              "kind": "food",
+              "price": 16,
+              "currency": "CAD"
+            }
+          ],
+          "note": "Rotating selection; ask the restaurant for details."
+        },
+        {
+          "type": "lunch",
+          "source": "https://papagiuseppes.com/menu/",
+          "checked": "2027-01-02",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "start": "11:00",
+              "end": "15:00"
+            }
+          ],
+          "id": "lunch-two",
+          "title": "Lunch for two",
+          "items": [
+            {
+              "name": "Shared salad, main and dessert or cappuccinos",
+              "kind": "food",
+              "price": 41,
+              "currency": "CAD",
+              "unit": "for two"
+            }
+          ],
+          "note": "Choose from the listed salad, pizza or pasta, and dessert or two cappuccinos."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google reviews | RestoRadar</title>
+<style>
+:root{font:16px system-ui,sans-serif;color:#20291e;background:#f7f5ed;color-scheme:light}
+body{max-width:820px;margin:auto;padding:24px;line-height:1.5}h1{font:normal clamp(2rem,6vw,3.5rem) Georgia,serif;line-height:1.1;margin:.6em 0}h2{font:normal 1.55rem Georgia,serif}
+a{color:#365b40;text-underline-offset:3px}section{background:#fffdf7;border:1px solid #deded0;border-radius:14px;padding:20px;margin:20px 0}label{display:block;font-weight:650;margin:12px 0 4px}
+input{box-sizing:border-box;width:100%;font:inherit;padding:12px;border:1px solid #aeb4a5;border-radius:8px;background:white}
+button{font:inherit;font-weight:650;background:#365b40;color:white;border:0;border-radius:8px;padding:10px 15px;cursor:pointer}button:disabled{opacity:.6}
+.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:14px}small,p{color:#515c50}ol{padding-left:24px}li{padding:10px 0;border-bottom:1px solid #e8e7dc}li:last-child{border:0}li button{background:none;color:#365b40;padding:0;text-align:left;text-decoration:underline;display:block}li small{display:block}gmp-place-search,gmp-place-details{display:block;width:100%;color-scheme:light;margin:12px 0} [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<a href="./">← RestoRadar</a>
+<h1>Google reviews</h1>
+<p>Find current ratings and review information directly from Google Maps, independently of RestoRadar's editorial rankings.</p>
+<section>
+<form id="form">
+<label for="query">Restaurant and address</label>
+<input id="query" required maxlength="300" autocomplete="off" placeholder="Restaurant, street, city">
+<div class="controls"><a id="maps" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer">Open in Google Maps ↗</a></div>
+<label for="key">Optional: your restricted Google Maps browser API key</label>
+<input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="Enter key to display reviews here">
+<small>Enable Maps JavaScript API and Places UI Kit for your project and restrict the key to your site. It is sent only to Google, never saved or included in the repository. Google may charge for requests, depending on your plan.</small>
+<div class="controls"><button id="load" type="submit">Load live Google reviews</button><a target="_blank" rel="noopener noreferrer" href="https://developers.google.com/maps/documentation/javascript/places-ui-kit/get-started">Setup instructions ↗</a></div>
+</form>
+<p id="status" role="status" aria-live="polite"></p>
+<div id="results"></div>
+<div id="detail"></div>
+</section>
+<section><h2>Nearby restaurant research queue</h2>
+<p>Start near <strong id="queue-origin">Lorne Park neighbourhood centre</strong> and work outward. Your device location is optional and used only to sort this queue in your browser; it is not stored or published.</p>
+<div class="controls"><button id="load-nearby" type="button">Load nearest listings</button><button id="nearby-location" type="button">Use my location</button><button id="reset-location" type="button">Reset to Lorne Park</button></div>
+<label for="queue-filter">Research progress</label><select id="queue-filter"><option value="unresearched">Not yet researched</option><option value="all">All active listings</option><option value="researched">Researched</option><option value="claims">Restaurant-published Google ratings</option><option value="references">External review references / exact place IDs</option></select>
+<p id="queue-status" role="status" aria-live="polite"></p>
+<ul id="coverage"></ul><p id="review-coverage"></p><ol id="nearby"></ol><button id="more-nearby" hidden type="button">Next 25 restaurants</button>
+</section>
+<section><h2>Destination dining research · 15 priority restaurants</h2>
+<p>Michelin-starred listings already in RestoRadar. Choose a restaurant to see its review references.</p>
+<ol id="priority"></ol></section>
+<script src="./google-reviews.js" defer></script>
+</body></html>
