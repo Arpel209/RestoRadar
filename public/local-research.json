@@ -2251,6 +2251,308 @@
       "address": "3200 Erin Mills Pkwy, Mississauga, ON",
       "cuisine": "Pub food",
       "site": "https://abbeyroadpub.ca/"
+    },
+    {
+      "id": "osm-node-3956980920",
+      "expectedName": "English Bay Fish & Chip",
+      "date": "2027-01-01",
+      "source": "https://unilocal.net/c/canada/mississauga/fish-chips",
+      "address": "1224 Dundas St W, Mississauga, ON",
+      "cuisine": "Fish and chips",
+      "referenceType": "directory",
+      "status": "verify",
+      "statusNote": "Historical Mississauga location is listed separately from the closed Oakville branch; current operation not verified."
+    },
+    {
+      "id": "osm-node-2665392029",
+      "expectedName": "The Sports Bistro",
+      "date": "2027-01-01",
+      "source": "https://dinepalace.com/listings/sports-bistro/",
+      "address": "2425 Truscott Dr, Unit 24–25, Mississauga, ON",
+      "cuisine": "Bistro",
+      "referenceType": "directory",
+      "status": "verify",
+      "statusNote": "Recent commercial listing describes the unit as a different bar and restaurant operation; confirm current identity.",
+      "ratingIdentityUncertain": true,
+      "secondarySource": "https://idx.myrealpage.com/wps/-/tmpl~v2%2Csliders~no%2Ccollapse_sliders~no%2Cdp~mississauga-medical-clinic-space%2Cnoframe~true/recip/66424/1433301.search/listing.w14173870-24-25-2425-truscott-drive-mississauga-l5g-2b4.110287359"
+    },
+    {
+      "id": "osm-node-1818454068",
+      "expectedName": "Gino's Pizza",
+      "date": "2027-01-01",
+      "source": "https://www.yellowpages.ca/bus/Ontario/Mississauga/Gino-s-Pizza/7561038.html",
+      "address": "129 Lakeshore Rd E, Unit D, Mississauga, ON",
+      "cuisine": "Pizza",
+      "referenceType": "directory",
+      "googlePlaceId": "ChIJTxxWsBJGK4gR3XIxUTwJKVE"
+    },
+    {
+      "id": "osm-way-116296170",
+      "expectedName": "Mangoss Restaurant & Lounge",
+      "date": "2027-01-01",
+      "source": "https://www.watersideinn.ca/restaurants/",
+      "address": "152 Lakeshore Rd E, Mississauga, ON",
+      "cuisine": "Restaurant and lounge",
+      "referenceType": "hotel neighborhood list",
+      "status": "verify",
+      "statusNote": "Hotel directory lists Great Canadian Pizza at this address, conflicting with the mapped name; do not assume the historical reviews apply.",
+      "ratingIdentityUncertain": true
+    },
+    {
+      "id": "osm-node-7705648985",
+      "expectedName": "bobacha",
+      "date": "2027-01-01",
+      "source": "https://ca.linkedin.com/company/bobacha-inc",
+      "address": "259 Lakeshore Rd E, Mississauga, ON",
+      "cuisine": "Bubble tea",
+      "name": "Bobacha Café",
+      "referenceType": "company profile",
+      "secondarySource": "https://mappca.com/bobacha-i1112560.html"
+    },
+    {
+      "id": "osm-node-2885590501",
+      "expectedName": "Popular Pizza",
+      "date": "2027-01-01",
+      "source": "https://www.popularpizza.ca/locations/mississauga/",
+      "address": "3200 Erin Mills Pkwy, Mississauga, ON",
+      "cuisine": "Pizza",
+      "site": "https://www.popularpizza.ca/locations/mississauga/"
+    },
+    {
+      "id": "osm-node-2158526649",
+      "expectedName": "Thai House Cuisine 2",
+      "date": "2027-01-01",
+      "source": "https://thaihousecuisine.com/",
+      "address": "261 Lakeshore Rd E, Mississauga, ON",
+      "cuisine": "Thai",
+      "site": "https://thaihousecuisine.com/",
+      "highlights": [
+        "Pineapple fried rice",
+        "Pad Thai",
+        "Thai curries"
+      ],
+      "secondarySource": "https://dinepalace.com/listings/thai-house-port-credit/"
+    },
+    {
+      "id": "osm-node-14085402706",
+      "expectedName": "Cuesine Pakistani & Indian Restaurant",
+      "date": "2027-01-01",
+      "source": "https://cuesine.ca/contact-us-cuesine-restaurant-canada/",
+      "address": "2273 Dundas St W, Unit 8, Mississauga, ON",
+      "cuisine": "Pakistani and Indian",
+      "site": "https://cuesine.ca/",
+      "name": "CueSine Billiards & Restaurant"
+    },
+    {
+      "id": "osm-node-14085402707",
+      "expectedName": "Layalina Nuts & Coffee",
+      "date": "2027-01-01",
+      "source": "https://www.munchhalal.ca/restaurant/layalina-nuts-and-coffee",
+      "address": "2273 Dundas St W, Unit 7, Mississauga, ON",
+      "cuisine": "Middle Eastern café",
+      "referenceType": "directory"
+    },
+    {
+      "id": "osm-node-14085402708",
+      "expectedName": "Eat Meat",
+      "date": "2027-01-01",
+      "source": "https://thehalalfood.ca/directory/listing/eat-meat/",
+      "address": "2273 Dundas St W, Unit 6, Mississauga, ON",
+      "cuisine": "Turkish smokehouse",
+      "referenceType": "directory",
+      "status": "closed",
+      "statusNote": "Two directories report permanent closure even though the old business website remains online. Do not reuse historical review claims.",
+      "secondarySource": "https://canadaresto.com/restaurants/home/eat-meat-bbq-restaurant"
+    },
+    {
+      "id": "osm-node-2885590403",
+      "expectedName": "Euro Shawarma",
+      "date": "2027-01-01",
+      "source": "https://opengovca.com/mississauga-business/8930",
+      "address": "3200 Erin Mills Pkwy, Unit 3, Mississauga, ON",
+      "cuisine": "Shawarma",
+      "referenceType": "municipal directory mirror"
+    },
+    {
+      "id": "osm-node-2158526653",
+      "expectedName": "Dodai Sushi",
+      "date": "2027-01-01",
+      "source": "https://dodaisushi.com/",
+      "address": "277 Lakeshore Rd E, Mississauga, ON",
+      "cuisine": "Chinese and Japanese",
+      "site": "https://dodaisushi.com/",
+      "name": "Holiday Gardens & Dodai Sushi",
+      "highlights": [
+        "Sushi",
+        "Chinese cuisine"
+      ]
+    },
+    {
+      "id": "osm-node-1853670908",
+      "expectedName": "The Great Canadian Pizza Co.",
+      "date": "2027-01-01",
+      "source": "https://greatcanadianpizza.ca/contact/",
+      "address": "278 Lakeshore Rd E, Mississauga, ON",
+      "cuisine": "Pizza",
+      "site": "https://greatcanadianpizza.ca/"
+    },
+    {
+      "id": "osm-node-5917125808",
+      "expectedName": "Al-Omda Lounge",
+      "date": "2027-01-01",
+      "source": "https://alomda.ca/contact/",
+      "address": "255 Dundas St W, Unit 1, Mississauga, ON",
+      "cuisine": "Middle Eastern",
+      "site": "https://alomda.ca/"
+    },
+    {
+      "id": "osm-node-2181858303",
+      "expectedName": "168Sushi",
+      "date": "2027-01-01",
+      "source": "https://www.dev.168sushibuffet.com/mississauga/contact/",
+      "address": "2366 Dundas St W, Mississauga, ON",
+      "cuisine": "Japanese buffet",
+      "name": "168 Sushi Japan Buffet",
+      "referenceType": "restaurant website",
+      "site": "https://www.dev.168sushibuffet.com/mississauga/contact/",
+      "highlights": [
+        "Lunch and dinner buffet"
+      ]
+    },
+    {
+      "id": "osm-node-1853670917",
+      "expectedName": "Colossus Greek Taverna",
+      "date": "2027-01-01",
+      "source": "https://colossusgreektaverna.com/visit-us",
+      "address": "280–286 Lakeshore Rd E, Mississauga, ON",
+      "cuisine": "Greek",
+      "site": "https://colossusgreektaverna.com/",
+      "secondarySource": "https://aielli.com/"
+    },
+    {
+      "id": "osm-node-1853670954",
+      "expectedName": "Aielli Ristorante",
+      "date": "2027-01-01",
+      "source": "https://aielli.com/",
+      "address": "286 Lakeshore Rd E, Mississauga, ON",
+      "cuisine": "Italian",
+      "status": "closed",
+      "statusNote": "Owner's farewell confirms the restaurant ceased operation and Colossus took over the space in January 2022."
+    },
+    {
+      "id": "osm-node-2013212258",
+      "expectedName": "Maranello Cafe",
+      "date": "2027-01-01",
+      "source": "https://cafemaranello.com/",
+      "address": "286 Lakeshore Rd E, Unit C, Mississauga, ON",
+      "cuisine": "Italian",
+      "site": "https://cafemaranello.com/",
+      "secondarySource": "https://aielli.com/"
+    },
+    {
+      "id": "osm-node-2181858186",
+      "expectedName": "Minga",
+      "date": "2027-01-01",
+      "source": "https://migabbq.com/menu",
+      "address": "2382 Dundas St W, Mississauga, ON",
+      "cuisine": "Korean barbecue",
+      "site": "https://migabbq.com/",
+      "name": "Miga Korean BBQ",
+      "menu": "https://migabbq.com/menu",
+      "highlights": [
+        "Tabletop Korean BBQ",
+        "Bibimbap",
+        "Japanese Wagyu"
+      ],
+      "reviewReference": "https://www.opentable.ca/r/miga-korean-bbq-restaurant-mississauga"
+    },
+    {
+      "id": "osm-node-2158529462",
+      "expectedName": "Country Fish & Chips",
+      "date": "2027-01-01",
+      "source": "https://www.countryfishandchips.com/",
+      "address": "293 Lakeshore Rd E, Mississauga, ON",
+      "cuisine": "Fish and chips",
+      "site": "https://www.countryfishandchips.com/"
+    },
+    {
+      "id": "osm-node-1236845609",
+      "expectedName": "Kanda Sushi",
+      "date": "2027-01-01",
+      "source": "https://kandasushi.ca/",
+      "address": "2325 Hurontario St, Mississauga, ON",
+      "cuisine": "Japanese all-you-can-eat",
+      "site": "https://kandasushi.ca/",
+      "highlights": [
+        "All-you-can-eat sushi lunch and dinner"
+      ]
+    },
+    {
+      "id": "osm-node-1853670958",
+      "expectedName": "My Secret Kitchen",
+      "date": "2027-01-01",
+      "source": "https://mysecretkitchen.ca/contact-us",
+      "address": "316 Lakeshore Rd E, Mississauga, ON",
+      "cuisine": "Italian and Portuguese takeout",
+      "site": "https://mysecretkitchen.ca/",
+      "category": "fast_food"
+    },
+    {
+      "id": "osm-node-2461726566",
+      "expectedName": "Phó Big Bowl",
+      "date": "2027-01-01",
+      "source": "https://phobigbowl.ca/",
+      "address": "2458 Dundas St W, Mississauga, ON",
+      "cuisine": "Vietnamese",
+      "site": "https://phobigbowl.ca/",
+      "name": "Phở Big Bowl",
+      "highlights": [
+        "House special phở with brisket, tripe and tendon",
+        "Vermicelli bowls"
+      ],
+      "secondarySource": "https://www.skipthedishes.com/pho-big-bowl"
+    },
+    {
+      "id": "osm-node-4011358246",
+      "expectedName": "My Roti Place",
+      "date": "2027-01-01",
+      "source": "https://wanderlog.com/place/details/11676393",
+      "address": "2458 Dundas St W, Mississauga, ON",
+      "cuisine": "Indian",
+      "referenceType": "directory",
+      "status": "verify",
+      "statusNote": "Combined My Roti/My Dosa branch; delivery platform reports Dosa ordering discontinued in August 2026. Confirm current operation.",
+      "secondarySource": "https://www.ubereats.com/ca/store/my-dosa-place-2458-dundas-street-west/ZVdtJEu9WJuAHZ8uQNzX2g"
+    },
+    {
+      "id": "osm-node-4011358233",
+      "expectedName": "My Dosa Place",
+      "date": "2027-01-01",
+      "source": "https://wanderlog.com/place/details/11676393",
+      "address": "2458 Dundas St W, Mississauga, ON",
+      "cuisine": "Indian",
+      "referenceType": "directory",
+      "status": "exclude",
+      "statusNote": "Co-branded My Roti/My Dosa branch, represented once under My Roti Place pending operating-status verification.",
+      "secondarySource": "https://www.ubereats.com/ca/store/my-dosa-place-2458-dundas-street-west/ZVdtJEu9WJuAHZ8uQNzX2g"
+    },
+    {
+      "id": "osm-node-4011358237",
+      "expectedName": "East China",
+      "date": "2027-01-01",
+      "source": "https://dinepalace.com/listings/east-china-chinese-food/",
+      "address": "2458 Dundas St W, Mississauga, ON",
+      "cuisine": "Chinese",
+      "referenceType": "directory"
+    },
+    {
+      "id": "osm-node-4011358244",
+      "expectedName": "Sushi Park",
+      "date": "2027-01-01",
+      "source": "https://sushipark.ca/",
+      "address": "2458 Dundas St W, Unit 15, Mississauga, ON",
+      "cuisine": "Japanese takeout",
+      "site": "https://sushipark.ca/"
     }
   ]
 }

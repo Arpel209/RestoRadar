@@ -560,6 +560,78 @@
       "date": "2027-01-01",
       "url": "https://rawblendz.ca/menu/",
       "note": "Published menu price; confirm current availability."
+    },
+    {
+      "kind": "menu",
+      "id": "osm-node-2181858186",
+      "title": "Bibimbap",
+      "dish": "Bibimbap",
+      "portion": "one order",
+      "currency": "CAD",
+      "price": 21.95,
+      "date": "2027-01-01",
+      "url": "https://migabbq.com/menu",
+      "note": "Published menu price; confirm current availability."
+    },
+    {
+      "kind": "menu",
+      "id": "osm-node-2181858186",
+      "title": "Beef kimchi bowl",
+      "dish": "Beef kimchi bowl",
+      "portion": "one order",
+      "currency": "CAD",
+      "price": 21.95,
+      "date": "2027-01-01",
+      "url": "https://migabbq.com/menu",
+      "note": "Published menu price; confirm current availability."
+    },
+    {
+      "kind": "menu",
+      "id": "osm-node-2181858186",
+      "title": "Spicy chicken bowl",
+      "dish": "Spicy chicken bowl",
+      "portion": "one order",
+      "currency": "CAD",
+      "price": 20.95,
+      "date": "2027-01-01",
+      "url": "https://migabbq.com/menu",
+      "note": "Published menu price; confirm current availability."
+    },
+    {
+      "kind": "menu",
+      "id": "osm-node-2181858186",
+      "title": "Salmon bowl",
+      "dish": "Salmon bowl",
+      "portion": "one order",
+      "currency": "CAD",
+      "price": 23.95,
+      "date": "2027-01-01",
+      "url": "https://migabbq.com/menu",
+      "note": "Published menu price; confirm current availability."
+    },
+    {
+      "kind": "menu",
+      "id": "osm-node-1236845609",
+      "title": "Lunch AYCE (Mon–Thu)",
+      "dish": "Lunch AYCE (Mon–Thu)",
+      "portion": "one guest",
+      "currency": "CAD",
+      "price": 26.95,
+      "date": "2027-01-01",
+      "url": "https://kandasushi.ca/",
+      "note": "Latest news block; other older price promotions remain on the same site. Weekend/holiday surcharge $2; confirm prices."
+    },
+    {
+      "kind": "menu",
+      "id": "osm-node-1236845609",
+      "title": "Dinner AYCE (Mon–Thu)",
+      "dish": "Dinner AYCE (Mon–Thu)",
+      "portion": "one guest",
+      "currency": "CAD",
+      "price": 37.95,
+      "date": "2027-01-01",
+      "url": "https://kandasushi.ca/",
+      "note": "Latest news block; other older price promotions remain on the same site. Weekend/holiday surcharge $2; confirm prices."
     }
   ]
 }
