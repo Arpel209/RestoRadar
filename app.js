@@ -369,12 +369,13 @@ function ratingPanel(r) {
   ${r.guideScore != null ? `<p>Editorial guide selection: ${r.guideScore}/100 · ${esc(r.award)}. Not a customer rating.</p>` : ""}
   ${r.ratingSources.map((x) => `<p>${link(x.url, x.provider)} · ${x.rating.toFixed(1)}/5 · ${x.count.toLocaleString()} reviews · ${esc(x.date)}</p>`).join("")}
   ${link(googleReviewUrl(r), "Check current Google ratings & reviews")}
+  <p><a href="./google-reviews.html?q=${encodeURIComponent([r.name, r.address || r.city, "Ontario Canada"].filter(Boolean).join(" "))}">View live Google reviews inside RestoRadar</a></p>
   </div>`;
 }
 
 function card(r, i, forceCompact = false) {
   const compact = forceCompact || r.image < 0;
-  return `<article class="${compact ? "compact" : ""}"><div class="pic">${r.image >= 0 ? photo(r.image) : ""}${saveButton(r)}</div><div class="info"><div class="heading"><h2><button data-id="${esc(r.id)}">${esc(r.name)}</button></h2>${score(r)}</div><div class="meta">${esc([r.cuisine, r.price, r.area, r.approx ? "District estimate" : r.km.toFixed(1) + " km"].filter(Boolean).join("   ·   "))}</div>${r.dish ? `<div class="dish">${icon(Utensils, 15)} ${esc(r.dish)}</div>` : ""}<div class="card-review">${link(googleReviewUrl(r), "Google reviews")}</div></div></article>`;
+  return `<article class="${compact ? "compact" : ""}"><div class="pic">${r.image >= 0 ? photo(r.image) : ""}${saveButton(r)}</div><div class="info"><div class="heading"><h2><button data-id="${esc(r.id)}">${esc(r.name)}</button></h2>${score(r)}</div><div class="meta">${esc([r.cuisine, r.price, r.area, r.approx ? "District estimate" : r.km.toFixed(1) + " km"].filter(Boolean).join("   ·   "))}</div>${r.dish ? `<div class="dish">${icon(Utensils, 15)} ${esc(r.dish)}</div>` : ""}<div class="card-review">${link(googleReviewUrl(r), "Google reviews")} <a href="./google-reviews.html?q=${encodeURIComponent([r.name, r.address || r.city, "Ontario Canada"].filter(Boolean).join(" "))}">Live review viewer</a></div></div></article>`;
 }
 
 function results() {
