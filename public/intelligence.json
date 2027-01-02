@@ -488,6 +488,78 @@
       "date": "2027-01-01",
       "url": "https://barsoho.ca/menu",
       "note": "The restaurant publishes its smoked brisket and charcoal-smoked wings menu."
+    },
+    {
+      "kind": "menu",
+      "id": "osm-node-2158526656",
+      "title": "Salata Athena",
+      "dish": "Salata Athena",
+      "portion": "one order",
+      "currency": "CAD",
+      "price": 14.5,
+      "date": "2027-01-01",
+      "url": "https://rawblendz.ca/menu/",
+      "note": "Published menu price; confirm current availability."
+    },
+    {
+      "kind": "menu",
+      "id": "osm-node-2158526656",
+      "title": "Kale Caesar",
+      "dish": "Kale Caesar",
+      "portion": "one order",
+      "currency": "CAD",
+      "price": 13.9,
+      "date": "2027-01-01",
+      "url": "https://rawblendz.ca/menu/",
+      "note": "Published menu price; confirm current availability."
+    },
+    {
+      "kind": "menu",
+      "id": "osm-node-2158526656",
+      "title": "Arizona bowl",
+      "dish": "Arizona bowl",
+      "portion": "one order",
+      "currency": "CAD",
+      "price": 15,
+      "date": "2027-01-01",
+      "url": "https://rawblendz.ca/menu/",
+      "note": "Published menu price; confirm current availability."
+    },
+    {
+      "kind": "menu",
+      "id": "osm-node-2158526656",
+      "title": "Buddha bowl",
+      "dish": "Buddha bowl",
+      "portion": "one order",
+      "currency": "CAD",
+      "price": 15,
+      "date": "2027-01-01",
+      "url": "https://rawblendz.ca/menu/",
+      "note": "Published menu price; confirm current availability."
+    },
+    {
+      "kind": "menu",
+      "id": "osm-node-2158526656",
+      "title": "Thai bowl",
+      "dish": "Thai bowl",
+      "portion": "one order",
+      "currency": "CAD",
+      "price": 14,
+      "date": "2027-01-01",
+      "url": "https://rawblendz.ca/menu/",
+      "note": "Published menu price; confirm current availability."
+    },
+    {
+      "kind": "menu",
+      "id": "osm-node-2158526656",
+      "title": "Harvest bowl",
+      "dish": "Harvest bowl",
+      "portion": "one order",
+      "currency": "CAD",
+      "price": 14,
+      "date": "2027-01-01",
+      "url": "https://rawblendz.ca/menu/",
+      "note": "Published menu price; confirm current availability."
     }
   ]
 }

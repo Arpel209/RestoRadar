@@ -1873,6 +1873,384 @@
       "referenceType": "delivery menu",
       "status": "verify",
       "statusNote": "Delivery platform reports temporarily closed; confirm dine-in or takeout status separately."
+    },
+    {
+      "id": "osm-node-2313507300",
+      "expectedName": "Tim Hortons",
+      "date": "2027-01-01",
+      "source": "https://locations.timhortons.ca/en/on/mississauga/1212-southdown-rd/",
+      "address": "1212 Southdown Rd, Mississauga, ON",
+      "cuisine": "Coffee shop",
+      "site": "https://locations.timhortons.ca/en/on/mississauga/1212-southdown-rd/"
+    },
+    {
+      "id": "osm-node-1621027606",
+      "expectedName": "Pizza Pizza",
+      "date": "2027-01-01",
+      "source": "https://www.ubereats.com/ca/store/pizza-pizza-erin-mills/WkQj6V4JRj24OTAlFcV8nA",
+      "address": "2255 Erin Mills Pkwy, Mississauga, ON",
+      "cuisine": "Pizza",
+      "referenceType": "delivery menu",
+      "reviewReference": "https://reviews.birdeye.com/pizza-pizza-173506755912548"
+    },
+    {
+      "id": "osm-node-1518719255",
+      "expectedName": "McDonald's",
+      "date": "2027-01-01",
+      "source": "https://www.mississauga.ca/wp-content/uploads/2024/12/05132109/Sheridan_Urban_Design_Study_Master_Plan.pdf",
+      "address": "2225 Erin Mills Pkwy, Sheridan Centre, Mississauga, ON",
+      "cuisine": "Burgers",
+      "referenceType": "municipal record",
+      "status": "verify",
+      "statusNote": "2023 site plan identifies this restaurant; current operation requires confirmation."
+    },
+    {
+      "id": "osm-node-1518720010",
+      "expectedName": "KFC",
+      "date": "2027-01-01",
+      "source": "https://www.mississauga.ca/wp-content/uploads/2024/12/05130603/Phase-One-ESA-OZ-OPA-23-4-W8.pdf",
+      "address": "2285 Erin Mills Pkwy, Mississauga, ON",
+      "cuisine": "Fried chicken",
+      "referenceType": "municipal record",
+      "status": "verify",
+      "statusNote": "2023 municipal study identifies the KFC tenancy; confirm current operation."
+    },
+    {
+      "id": "osm-node-1853687468",
+      "expectedName": "Gino's Pizza",
+      "date": "2027-01-01",
+      "source": "https://opengovca.com/mississauga-business/46582",
+      "address": "2157 Royal Windsor Dr, Unit 1, Mississauga, ON",
+      "cuisine": "Pizza",
+      "referenceType": "municipal directory mirror",
+      "secondarySource": "https://www.ubereats.com/ca/store/ginos-pizza-2157-royal-windsor-dr/jUdFuhKDQ5uAwXmWAQ90Yg"
+    },
+    {
+      "id": "osm-way-138282860",
+      "expectedName": "Pizza Pizza",
+      "date": "2027-01-01",
+      "source": "https://www.pizzapizza.ca/restaurant-locator/ontario/mississauga/1093-dundas-st-w/",
+      "address": "1093 Dundas St W, Mississauga, ON",
+      "cuisine": "Pizza",
+      "site": "https://www.pizzapizza.ca/restaurant-locator/ontario/mississauga/1093-dundas-st-w/"
+    },
+    {
+      "id": "osm-way-116294146",
+      "expectedName": "241 Pizza",
+      "date": "2027-01-01",
+      "source": "https://www.restaurantji.com/on/mississauga/241-pizza-3/",
+      "address": "1201 Hurontario St, Mississauga, ON",
+      "cuisine": "Pizza",
+      "referenceType": "directory",
+      "status": "verify",
+      "statusNote": "Restaurant directory reports closure; independent confirmation not located."
+    },
+    {
+      "id": "osm-node-7195649032",
+      "expectedName": "Booster Juice",
+      "date": "2027-01-01",
+      "source": "https://www.utm.utoronto.ca/hospitality/Food",
+      "address": "UTM, Recreation, Athletics and Wellness Centre, 3359 Mississauga Rd, Mississauga, ON",
+      "cuisine": "Smoothies",
+      "referenceType": "university dining",
+      "site": "https://www.utm.utoronto.ca/hospitality/Food",
+      "statusNote": "Campus dining location; check academic-term and holiday hours."
+    },
+    {
+      "id": "osm-node-7195649031",
+      "expectedName": "Harvey's",
+      "date": "2027-01-01",
+      "source": "https://www.utm.utoronto.ca/hospitality/Food",
+      "address": "UTM, William G. Davis building, 3359 Mississauga Rd, Mississauga, ON",
+      "cuisine": "Burgers",
+      "referenceType": "university dining",
+      "site": "https://www.utm.utoronto.ca/hospitality/Food",
+      "statusNote": "Campus dining location; check academic-term and holiday hours."
+    },
+    {
+      "id": "osm-node-7195649030",
+      "expectedName": "Pizza Pizza",
+      "date": "2027-01-01",
+      "source": "https://www.utm.utoronto.ca/hospitality/Food",
+      "address": "UTM, William G. Davis building, 3359 Mississauga Rd, Mississauga, ON",
+      "cuisine": "Pizza",
+      "referenceType": "university dining",
+      "site": "https://www.utm.utoronto.ca/hospitality/Food",
+      "statusNote": "Current campus dining lists house pizza concepts but does not identify a Pizza Pizza brand location. Verify before visiting.",
+      "status": "verify"
+    },
+    {
+      "id": "osm-node-11008684668",
+      "expectedName": "Thaï Express",
+      "date": "2027-01-01",
+      "source": "https://www.utm.utoronto.ca/hospitality/Food",
+      "address": "UTM, William G. Davis building, 3359 Mississauga Rd, Mississauga, ON",
+      "cuisine": "Thai",
+      "referenceType": "university dining",
+      "site": "https://www.utm.utoronto.ca/hospitality/Food",
+      "statusNote": "Campus dining location; check academic-term and holiday hours."
+    },
+    {
+      "id": "osm-node-2445209522",
+      "expectedName": "Davis Food Court",
+      "date": "2027-01-01",
+      "source": "https://www.utm.utoronto.ca/hospitality/Food",
+      "address": "UTM, William G. Davis building, 3359 Mississauga Rd, Mississauga, ON",
+      "cuisine": "Food court",
+      "referenceType": "university dining",
+      "site": "https://www.utm.utoronto.ca/hospitality/Food",
+      "statusNote": "Campus multi-vendor food court; separate restaurant counters are mapped individually.",
+      "status": "exclude"
+    },
+    {
+      "id": "osm-node-7195649028",
+      "expectedName": "Tim Hortons",
+      "date": "2027-01-01",
+      "source": "https://www.utm.utoronto.ca/hospitality/Food",
+      "address": "UTM, William G. Davis building, 3359 Mississauga Rd, Mississauga, ON",
+      "cuisine": "Coffee shop",
+      "referenceType": "university dining",
+      "site": "https://www.utm.utoronto.ca/hospitality/Food",
+      "statusNote": "Campus dining location; check academic-term and holiday hours."
+    },
+    {
+      "id": "osm-node-13568213798",
+      "expectedName": "Second Cup",
+      "date": "2027-01-01",
+      "source": "https://www.utm.utoronto.ca/hospitality/Food",
+      "address": "UTM, Kaneff Centre / Innovation Complex, 3359 Mississauga Rd, Mississauga, ON",
+      "cuisine": "Coffee shop",
+      "referenceType": "university dining",
+      "site": "https://www.utm.utoronto.ca/hospitality/Food",
+      "statusNote": "Campus dining location; check academic-term and holiday hours."
+    },
+    {
+      "id": "osm-node-13568213800",
+      "expectedName": "Circuit Break Café",
+      "date": "2027-01-01",
+      "source": "https://www.utm.utoronto.ca/hospitality/Food",
+      "address": "UTM, Communication Culture & Technology building, 3359 Mississauga Rd, Mississauga, ON",
+      "cuisine": "Café",
+      "referenceType": "university dining",
+      "site": "https://www.utm.utoronto.ca/hospitality/Food",
+      "statusNote": "Campus dining location; check academic-term and holiday hours.",
+      "highlights": [
+        "Tim Hortons Express",
+        "Snacks"
+      ]
+    },
+    {
+      "id": "osm-node-13568213796",
+      "expectedName": "Chatime",
+      "date": "2027-01-01",
+      "source": "https://chatime.ca/store/mississaugau-of-t-mississauga/",
+      "address": "UTM, Student Centre, 1815 Inner Circle, Mississauga, ON",
+      "cuisine": "Bubble tea",
+      "site": "https://chatime.ca/store/mississaugau-of-t-mississauga/"
+    },
+    {
+      "id": "osm-node-13568213794",
+      "expectedName": "The Blind Duck",
+      "date": "2027-01-01",
+      "source": "https://utmsu.ca/student-centre/blind-duck/",
+      "address": "UTM, Student Centre, 1815 Inner Circle, Mississauga, ON",
+      "cuisine": "Campus pub",
+      "site": "https://utmsu.ca/student-centre/blind-duck/",
+      "statusNote": "Campus restaurant; academic-term hours vary."
+    },
+    {
+      "id": "osm-node-2383646448",
+      "expectedName": "Starbucks",
+      "date": "2027-01-01",
+      "source": "https://www.utm.utoronto.ca/hospitality/Food",
+      "address": "UTM, Hazel McCallion Academic Learning Centre, 3359 Mississauga Rd, Mississauga, ON",
+      "cuisine": "Coffee shop",
+      "referenceType": "university dining",
+      "site": "https://www.utm.utoronto.ca/hospitality/Food",
+      "statusNote": "Campus dining location; check academic-term and holiday hours."
+    },
+    {
+      "id": "osm-node-7195649029",
+      "expectedName": "Subway",
+      "date": "2027-01-01",
+      "source": "https://www.utm.utoronto.ca/hospitality/Food",
+      "address": "UTM, Instructional Centre, 3359 Mississauga Rd, Mississauga, ON",
+      "cuisine": "Sandwiches",
+      "referenceType": "university dining",
+      "site": "https://www.utm.utoronto.ca/hospitality/Food",
+      "statusNote": "Campus dining location; check academic-term and holiday hours."
+    },
+    {
+      "id": "osm-node-13568217347",
+      "expectedName": "IB Court",
+      "date": "2027-01-01",
+      "source": "https://www.utm.utoronto.ca/hospitality/Food",
+      "address": "UTM, Instructional Centre, 3359 Mississauga Rd, Mississauga, ON",
+      "cuisine": "Food court",
+      "referenceType": "university dining",
+      "site": "https://www.utm.utoronto.ca/hospitality/Food",
+      "statusNote": "Multi-vendor instructional centre food court; separate restaurant counters are mapped individually.",
+      "status": "exclude"
+    },
+    {
+      "id": "osm-node-13568207501",
+      "expectedName": "Colman Commons",
+      "date": "2027-01-01",
+      "source": "https://www.utm.utoronto.ca/hospitality/Food",
+      "address": "UTM, Oscar Peterson Hall, 3359 Mississauga Rd, Mississauga, ON",
+      "cuisine": "Campus dining",
+      "referenceType": "university dining",
+      "site": "https://www.utm.utoronto.ca/hospitality/Food",
+      "statusNote": "Campus dining location; check academic-term and holiday hours.",
+      "highlights": [
+        "Rotating chef specials",
+        "Pasta",
+        "Smoothies"
+      ]
+    },
+    {
+      "id": "osm-way-762696391",
+      "expectedName": "Starbucks",
+      "date": "2027-01-01",
+      "source": "https://www.utm.utoronto.ca/hospitality/Food",
+      "address": "UTM, Deerfield Hall, 3359 Mississauga Rd, Mississauga, ON",
+      "cuisine": "Coffee shop",
+      "referenceType": "university dining",
+      "site": "https://www.utm.utoronto.ca/hospitality/Food",
+      "statusNote": "Campus dining location; check academic-term and holiday hours."
+    },
+    {
+      "id": "osm-way-762696415",
+      "expectedName": "North Side Bistro",
+      "date": "2027-01-01",
+      "source": "https://www.utm.utoronto.ca/hospitality/Food",
+      "address": "UTM, Deerfield Hall, 3359 Mississauga Rd, Mississauga, ON",
+      "cuisine": "Campus bistro",
+      "referenceType": "university dining",
+      "site": "https://www.utm.utoronto.ca/hospitality/Food",
+      "statusNote": "Campus dining location; check academic-term and holiday hours.",
+      "highlights": [
+        "Romano-style pizza",
+        "Neapolitan panuozzo",
+        "Italian soda"
+      ]
+    },
+    {
+      "id": "osm-node-13568213797",
+      "expectedName": "Fair Trade Café",
+      "date": "2027-01-01",
+      "source": "https://www.utm.utoronto.ca/hospitality/Food",
+      "address": "UTM, Maanjiwe nendamowinan, 3359 Mississauga Rd, Mississauga, ON",
+      "cuisine": "Café",
+      "referenceType": "university dining",
+      "site": "https://www.utm.utoronto.ca/hospitality/Food",
+      "statusNote": "Campus dining location; check academic-term and holiday hours.",
+      "highlights": [
+        "Korean cupbop",
+        "Fair trade coffee"
+      ]
+    },
+    {
+      "id": "osm-node-4022298758",
+      "expectedName": "Vito's Pizza & wings",
+      "date": "2027-01-01",
+      "source": "https://www.vitospizzawings.com/contact.html",
+      "address": "833 Westlock Rd, Unit 4, Mississauga, ON",
+      "cuisine": "Pizza",
+      "site": "https://www.vitospizzawings.com/contact.html"
+    },
+    {
+      "id": "osm-node-1818454075",
+      "expectedName": "Social Coffee Bean",
+      "date": "2027-01-01",
+      "source": "https://www.restaurantji.com/on/mississauga/social-coffee-bean-/",
+      "address": "211 Lakeshore Rd E, Mississauga, ON",
+      "cuisine": "Coffee shop",
+      "referenceType": "directory",
+      "status": "verify",
+      "statusNote": "Directory indicates very limited Saturday-only hours; confirm availability.",
+      "reviewReference": "https://www.restaurantji.com/on/mississauga/social-coffee-bean-/"
+    },
+    {
+      "id": "osm-node-2158526656",
+      "expectedName": "Raw Blendz",
+      "date": "2027-01-01",
+      "source": "https://rawblendz.ca/contact/",
+      "address": "215 Lakeshore Rd E, Mississauga, ON",
+      "cuisine": "Plant-based bowls and salads",
+      "site": "https://rawblendz.ca/",
+      "menu": "https://rawblendz.ca/menu/",
+      "highlights": [
+        "Buddha bowl",
+        "Arizona bowl",
+        "Kale Caesar",
+        "Thai bowl"
+      ]
+    },
+    {
+      "id": "osm-node-3346660452",
+      "expectedName": "Dunk n' Dip",
+      "date": "2027-01-01",
+      "source": "https://www.yellowpages.ca/bus/Ontario/Mississauga/Dunk-N-Dip/8181429.html",
+      "address": "241 Lakeshore Rd E, Mississauga, ON",
+      "cuisine": "Dessert café",
+      "referenceType": "directory",
+      "reviewReference": "https://wanderlog.com/place/details/15894506/dunkn-dip",
+      "highlights": [
+        "Chocolate fondue",
+        "Crêpes",
+        "Waffles"
+      ]
+    },
+    {
+      "id": "osm-node-14085402702",
+      "expectedName": "Punjabi",
+      "date": "2027-01-01",
+      "source": "https://www.spiceindia.com/indian-restaurants-toronto/punjabi-by-nature-mississauga",
+      "address": "2273 Dundas St W, Unit 17, Mississauga, ON",
+      "cuisine": "Punjabi",
+      "name": "Punjabi by Nature",
+      "referenceType": "directory",
+      "highlights": [
+        "Gajar halwa",
+        "Bhindi masala",
+        "Thali"
+      ]
+    },
+    {
+      "id": "osm-node-2181858321",
+      "expectedName": "Pizza Pizza",
+      "date": "2027-01-01",
+      "source": "https://www.pizzapizza.ca/restaurant-locator/ontario/mississauga/",
+      "address": "2273 Dundas St W, Mississauga, ON",
+      "cuisine": "Pizza",
+      "site": "https://www.pizzapizza.ca/restaurant-locator/ontario/mississauga/"
+    },
+    {
+      "id": "osm-node-7707246199",
+      "expectedName": "Monasaba",
+      "date": "2027-01-01",
+      "source": "https://www.monasabafoods.com/mississauga-dundas",
+      "address": "2273 Dundas St W, Unit 11, Mississauga, ON",
+      "cuisine": "Yemeni",
+      "site": "https://www.monasabafoods.com/mississauga-dundas",
+      "highlights": [
+        "Lamb mandi",
+        "Chicken mandi",
+        "Haneeth",
+        "Qolabat",
+        "Areeka"
+      ],
+      "reviewReference": "https://www.tripadvisor.ca/Restaurant_Review-g154996-d12709123-Reviews-Monasaba-Mississauga_Ontario.html"
+    },
+    {
+      "id": "osm-node-2885590701",
+      "expectedName": "Abbey Road Pub and Patio",
+      "date": "2027-01-01",
+      "source": "https://abbeyroadpub.ca/contact-us/",
+      "address": "3200 Erin Mills Pkwy, Mississauga, ON",
+      "cuisine": "Pub food",
+      "site": "https://abbeyroadpub.ca/"
     }
   ]
 }
