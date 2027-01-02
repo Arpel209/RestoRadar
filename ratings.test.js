@@ -94,3 +94,14 @@ test("cuisine leaderboards separate independently rated, guide selections and di
   const names = groups.flatMap((g) => g.lists.map((l) => l[0]));
   assert.equal(names.length, new Set(names).size);
 });
+
+test("authorized mirrors sharing an upstream review pool are counted once",()=>{
+  const a={...base,id:"a",rating:4.8,count:450,upstream:"Example Reviews"};
+  const mirror={...a,url:"https://mirror.example/venue",provider:"Mirror",date:"2026-12-25"};
+  const separate={...a,url:"https://independent.example/venue",upstream:"Independent",rating:3.8};
+  const [result]=scoreRatings(rows,[a,mirror,separate],now);
+  assert.equal(result.ratingSources.length,2);
+  assert(result.ratingSources.includes(mirror));
+  assert.equal(result.confidence,"Conflicting sources");
+  assert(!validRating({...a,upstream:"!"},now));
+});

@@ -23,6 +23,7 @@ import { deals, calendars } from "./special";
 import { addSignals } from "./signals";
 import { mergeDirectory, verifiedRecords, todayToronto } from "./intel.js";
 import { scoreRatings, googleReviewUrl, WEIGHTS, LABELS } from "./ratings.js";
+import { applyResearch, LORNE_PARK_ORIGIN } from "./research.js";
 import { mergeCivic, applyMunicipalities } from "./civic.js";
 import { renderIntel } from "./intelligence-ui.js";
 import observations from "./observations.json";
@@ -80,6 +81,7 @@ const slugToPage = {...Object.fromEntries(Object.entries(pageSlugs).map(([k,v])=
 
 const ORIGINS = [
   DEFAULT_ORIGIN,
+  LORNE_PARK_ORIGIN,
   { name: "Downtown Toronto", lat: 43.6532, lng: -79.3832 },
   { name: "Oakville", lat: 43.4675, lng: -79.6877 },
   { name: "Burlington", lat: 43.3255, lng: -79.799 },
@@ -128,6 +130,7 @@ function persistSaved() {
 let agenda = [];
 let rawRows = [];
 let ratingRecords = [];
+let manualResearch = {records:[]};
 let civicData = {rows:[],stats:{}};
 let municipalData = {cities:{}};
 let websiteData = {records:[]};
@@ -270,7 +273,7 @@ function reindex() {
     if(!categoryFacts.has(x.id))categoryFacts.set(x.id,[]);categoryFacts.get(x.id).push(x);
   }
   const webById=new Map((websiteData.records||[]).map(x=>[x.id,x]));
-  const enriched=rawRows.map(r=>{
+  const enriched=applyResearch(rawRows,manualResearch,todayToronto()).map(r=>{
     const ids=[r.id,...(r.aliases||[])];
     const web=ids.map(id=>webById.get(id)).filter(Boolean).sort((a,b)=>b.date.localeCompare(a.date))[0];
     return {...r,websiteEvidence:web,
@@ -357,6 +360,25 @@ function civicPanel(r){
   ${r.municipalityDerived?`<p>Municipality derived from ${link("https://data.ontario.ca/dataset/municipal-boundaries","Ontario municipal boundaries")} (approximate).</p>`:""}
   <p>These records are not consumer reviews or culinary quality scores.</p></div>`;
 }
+function googleViewerUrl(r) {
+  const params=new URLSearchParams({q:[r.name,r.address||r.city,"Ontario Canada"].filter(Boolean).join(" ")});
+  if(r.googlePlaceId)params.set("place",r.googlePlaceId);
+  return "./google-reviews.html?"+params.toString();
+}
+function manualPanel(r) {
+  const e=r.manualEvidence;
+  if(!e)return "";
+  const claim=e.reportedGoogle;
+  return `<div class="rating-panel"><h3>Local research</h3>
+  <p>${esc(e.date)} · ${link(e.source, "Research source")}${e.secondarySource?" · "+link(e.secondarySource,"Second source"):""}</p>
+  ${e.statusNote?`<p><b>Check before visiting:</b> ${esc(e.statusNote)}</p>`:""}
+  ${e.address?`<p>${esc(e.address)}</p>`:""}
+  ${r.menuHighlights?.length?`<p>Documented menu items: ${esc(r.menuHighlights.join(" · "))}</p>`:""}
+  ${e.menu?`<p>${link(e.menu,"Restaurant menu")}</p>`:""}
+  ${e.reviewReference?`<p>${link(e.reviewReference,"External review reference")}</p>`:""}
+  ${claim?`<p><b>${claim.rating.toFixed(1)}/5 · ${claim.count.toLocaleString()}${claim.qualifier==="at least"?"+":""} reviews</b> (restaurant-published Google claim; not live or used for rankings). ${link(claim.source,"Source")}</p>`:""}
+  </div>`;
+}
 function ratingPanel(r) {
   return `<div class="rating-panel"><h3>Rating evidence</h3><p><b>${esc(r.ratingStatus)}</b> · ${r.coverage}% overall evidence coverage · ${esc(r.confidence)}</p>
   ${r.adjustedRating != null ? `<p>Adjusted customer score ${r.customerScore}/100 · ${r.ratingCount.toLocaleString()} reviews (largest source sample)</p>` : "<p>No licensed customer-review aggregate currently available.</p>"}
@@ -369,13 +391,13 @@ function ratingPanel(r) {
   ${r.guideScore != null ? `<p>Editorial guide selection: ${r.guideScore}/100 · ${esc(r.award)}. Not a customer rating.</p>` : ""}
   ${r.ratingSources.map((x) => `<p>${link(x.url, x.provider)} · ${x.rating.toFixed(1)}/5 · ${x.count.toLocaleString()} reviews · ${esc(x.date)}</p>`).join("")}
   ${link(googleReviewUrl(r), "Check current Google ratings & reviews")}
-  <p><a href="./google-reviews.html?q=${encodeURIComponent([r.name, r.address || r.city, "Ontario Canada"].filter(Boolean).join(" "))}">View live Google reviews inside RestoRadar</a></p>
+  <p><a href="${esc(googleViewerUrl(r))}">View live Google reviews inside RestoRadar</a></p>
   </div>`;
 }
 
 function card(r, i, forceCompact = false) {
   const compact = forceCompact || r.image < 0;
-  return `<article class="${compact ? "compact" : ""}"><div class="pic">${r.image >= 0 ? photo(r.image) : ""}${saveButton(r)}</div><div class="info"><div class="heading"><h2><button data-id="${esc(r.id)}">${esc(r.name)}</button></h2>${score(r)}</div><div class="meta">${esc([r.cuisine, r.price, r.area, r.approx ? "District estimate" : r.km.toFixed(1) + " km"].filter(Boolean).join("   ·   "))}</div>${r.dish ? `<div class="dish">${icon(Utensils, 15)} ${esc(r.dish)}</div>` : ""}<div class="card-review">${link(googleReviewUrl(r), "Google reviews")} <a href="./google-reviews.html?q=${encodeURIComponent([r.name, r.address || r.city, "Ontario Canada"].filter(Boolean).join(" "))}">Live review viewer</a></div></div></article>`;
+  return `<article class="${compact ? "compact" : ""}"><div class="pic">${r.image >= 0 ? photo(r.image) : ""}${saveButton(r)}</div><div class="info"><div class="heading"><h2><button data-id="${esc(r.id)}">${esc(r.name)}</button></h2>${score(r)}</div><div class="meta">${esc([r.cuisine, r.price, r.area, r.approx ? "District estimate" : r.km.toFixed(1) + " km"].filter(Boolean).join("   ·   "))}</div>${r.dish ? `<div class="dish">${icon(Utensils, 15)} ${esc(r.dish)}</div>` : ""}${r.manualEvidence?.reportedGoogle ? `<div class="meta">${r.manualEvidence.reportedGoogle.rating.toFixed(1)}/5 · ${r.manualEvidence.reportedGoogle.count.toLocaleString()}${r.manualEvidence.reportedGoogle.qualifier==="at least"?"+":""} reviews (restaurant-reported)</div>` : ""}<div class="card-review">${link(googleReviewUrl(r), "Google reviews")} <a href="${esc(googleViewerUrl(r))}">Live review viewer</a></div></div></article>`;
 }
 
 function results() {
@@ -434,7 +456,8 @@ function results() {
     (a, b) =>
       (sort
         ? rankTier(b) - rankTier(a) ||
-          (scoreView(b)[0] ?? -1) - (scoreView(a)[0] ?? -1)
+          (scoreView(b)[0] ?? -1) - (scoreView(a)[0] ?? -1) ||
+          (s.sort==="Customer" ? (b.adjustedRating??-1)-(a.adjustedRating??-1) : 0)
         : s.sort === "Nearest"
           ? a.km - b.km
           : priority(a) - priority(b)) ||
@@ -503,6 +526,7 @@ function profile(r) {
  <p>${esc([r.cuisine, r.price, r.area].filter(Boolean).join(" · "))}</p>
  ${r.dish ? `<h3>What to look for</h3><b>${esc(r.dish)}</b><p>${esc(r.note)} Check the current menu for availability.</p>` : ""}
  ${ratingPanel(r)}
+ ${manualPanel(r)}
  ${civicPanel(r)}
  <h3>Plan a visit</h3>${esc(r.address)} · ${r.approx ? "District estimate only" : `${r.km.toFixed(1)} km from ${esc(origin.name)}`}
  ${r.features.length ? `<p>${esc(r.features.join(" · "))}</p>` : ""}
@@ -789,7 +813,7 @@ document.onclick = (e) => {
 
 async function boot() {
   readUrl();
-  const [guide, local, events, directory, intel, archive, ratingData, civic, municipalities, websites] =
+  const [guide, local, events, directory, intel, archive, ratingData, civic, municipalities, websites, research] =
     await Promise.all(
       [
         "guide",
@@ -798,7 +822,7 @@ async function boot() {
         "directory",
         "intelligence",
         "history",
-        "ratings", "civic", "municipalities", "websites",
+        "ratings", "civic", "municipalities", "websites", "local-research",
       ].map(async (n) => {
         const compressed = ["directory", "history", "civic", "municipalities"].includes(n);
         const res = await fetch("./" + n + ".json" + (compressed ? ".gz" : ""));
@@ -820,7 +844,7 @@ async function boot() {
   intelligence = intel.records;
   ratingRecords = Array.isArray(ratingData.records) ? ratingData.records : [];
   historyData = archive;
-  civicData=civic; municipalData=municipalities;websiteData=websites;
+  civicData=civic; municipalData=municipalities;websiteData=websites;manualResearch=research;
   rawRows = mergeCivic(mergeDirectory([...guide.rows, ...local], applyMunicipalities(directory.rows,municipalities.cities)),civic.rows);
   reindex();
   render();

@@ -102,10 +102,13 @@ const maps = byId("maps");
 let libraryPromise;
 let configuredKey;
 let activeRequest = 0;
+let selectedPlaceId = '';
+const validPlaceId = value => typeof value==='string' && /^ChI[A-Za-z0-9_-]{16,}$/.test(value);
 function updateMapLink() {
-  maps.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(query.value.trim() || "restaurants Ontario Canada");
+  maps.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(query.value.trim() || "restaurants Ontario Canada") + (selectedPlaceId ? "&query_place_id="+encodeURIComponent(selectedPlaceId) : "");
 }
-function choose(text) {
+function choose(text, placeId) {
+  selectedPlaceId=validPlaceId(placeId)?placeId:'';
   query.value = text;
   updateMapLink();
   activeRequest++;
@@ -171,10 +174,10 @@ function showPlaces(text, requestId) {
   });
   results.replaceChildren(search);
 }
-query.addEventListener("input", updateMapLink);
+query.addEventListener("input", () => { selectedPlaceId=""; activeRequest++; results.replaceChildren(); detail.replaceChildren(); status.textContent=""; updateMapLink(); });
 byId("form").addEventListener("submit", async (e) => {
   e.preventDefault();
-  const text = query.value.trim(), apiKey = key.value.trim();
+  const text = query.value.trim(), apiKey = key.value.trim(), placeId=selectedPlaceId;
   if (!text || !apiKey) {
     status.textContent = "Enter a browser API key to view reviews here, or use the free Google Maps link above.";
     return;
@@ -185,7 +188,14 @@ byId("form").addEventListener("submit", async (e) => {
   status.textContent = "Requesting live results from Google…";
   try {
     await loadPlaces(apiKey);
-    showPlaces(text, requestId);
+    if(placeId && requestId===activeRequest) {
+      const widget=document.createElement("gmp-place-details"), request=document.createElement("gmp-place-details-place-request");
+      request.setAttribute("place",placeId);
+      widget.append(request,document.createElement("gmp-place-all-content"));
+      widget.addEventListener("gmp-load",()=>{if(requestId===activeRequest)status.textContent="Verify the branch address in the live Google result.";});
+      widget.addEventListener("gmp-error",()=>showPlaces(text,requestId));
+      detail.replaceChildren(widget);
+    } else showPlaces(text, requestId);
   } catch {
     if (requestId === activeRequest) status.textContent = "Google Maps could not load. Check your restricted key and enabled APIs, or open Google Maps. Reload to try a different key.";
   } finally {
@@ -200,4 +210,69 @@ for (const item of priority) {
   const source = document.createElement("a"); source.href = item.source; source.target = "_blank"; source.rel = "noopener noreferrer"; source.textContent = "Research reference ↗";
   li.append(button,address,source); byId("priority").append(li);
 }
-choose(new URLSearchParams(location.search).get("q")?.slice(0,300) || "");
+const params=new URLSearchParams(location.search);
+choose(params.get("q")?.slice(0,300) || "",params.get("place"));
+const origin={lat:43.53528,lng:-79.61861}, rings=[0,2,5,10,20,40];
+let queueOrigin={...origin}, queue=[], queueLimit=25, queuePromise;
+const nm=s=>String(s||"").normalize("NFKD").replace(/[^a-z0-9]/gi,"").toLowerCase();
+const distance=(a,b)=>{
+  const rad=x=>x*Math.PI/180, d=rad(b.lat-a.lat), l=rad(b.lng-a.lng);
+  return 6371*2*Math.asin(Math.min(1,Math.sqrt(Math.sin(d/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(l/2)**2)));
+};
+async function readDirectory(){
+  const response=await fetch("./directory.json.gz");
+  if(!response.ok)throw Error("Directory unavailable");
+  const bytes=new Uint8Array(await response.arrayBuffer());
+  return bytes[0]===31&&bytes[1]===139?new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).json():JSON.parse(new TextDecoder().decode(bytes));
+}
+async function loadQueue(){
+  if(!queuePromise)queuePromise=Promise.all([readDirectory(),fetch("./local-research.json").then(r=>{if(!r.ok)throw Error("Research unavailable");return r.json();})]).then(([directory,research])=>{
+    const manual=new Map(research.records.map(r=>[r.id,r]));
+    queue=directory.rows.filter(r=>Number.isFinite(r.lat)&&Number.isFinite(r.lng)).flatMap(r=>{
+      const e=manual.get(r.id);
+      const evidence=e&&nm(e.expectedName)===nm(r.name)?e:null;
+      if(evidence&&["closed","exclude"].includes(evidence.status))return [];
+      return [{...r,name:evidence?.name||r.name,address:evidence?.address||r.address,evidence}];
+    });
+  }).catch(e=>{queuePromise=null;throw e;});
+  await queuePromise;
+}
+function renderQueue(){
+  const entries=queue.map(r=>({...r,distance:distance(queueOrigin,r)})).filter(r=>r.distance<=40).sort((a,b)=>a.distance-b.distance||a.name.localeCompare(b.name));
+  const coverage=byId("coverage"), list=byId("nearby"), filter=byId("queue-filter").value;
+  coverage.replaceChildren();
+  for(let i=1;i<rings.length;i++){
+    const ring=entries.filter(r=>r.distance>=rings[i-1]&&(i===rings.length-1?r.distance<=rings[i]:r.distance<rings[i]));
+    const done=ring.filter(r=>r.evidence).length;
+    const li=document.createElement("li");li.textContent=rings[i-1]+"–"+rings[i]+" km: "+done+" / "+ring.length+" researched";coverage.append(li);
+  }
+  const matches=entries.filter(r=>filter==="all"||(filter==="researched"?!!r.evidence:!r.evidence));
+  list.replaceChildren();
+  for(const r of matches.slice(0,queueLimit)){
+    const li=document.createElement("li"), button=document.createElement("button");
+    button.type="button";button.textContent=r.name;
+    const search=[r.name,r.address||r.city,"Ontario Canada",r.lat+","+r.lng].filter(Boolean).join(" ");
+    button.addEventListener("click",()=>{choose(search.slice(0,300),r.evidence?.googlePlaceId);query.focus();window.scrollTo({top:0,behavior:"smooth"});});
+    const small=document.createElement("small");small.textContent=[r.distance.toFixed(2)+" km",r.address||r.city||"Address not verified",r.evidence?r.evidence.status==="verify"?"Check operating status":"Researched":"Not yet researched"].join(" · ");
+    const direct=document.createElement("a");direct.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(search)+(validPlaceId(r.evidence?.googlePlaceId)?"&query_place_id="+encodeURIComponent(r.evidence.googlePlaceId):"");direct.target="_blank";direct.rel="noopener noreferrer";direct.textContent="Open Google Maps ↗";
+    li.append(button,small,direct);
+    if(r.evidence?.reviewReference){const a=document.createElement("a");a.href=r.evidence.reviewReference;a.target="_blank";a.rel="noopener noreferrer";a.textContent=" · Review reference ↗";li.append(a);}
+    list.append(li);
+  }
+  byId("queue-status").textContent="Showing "+Math.min(queueLimit,matches.length)+" of "+matches.length+" listings within 40 km.";
+  byId("more-nearby").hidden=matches.length<=queueLimit;
+}
+async function refreshQueue(){
+  byId("queue-status").textContent="Loading directory…";
+  try{await loadQueue();renderQueue();}catch{byId("queue-status").textContent="Could not load the directory. Try again.";}
+}
+byId("load-nearby").addEventListener("click",()=>{queueLimit=25;refreshQueue();});
+byId("queue-filter").addEventListener("change",()=>{queueLimit=25;refreshQueue();});
+byId("more-nearby").addEventListener("click",()=>{queueLimit+=25;renderQueue();});
+byId("nearby-location").addEventListener("click",()=>{
+  if(!navigator.geolocation){byId("queue-status").textContent="Location is unavailable; using Lorne Park.";return;}
+  navigator.geolocation.getCurrentPosition(p=>{
+    queueOrigin={lat:p.coords.latitude,lng:p.coords.longitude};queueLimit=25;byId("queue-origin").textContent="Your device location (local sorting only)";refreshQueue();
+  },()=>{byId("queue-status").textContent="Location permission unavailable; using the current origin.";},{timeout:12000,maximumAge:60000});
+});
+byId("reset-location").addEventListener("click",()=>{queueOrigin={...origin};queueLimit=25;byId("queue-origin").textContent="Lorne Park neighbourhood centre";refreshQueue();});

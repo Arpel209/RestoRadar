@@ -90,6 +90,7 @@ export function index(rows, now = Date.now(), origin = DEFAULT_ORIGIN) {
           r.dish,
           r.note,
           ...features,
+          ...(r.menuHighlights || []),
         ].join(" "),
       ),
       cuisineText: clean([r.cuisine, ...(r.cuisines || [])].join(" ")),
@@ -105,6 +106,7 @@ export function index(rows, now = Date.now(), origin = DEFAULT_ORIGIN) {
           r.category,
           ...(r.cuisines || []),
           ...features,
+          ...(r.menuHighlights || []),
         ].join(" "),
       ),
     };

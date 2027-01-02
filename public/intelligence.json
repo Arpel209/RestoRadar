@@ -225,6 +225,78 @@
       "expires": "2027-04-30",
       "url": "https://www.snugharbourrestaurant.com/menus/",
       "note": "Published October 2026–April 2027 appy-hour menu; website lists weekday 3–5 pm and $10 select draft beer or wine. Confirm dates and terms."
+    },
+    {
+      "kind": "menu",
+      "id": "osm-node-1313098383",
+      "title": "Duck confit",
+      "dish": "Duck confit",
+      "portion": "one order",
+      "currency": "CAD",
+      "price": 42,
+      "date": "2027-01-01",
+      "url": "https://www.franicoristorante.com/menu",
+      "note": "Published menu price; confirm availability and current pricing."
+    },
+    {
+      "kind": "menu",
+      "id": "osm-node-1313098383",
+      "title": "Smoked brisket pappardelle",
+      "dish": "Smoked brisket pappardelle",
+      "portion": "one order",
+      "currency": "CAD",
+      "price": 29.5,
+      "date": "2027-01-01",
+      "url": "https://www.franicoristorante.com/menu",
+      "note": "Published menu price; confirm availability and current pricing."
+    },
+    {
+      "kind": "menu",
+      "id": "osm-node-1313098383",
+      "title": "Moules marinière",
+      "dish": "Moules marinière",
+      "portion": "one order",
+      "currency": "CAD",
+      "price": 26,
+      "date": "2027-01-01",
+      "url": "https://www.franicoristorante.com/menu",
+      "note": "Published menu price; confirm availability and current pricing."
+    },
+    {
+      "kind": "menu",
+      "id": "osm-node-1313098383",
+      "title": "Chicken cordon bleu",
+      "dish": "Chicken cordon bleu",
+      "portion": "one order",
+      "currency": "CAD",
+      "price": 33.5,
+      "date": "2027-01-01",
+      "url": "https://www.franicoristorante.com/menu",
+      "note": "Published menu price; confirm availability and current pricing."
+    },
+    {
+      "kind": "menu",
+      "id": "osm-node-1313098383",
+      "title": "Lemon chicken piccata",
+      "dish": "Lemon chicken piccata",
+      "portion": "one order",
+      "currency": "CAD",
+      "price": 28,
+      "date": "2027-01-01",
+      "url": "https://www.franicoristorante.com/menu",
+      "note": "Published menu price; confirm availability and current pricing."
+    },
+    {
+      "kind": "menu",
+      "id": "osm-node-13231535726",
+      "title": "Garlic pull-apart bagel",
+      "dish": "Garlic pull-apart bagel",
+      "portion": "one order",
+      "currency": "CAD",
+      "price": 6.99,
+      "date": "2027-01-01",
+      "url": "https://pinochio.ca/garlic-pull-apart-bagel/mississauga",
+      "note": "Published menu price; confirm availability and current pricing."
     }
   ]
 }

@@ -1,7 +1,7 @@
 """Collect public menu links and structured first-party business facts, not review scores.
 Respect robots.txt, skip private network destinations and rate-limit by hostname.
 """
-import argparse, concurrent.futures, datetime as dt, gzip, html, ipaddress, json, pathlib, re, socket, urllib.parse, urllib.request, urllib.error, urllib.robotparser, time
+import math, argparse, concurrent.futures, datetime as dt, gzip, html, ipaddress, json, pathlib, re, socket, urllib.parse, urllib.request, urllib.error, urllib.robotparser, time
 from html.parser import HTMLParser
 P=pathlib.Path("public")
 UA="RestoRadar/1.0 (+https://github.com/Arpel209/RestoRadar)"
@@ -117,7 +117,19 @@ def run(limit=90,budget=120):
     guide=json.loads((P/"guide.json").read_text())["rows"]
     directory=json.loads(gzip.decompress((P/"directory.json.gz").read_bytes()))["rows"]
     civic=json.loads(gzip.decompress((P/"civic.json.gz").read_bytes()))["rows"]
-    rows=guide+sorted([r for r in directory+civic if r.get("site")],key=lambda r:r["km"])
+    # Public neighbourhood centre, never the owner's private address.
+    def distance(r):
+        try:
+            lat, lng=map(math.radians,(float(r["lat"]),float(r["lng"])))
+            olat, olng=map(math.radians,(43.53528,-79.61861))
+            return 6371*2*math.asin(min(1,math.sqrt(math.sin((lat-olat)/2)**2+math.cos(olat)*math.cos(lat)*math.sin((lng-olng)/2)**2)))
+        except (KeyError,TypeError,ValueError):return float("inf")
+    nearby=sorted([r for r in directory+civic if r.get("site")],key=distance)
+    # Interleave a guide candidate with two nearby candidates so neither queue starves.
+    rows=[]
+    for i in range(max(len(guide),(len(nearby)+1)//2)):
+        rows.extend(nearby[2*i:2*i+2])
+        if i<len(guide):rows.append(guide[i])
     cutoff=(dt.date.today()-dt.timedelta(days=60)).isoformat()
     picked=[];hosts=set();found=0
     for r in rows:

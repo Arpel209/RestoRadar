@@ -67,6 +67,7 @@ for (const r of input.records) {
     count,
     reliability,
     dimensions,
+    upstream,
   } = r;
   records.set([id, provider, date].join("|"), {
     id,
@@ -78,6 +79,7 @@ for (const r of input.records) {
     count,
     reliability,
     ...(dimensions ? { dimensions } : {}),
+    ...(upstream ? { upstream } : {}),
   });
 }
 const output = [...records.values()].sort(

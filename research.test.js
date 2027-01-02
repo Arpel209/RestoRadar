@@ -1,0 +1,45 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {gunzipSync} from "node:zlib";
+import {applyResearch,validResearch,validReportedGoogle,validPlaceId} from "./research.js";
+import {scoreRatings,googleReviewUrl} from "./ratings.js";
+const now="2027-01-02", source="https://example.org/menu";
+const base={id:"a",name:"Same Restaurant",address:"1 Main St",features:[]};
+const data=(extra={})=>({records:[{id:"a",expectedName:"Same Restaurant",date:"2027-01-01",source,...extra}]});
+test("verified manual data improves exact identity without inventing a score",()=>{
+  const [row]=applyResearch([base],data({address:"10 Main St",cuisine:"Thai",highlights:["Pad Thai"],name:"New Name",reportedGoogle:{rating:4.6,count:500,qualifier:"exact",source}}),now);
+  assert.equal(row.name,"New Name");
+  assert.equal(row.address,"10 Main St");
+  assert.deepEqual(row.menuHighlights,["Pad Thai"]);
+  assert.equal(row.manualEvidence.reportedGoogle.rating,4.6);
+  assert.equal(scoreRatings([row],[],Date.parse(now))[0].customerScore,null);
+});
+test("negative status applies only to the matching restaurant, and aliases are supported",()=>{
+  assert.equal(applyResearch([base],data({status:"closed"}),now).length,0);
+  assert.equal(applyResearch([{...base,name:"Different Restaurant"}],data({status:"closed"}),now).length,1);
+  assert.equal(applyResearch([{...base,id:"canonical",aliases:["a"]}],data({status:"closed"}),now).length,0);
+  assert.equal(applyResearch([base],data({status:"verify"}),now).length,1);
+});
+test("source validation and place identifiers",()=>{
+  assert(!validResearch(data({source:"http://example.org/"}).records[0],now));
+  assert(!validResearch(data({date:"2028-01-01"}).records[0],now));
+  assert(!validReportedGoogle(data({referenceType:"directory",reportedGoogle:{rating:4.6,count:500,qualifier:"exact",source}}).records[0]));
+  const googlePlaceId="ChIJ8RnZesdFK4gRS2MRLZitX0Q";
+  assert(validPlaceId(googlePlaceId));
+  assert.equal(new URL(googleReviewUrl({...base,googlePlaceId})).searchParams.get("query_place_id"),googlePlaceId);
+  assert.equal(new URL(googleReviewUrl({...base,googlePlaceId:"untrusted"})).searchParams.get("query_place_id"),null);
+});
+test("every bundled manual record matches the source directory ID and expected original name",()=>{
+  const sourceRows=JSON.parse(gunzipSync(readFileSync("public/directory.json.gz"))).rows;
+  const map=new Map(sourceRows.map(x=>[x.id,x]));
+  const all=JSON.parse(readFileSync("public/local-research.json"));
+  assert.equal(new Set(all.records.map(x=>x.id)).size,all.records.length);
+  for(const x of all.records){
+    assert(validResearch(x,now),x.id);
+    assert.equal(map.get(x.id)?.name,x.expectedName,x.id);
+    if(x.reportedGoogle)assert(validReportedGoogle(x),x.id);
+  }
+  const patched=applyResearch(sourceRows,all,now);
+  assert.equal(sourceRows.length-patched.length,all.records.filter(x=>["closed","exclude"].includes(x.status)).length);
+});

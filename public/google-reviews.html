@@ -30,7 +30,14 @@ button{font:inherit;font-weight:650;background:#365b40;color:white;border:0;bord
 <div id="results"></div>
 <div id="detail"></div>
 </section>
-<section><h2>First research batch · 15 priority restaurants</h2>
+<section><h2>Nearby restaurant research queue</h2>
+<p>Start near <strong id="queue-origin">Lorne Park neighbourhood centre</strong> and work outward. Your device location is optional and used only to sort this queue in your browser; it is not stored or published.</p>
+<div class="controls"><button id="load-nearby" type="button">Load nearest listings</button><button id="nearby-location" type="button">Use my location</button><button id="reset-location" type="button">Reset to Lorne Park</button></div>
+<label for="queue-filter">Research progress</label><select id="queue-filter"><option value="unresearched">Not yet researched</option><option value="all">All active listings</option><option value="researched">Researched</option></select>
+<p id="queue-status" role="status" aria-live="polite"></p>
+<ul id="coverage"></ul><ol id="nearby"></ol><button id="more-nearby" hidden type="button">Next 25 restaurants</button>
+</section>
+<section><h2>Destination dining research · 15 priority restaurants</h2>
 <p>Michelin-starred listings already in RestoRadar. Choose a restaurant to look it up; each source is a manually located third-party reference, not a live or licensed Google feed.</p>
 <ol id="priority"></ol></section>
 <script src="./google-reviews.js" defer></script>

@@ -9,6 +9,7 @@ const txt = (r) =>
       r.dish,
       r.note,
       ...(r.features || []),
+      ...(r.menuHighlights || []),
     ].join(" "),
   );
 const has = (re) => (r) => re.test(txt(r));
@@ -236,6 +237,7 @@ export function classifyRankings(rows, category) {
   const compare = (m) => (a, b) =>
     metricOf(b, m) - metricOf(a, m) ||
     (b.customerScore ?? -1) - (a.customerScore ?? -1) ||
+    (b.adjustedRating ?? -1) - (a.adjustedRating ?? -1) ||
     a.km - b.km ||
     a.name.localeCompare(b.name);
   const ranked = matched

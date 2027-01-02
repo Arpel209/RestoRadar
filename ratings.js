@@ -1,6 +1,7 @@
 // Ratings from first-party or explicitly licensed sources only.
 // Google Maps is linked separately; its content is not copied into this database.
 import { clean } from "./engine.js";
+import { validPlaceId } from "./research.js";
 export const WEIGHTS = Object.freeze({
   customer: 40,
   value: 20,
@@ -48,13 +49,14 @@ export function googleReviewUrl(r) {
       ]
         .filter(Boolean)
         .join(" "),
-    )
+    ) + (validPlaceId(r.googlePlaceId) ? "&query_place_id=" + encodeURIComponent(r.googlePlaceId) : "")
   );
 }
 export function validRating(x, now = Date.now()) {
   return !!(
     x?.id &&
-    x.provider &&
+    typeof x.provider === "string" && x.provider.trim() &&
+    (x.upstream == null || (typeof x.upstream === "string" && /^[a-z0-9][a-z0-9 ._-]{0,79}$/i.test(x.upstream))) &&
     host(x.url) &&
     typeof x.rights === "string" &&
     x.rights.trim() &&
@@ -84,9 +86,9 @@ export function scoreRatings(rows, data = [], now = Date.now()) {
     if (id == null) continue;
     if (!byId.has(id)) byId.set(id, new Map());
     const records = byId.get(id);
-    const publisher = host(x.url);
-    if (!records.has(publisher) || records.get(publisher).date < x.date)
-      records.set(publisher, x);
+    const publisher = x.upstream ? "upstream:"+x.upstream.toLowerCase().trim() : "host:"+host(x.url);
+    const previous=records.get(publisher);
+    if (!previous || previous.date < x.date || (previous.date===x.date && (previous.reliability < x.reliability || (previous.reliability===x.reliability && previous.count<x.count)))) records.set(publisher,x);
   }
   // Category priors require a reasonable cohort of actual rating aggregates.
   // Each establishment counts once, avoiding chain/review-volume dominance.
