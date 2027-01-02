@@ -259,7 +259,7 @@ function header() {
       (p) =>
         `<button data-page="${p}" class="${selected(page, p)}"${page === p ? ' aria-current="page"' : ""}>${p}</button>`,
     )
-    .join("");
+    .join("") + `<button data-action="review-queue">Review research</button>`;
   $(".saved").innerHTML =
     icon(Bookmark, 19) + " Saved" + (saved.size ? " (" + saved.size + ")" : "");
   $(".saved").classList.toggle("active", page === "Saved");
@@ -376,7 +376,7 @@ function manualPanel(r) {
   ${r.menuHighlights?.length?`<p>Documented menu items: ${esc(r.menuHighlights.join(" · "))}</p>`:""}
   ${e.menu?`<p>${link(e.menu,"Restaurant menu")}</p>`:""}
   ${e.reviewReference?`<p>${link(e.reviewReference,"External review reference")}</p>`:""}
-  ${claim?`<p><b>${claim.rating.toFixed(1)}/5 · ${claim.count.toLocaleString()}${claim.qualifier==="at least"?"+":""} reviews</b> (restaurant-published Google claim; not live or used for rankings). ${link(claim.source,"Source")}</p>`:""}
+  ${claim?`<p><b>${claim.rating.toFixed(1)}/5 · ${claim.count==null?"review count unavailable":claim.count.toLocaleString()+(claim.qualifier==="at least"?"+":"")+" reviews"}</b> (restaurant-published Google claim; not live or used for rankings). ${link(claim.source,"Source")}</p>`:""}
   </div>`;
 }
 function ratingPanel(r) {
@@ -397,7 +397,7 @@ function ratingPanel(r) {
 
 function card(r, i, forceCompact = false) {
   const compact = forceCompact || r.image < 0;
-  return `<article class="${compact ? "compact" : ""}"><div class="pic">${r.image >= 0 ? photo(r.image) : ""}${saveButton(r)}</div><div class="info"><div class="heading"><h2><button data-id="${esc(r.id)}">${esc(r.name)}</button></h2>${score(r)}</div><div class="meta">${esc([r.cuisine, r.price, r.area, r.approx ? "District estimate" : r.km.toFixed(1) + " km"].filter(Boolean).join("   ·   "))}</div>${r.dish ? `<div class="dish">${icon(Utensils, 15)} ${esc(r.dish)}</div>` : ""}${r.manualEvidence?.reportedGoogle ? `<div class="meta">${r.manualEvidence.reportedGoogle.rating.toFixed(1)}/5 · ${r.manualEvidence.reportedGoogle.count.toLocaleString()}${r.manualEvidence.reportedGoogle.qualifier==="at least"?"+":""} reviews (restaurant-reported)</div>` : ""}<div class="card-review">${link(googleReviewUrl(r), "Google reviews")} <a href="${esc(googleViewerUrl(r))}">Live review viewer</a></div></div></article>`;
+  return `<article class="${compact ? "compact" : ""}"><div class="pic">${r.image >= 0 ? photo(r.image) : ""}${saveButton(r)}</div><div class="info"><div class="heading"><h2><button data-id="${esc(r.id)}">${esc(r.name)}</button></h2>${score(r)}</div><div class="meta">${esc([r.cuisine, r.price, r.area, r.approx ? "District estimate" : r.km.toFixed(1) + " km"].filter(Boolean).join("   ·   "))}</div>${r.dish ? `<div class="dish">${icon(Utensils, 15)} ${esc(r.dish)}</div>` : ""}${r.manualEvidence?.status==="verify"?`<div class="meta">Operating status / identity needs verification</div>`:""}${r.manualEvidence?.reportedGoogle ? `<div class="meta">${r.manualEvidence.reportedGoogle.rating.toFixed(1)}/5 · ${r.manualEvidence.reportedGoogle.count==null?"review count unavailable":r.manualEvidence.reportedGoogle.count.toLocaleString()+(r.manualEvidence.reportedGoogle.qualifier==="at least"?"+":"")+" reviews"} (restaurant-reported)</div>` : ""}<div class="card-review">${link(googleReviewUrl(r), "Google reviews")} <a href="${esc(googleViewerUrl(r))}">Live review viewer</a></div></div></article>`;
 }
 
 function results() {
@@ -718,6 +718,7 @@ document.onclick = (e) => {
   }
   if (col) offers(+col);
   if (a === "method") method();
+  if (a === "review-queue") location.href="./google-reviews.html";
   if (a === "clear-query") {
     s.query = "";
     limit = 12;

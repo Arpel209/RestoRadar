@@ -43,3 +43,10 @@ test("every bundled manual record matches the source directory ID and expected o
   const patched=applyResearch(sourceRows,all,now);
   assert.equal(sourceRows.length-patched.length,all.records.filter(x=>["closed","exclude"].includes(x.status)).length);
 });
+
+test("restaurant claims without sample counts are labelled and rebrands cannot inherit rating evidence",()=>{
+  const [r]=applyResearch([base],data({ratingIdentityUncertain:true,reportedGoogle:{rating:4.8,count:null,qualifier:"unknown",source}}),now);
+  assert.equal(r.manualEvidence.reportedGoogle.count,null);
+  const [scored]=scoreRatings([r],[{id:"a",provider:"Authorized",url:source,rights:"Test fixture",date:"2027-01-01",rating:4.8,count:1000,reliability:1}],Date.parse(now));
+  assert.equal(scored.customerScore,null);
+});

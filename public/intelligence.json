@@ -297,6 +297,102 @@
       "date": "2027-01-01",
       "url": "https://pinochio.ca/garlic-pull-apart-bagel/mississauga",
       "note": "Published menu price; confirm availability and current pricing."
+    },
+    {
+      "kind": "menu",
+      "id": "osm-node-2013944263",
+      "title": "Grilled Mediterranean octopus",
+      "dish": "Grilled Mediterranean octopus",
+      "portion": "one order",
+      "currency": "CAD",
+      "price": 24,
+      "date": "2027-01-01",
+      "url": "https://lavitaportcredit.ca/",
+      "note": "Published menu price; confirm current availability."
+    },
+    {
+      "kind": "menu",
+      "id": "osm-node-2013944263",
+      "title": "Short rib yiouvetsi",
+      "dish": "Short rib yiouvetsi",
+      "portion": "one order",
+      "currency": "CAD",
+      "price": 54,
+      "date": "2027-01-01",
+      "url": "https://lavitaportcredit.ca/",
+      "note": "Published menu price; confirm current availability."
+    },
+    {
+      "kind": "menu",
+      "id": "osm-node-2013944263",
+      "title": "Branzino",
+      "dish": "Branzino",
+      "portion": "one order",
+      "currency": "CAD",
+      "price": 42,
+      "date": "2027-01-01",
+      "url": "https://lavitaportcredit.ca/",
+      "note": "Published menu price; confirm current availability."
+    },
+    {
+      "kind": "menu",
+      "id": "osm-node-2013944263",
+      "title": "Seafood bigoli",
+      "dish": "Seafood bigoli",
+      "portion": "one order",
+      "currency": "CAD",
+      "price": 41,
+      "date": "2027-01-01",
+      "url": "https://lavitaportcredit.ca/",
+      "note": "Published menu price; confirm current availability."
+    },
+    {
+      "kind": "menu",
+      "id": "osm-node-2013944263",
+      "title": "Potato gnocchi",
+      "dish": "Potato gnocchi",
+      "portion": "one order",
+      "currency": "CAD",
+      "price": 20,
+      "date": "2027-01-01",
+      "url": "https://lavitaportcredit.ca/",
+      "note": "Published menu price; confirm current availability."
+    },
+    {
+      "kind": "menu",
+      "id": "osm-node-2013944263",
+      "title": "Bucatini with beef meatballs",
+      "dish": "Bucatini with beef meatballs",
+      "portion": "one order",
+      "currency": "CAD",
+      "price": 26,
+      "date": "2027-01-01",
+      "url": "https://lavitaportcredit.ca/",
+      "note": "Published menu price; confirm current availability."
+    },
+    {
+      "kind": "menu",
+      "id": "osm-node-2013944263",
+      "title": "Margherita personal pizza",
+      "dish": "Margherita personal pizza",
+      "portion": "one order",
+      "currency": "CAD",
+      "price": 19,
+      "date": "2027-01-01",
+      "url": "https://lavitaportcredit.ca/",
+      "note": "Published menu price; confirm current availability."
+    },
+    {
+      "kind": "menu",
+      "id": "osm-node-2013944263",
+      "title": "Chicken parmigiana (brunch/lunch)",
+      "dish": "Chicken parmigiana (brunch/lunch)",
+      "portion": "one order",
+      "currency": "CAD",
+      "price": 17,
+      "date": "2027-01-01",
+      "url": "https://lavitaportcredit.ca/",
+      "note": "Published menu price; confirm current availability."
     }
   ]
 }

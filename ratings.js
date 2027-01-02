@@ -76,6 +76,7 @@ export function scoreRatings(rows, data = [], now = Date.now()) {
   const byId = new Map(),
     peers = new Map();
   const canonical = new Map();
+  const ambiguous = new Set(rows.filter(r=>r.ratingIdentityUncertain).map(r=>r.id));
   for (const r of rows) {
     canonical.set(String(r.id), r.id);
     for (const alias of r.aliases || []) canonical.set(String(alias), r.id);
@@ -83,7 +84,7 @@ export function scoreRatings(rows, data = [], now = Date.now()) {
   for (const x of data) {
     if (!validRating(x, now)) continue;
     const id = canonical.get(String(x.id));
-    if (id == null) continue;
+    if (id == null || ambiguous.has(id)) continue;
     if (!byId.has(id)) byId.set(id, new Map());
     const records = byId.get(id);
     const publisher = x.upstream ? "upstream:"+x.upstream.toLowerCase().trim() : "host:"+host(x.url);
