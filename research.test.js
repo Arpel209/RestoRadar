@@ -50,3 +50,14 @@ test("restaurant claims without sample counts are labelled and rebrands cannot i
   const [scored]=scoreRatings([r],[{id:"a",provider:"Authorized",url:source,rights:"Test fixture",date:"2027-01-01",rating:4.8,count:1000,reliability:1}],Date.parse(now));
   assert.equal(scored.customerScore,null);
 });
+
+test("confirmed Hexagon closure is removed from live and Michelin listings and future refreshes",()=>{
+  const records=JSON.parse(readFileSync("public/local-research.json","utf8"));
+  const closure=records.records.find(x=>x.id==="osm-node-300469794");
+  assert.equal(closure?.expectedName,"Hexagon");
+  assert.equal(closure?.status,"closed");
+  const guide=JSON.parse(readFileSync("public/guide.json","utf8"));
+  assert(!guide.rows.some(x=>x.name==="Hexagon"));
+  const closures=JSON.parse(readFileSync("closures.json","utf8"));
+  assert(closures.includes("Hexagon"));
+});

@@ -54,7 +54,7 @@ try {
     await p.click("[data-action=filters]");
     await p.selectOption("dialog [data-key=city]", "Oakville");
     await p.click("[data-action=done]");
-    assert.match(await p.innerText("#content"), /Hexagon/);
+    assert.doesNotMatch(await p.innerText("#content"), /Hexagon/);
     await p.click("[data-action=reset]");
     await p.click("[data-action=map]");
     await p.waitForSelector(".leaflet-interactive");
