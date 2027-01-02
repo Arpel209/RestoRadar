@@ -3034,6 +3034,312 @@
       "address": "2500 Hurontario St, Mississauga, ON",
       "cuisine": "Pizza",
       "site": "https://www.pizzapizza.ca/restaurant-locator/ontario/mississauga/2500-hurontario-st/"
+    },
+    {
+      "id": "osm-node-11737759649",
+      "expectedName": "Fred’s Kitchen",
+      "date": "2027-01-01",
+      "source": "https://www.restaurantji.com/on/mississauga/freddys-kitchen-/",
+      "address": "2515 Hurontario St, Mississauga, ON",
+      "cuisine": "Caribbean",
+      "referenceType": "directory",
+      "reviewReference": "https://www.restaurantji.com/on/mississauga/freddys-kitchen-/",
+      "highlights": [
+        "Jerk chicken",
+        "Rice and peas"
+      ]
+    },
+    {
+      "id": "osm-node-11737759645",
+      "expectedName": "Parantha Place Indian Restaurant",
+      "date": "2027-01-01",
+      "source": "https://pkplanet.com/",
+      "address": "2515 Hurontario St, Unit 112, Mississauga, ON",
+      "cuisine": "Pakistani",
+      "site": "https://pkplanet.com/",
+      "name": "Paratha & Karahi Planet",
+      "status": "verify",
+      "statusNote": "Current restaurant at the plaza appears under a different name; confirm exact identity and do not transfer old reviews.",
+      "ratingIdentityUncertain": true,
+      "secondarySource": "https://www.ubereats.com/ca/store/paratha-%26-karahi-planet/IUvpwxZrUtiDuk6AcbduCg"
+    },
+    {
+      "id": "osm-node-897358170",
+      "expectedName": "Bar B Q Tonite",
+      "date": "2027-01-01",
+      "source": "https://www.tripadvisor.ca/Restaurant_Review-g154996-d1051314-Reviews-Bar_B_Q_Tonite_Restaurant-Mississauga_Ontario.html",
+      "address": "35 Dundas St W, Mississauga, ON",
+      "cuisine": "Pakistani BBQ",
+      "referenceType": "directory",
+      "reviewReference": "https://www.tripadvisor.ca/Restaurant_Review-g154996-d1051314-Reviews-Bar_B_Q_Tonite_Restaurant-Mississauga_Ontario.html",
+      "name": "Bar B Q Tonite",
+      "menu": "https://www.skipthedishes.com/bar-b-q-tonite-dundas-street"
+    },
+    {
+      "id": "osm-node-708950984",
+      "expectedName": "Federick Chinese Restaurant",
+      "date": "2027-01-01",
+      "source": "https://dinepalace.com/listings/federick-chinese-restaurant/",
+      "address": "2515 Hurontario St, Unit 112, Mississauga, ON",
+      "cuisine": "Hakka Chinese",
+      "referenceType": "directory",
+      "status": "verify",
+      "statusNote": "Directory gives the same unit as current Paratha & Karahi Planet delivery listing; confirm business status before visiting.",
+      "ratingIdentityUncertain": true,
+      "secondarySource": "https://pkplanet.com/"
+    },
+    {
+      "id": "osm-node-1981300117",
+      "expectedName": "Trattoria Timone",
+      "date": "2027-01-01",
+      "source": "https://trattoriatimone.ca/",
+      "address": "2091 Winston Park Dr, Oakville, ON",
+      "cuisine": "Italian",
+      "site": "https://trattoriatimone.ca/",
+      "highlights": [
+        "Homemade pasta",
+        "Sardinian and Piedmont specialties",
+        "Fresh oysters"
+      ],
+      "reviewReference": "https://www.opentable.ca/trattoria-timone"
+    },
+    {
+      "id": "osm-node-708861052",
+      "expectedName": "Phở Hà Nôl",
+      "date": "2027-01-01",
+      "source": "https://www.tripadvisor.ca/Restaurant_Review-g154996-d10319855-Reviews-Pho_Ha_Noi_54-Mississauga_Ontario.html",
+      "address": "2541 Hurontario St, Mississauga, ON",
+      "cuisine": "Vietnamese",
+      "referenceType": "directory",
+      "reviewReference": "https://www.tripadvisor.ca/Restaurant_Review-g154996-d10319855-Reviews-Pho_Ha_Noi_54-Mississauga_Ontario.html",
+      "name": "Pho Ha Noi 54",
+      "site": "https://phohanoi.ca/",
+      "highlights": [
+        "Pho",
+        "Vermicelli bowls",
+        "Rice platters"
+      ]
+    },
+    {
+      "id": "osm-node-12993296801",
+      "expectedName": "CoCo Fresh Tea & Juice",
+      "date": "2027-01-01",
+      "source": "https://www.coco-tea.com/stores.aspx?BigCatID=ca434b55-4ba7-4c34-bdcb-b989e73e4a17&CatID=36816e16-e21c-473b-8bd1-0aaf505a74ac&b=1&c=6&p=1&tp=2",
+      "address": "1177 Central Pkwy W, Unit 30, Mississauga, ON",
+      "cuisine": "Bubble tea",
+      "site": "https://www.coco-tea.com/stores.aspx?BigCatID=ca434b55-4ba7-4c34-bdcb-b989e73e4a17&CatID=36816e16-e21c-473b-8bd1-0aaf505a74ac&b=1&c=6&p=1&tp=2"
+    },
+    {
+      "id": "osm-node-1981037562",
+      "expectedName": "Demetres",
+      "date": "2027-01-01",
+      "source": "https://demetres.com/locations/oakville",
+      "address": "2037 Winston Park Dr, Oakville, ON",
+      "cuisine": "Desserts",
+      "site": "https://demetres.com/locations/oakville",
+      "highlights": [
+        "House-made ice cream",
+        "Waffles",
+        "Crepes"
+      ],
+      "secondarySource": "https://www.oakvillenews.org/local-business/oakville-dessert-staple-demetres-moves-to-new-location-just-50-metres-from-old-spot-13142874",
+      "statusNote": "Relocated within the same plaza in December 2026; address updated."
+    },
+    {
+      "id": "osm-node-1407763942",
+      "expectedName": "Tremedous Chinese Restaurant",
+      "date": "2027-01-01",
+      "source": "https://tremendous8778.com/",
+      "address": "3550 Wolfedale Rd, Mississauga, ON",
+      "cuisine": "Chinese",
+      "site": "https://tremendous8778.com/",
+      "name": "Tremendous Chinese Restaurant",
+      "reviewReference": "https://www.tripadvisor.ca/Restaurant_Review-g154996-d789156-Reviews-Tremendous_Chinese_Restaurant-Mississauga_Ontario.html"
+    },
+    {
+      "id": "osm-node-2498066690",
+      "expectedName": "Bo-Vine Burgers & Bar",
+      "date": "2027-01-01",
+      "source": "https://www.bovineburgersandbar.com/",
+      "address": "2051 Winston Park Dr, Oakville, ON",
+      "cuisine": "Gourmet burgers",
+      "site": "https://www.bovineburgersandbar.com/",
+      "name": "Bo.Vine Burgers & Bar",
+      "highlights": [
+        "Wagyu burgers",
+        "Craft cocktails"
+      ]
+    },
+    {
+      "id": "osm-node-1981300070",
+      "expectedName": "Dave & Buster's",
+      "date": "2027-01-01",
+      "source": "https://www.daveandbusters.com/us/en/about/locations/canada-oakville",
+      "address": "2021 Winston Park Dr, Oakville, ON",
+      "cuisine": "Sports bar",
+      "site": "https://www.daveandbusters.com/us/en/about/locations/canada-oakville"
+    },
+    {
+      "id": "osm-node-12070370398",
+      "expectedName": "Halal Yum",
+      "date": "2027-01-01",
+      "source": "https://halalyum.com/",
+      "address": "3095 Hurontario St, Mississauga, ON",
+      "cuisine": "Halal Pakistani",
+      "site": "https://halalyum.com/",
+      "highlights": [
+        "Savor pulao",
+        "Pizza",
+        "Wings"
+      ]
+    },
+    {
+      "id": "osm-node-7140125361",
+      "expectedName": "The Famous Owl of Minerva",
+      "date": "2027-01-01",
+      "source": "https://owlfamily.ca/locations/",
+      "address": "1177 Central Pkwy W, Unit 23A, Mississauga, ON",
+      "cuisine": "Korean",
+      "site": "https://owlfamily.ca/locations/",
+      "highlights": [
+        "Pork bone soup"
+      ]
+    },
+    {
+      "id": "osm-node-2498066687",
+      "expectedName": "The 3 Brewers",
+      "date": "2027-01-01",
+      "source": "https://www.3brasseurs.ca/en/find-a-3-brasseurs",
+      "address": "2041 Winston Park Dr, Oakville, ON",
+      "cuisine": "Brewpub",
+      "site": "https://www.3brasseurs.ca/en/find-a-3-brasseurs",
+      "highlights": [
+        "House-brewed beer",
+        "Alsatian flatbread"
+      ]
+    },
+    {
+      "id": "osm-node-1981300081",
+      "expectedName": "Boston Pizza",
+      "date": "2027-01-01",
+      "source": "https://bostonpizza.com/en/locations/oakville.html",
+      "address": "2011 Winston Park Dr, Oakville, ON",
+      "cuisine": "Pizza and sports bar",
+      "site": "https://bostonpizza.com/en/locations/oakville.html",
+      "reviewReference": "https://www.opentable.ca/r/boston-pizza-oakville-winston-park-dr-oakville"
+    },
+    {
+      "id": "osm-node-640932939",
+      "expectedName": "Kusina",
+      "date": "2027-01-01",
+      "source": "https://www.skipthedishes.com/kusina",
+      "address": "3024 Hurontario St, Unit G2, Mississauga, ON",
+      "cuisine": "Filipino",
+      "referenceType": "delivery menu",
+      "highlights": [
+        "Crispy pata",
+        "Lechon kawali"
+      ],
+      "reviewReference": "https://www.tripadvisor.ca/Restaurant_Review-g154996-d10450493-Reviews-Kusina-Mississauga_Ontario.html"
+    },
+    {
+      "id": "osm-node-891897897",
+      "expectedName": "Andhra Mess",
+      "date": "2027-01-01",
+      "source": "https://www.andhramess.net/",
+      "address": "2560 Shepard Ave, Unit 8, Mississauga, ON",
+      "cuisine": "Andhra and Telangana",
+      "site": "https://www.andhramess.net/",
+      "highlights": [
+        "Andhra fish curry"
+      ]
+    },
+    {
+      "id": "osm-node-2181857863",
+      "expectedName": "Aghati Iraqi & Shami Cuisine",
+      "date": "2027-01-01",
+      "source": "https://aghatirestaurant.ca/contact/",
+      "address": "2575 Dundas St W, Unit 1, Mississauga, ON",
+      "cuisine": "Iraqi and Levantine",
+      "site": "https://aghatirestaurant.ca/contact/",
+      "highlights": [
+        "Slow-roasted specialties",
+        "Mezze"
+      ]
+    },
+    {
+      "id": "osm-node-708950963",
+      "expectedName": "Popeyes",
+      "date": "2027-01-01",
+      "source": "https://www.popeyeschicken.ca/store-locator",
+      "address": "2515 Hurontario St, Unit 101, Mississauga, ON",
+      "cuisine": "Fried chicken",
+      "site": "https://www.popeyeschicken.ca/store-locator"
+    },
+    {
+      "id": "osm-node-12993270335",
+      "expectedName": "Chungchun",
+      "date": "2027-01-01",
+      "source": "https://chungchunricedog.ca/locations/mississauga/",
+      "address": "1177 Central Pkwy W, Unit 36, Mississauga, ON",
+      "cuisine": "Korean street food",
+      "site": "https://chungchunricedog.ca/locations/mississauga/",
+      "name": "Chungchun Rice Dog",
+      "highlights": [
+        "Korean rice hot dogs"
+      ]
+    },
+    {
+      "id": "osm-node-2498066686",
+      "expectedName": "Eggstatic",
+      "date": "2027-01-01",
+      "source": "https://eggstatic.ca/branches/oakville-brunch-restaurant",
+      "address": "2055 Winston Park Dr, Oakville, ON",
+      "cuisine": "Brunch",
+      "site": "https://eggstatic.ca/branches/oakville-brunch-restaurant"
+    },
+    {
+      "id": "osm-node-2498066678",
+      "expectedName": "Dirty Martini",
+      "date": "2027-01-01",
+      "source": "https://www.waze.com/live-map/directions/ca/on/oakville/dirty-martini-oakville?to=place.ChIJTQNrmnNDK4gRwKfLsxqGlLY",
+      "address": "2075 Winston Park Dr, Oakville, ON",
+      "cuisine": "Lounge",
+      "referenceType": "navigation",
+      "googlePlaceId": "ChIJTQNrmnNDK4gRwKfLsxqGlLY",
+      "reviewReference": "https://www.tripadvisor.ca/Restaurant_Review-g155002-d8643738-Reviews-Dirty_Martini-Oakville_Ontario.html"
+    },
+    {
+      "id": "osm-node-1981079178",
+      "expectedName": "Baton Rouge",
+      "date": "2027-01-01",
+      "source": "https://www.batonrouge.ca/en/baton-rouge-oakville",
+      "address": "2005 Winston Park Dr, Oakville, ON",
+      "cuisine": "Grillhouse",
+      "site": "https://www.batonrouge.ca/en/baton-rouge-oakville",
+      "name": "Bâton Rouge"
+    },
+    {
+      "id": "osm-node-1981079145",
+      "expectedName": "Scaddabush",
+      "date": "2027-01-01",
+      "source": "https://scaddabush.com/events/events-oakville/?locationId=841",
+      "address": "2015 Winston Park Dr, Oakville, ON",
+      "cuisine": "Italian",
+      "site": "https://scaddabush.com/events/events-oakville/?locationId=841"
+    },
+    {
+      "id": "osm-node-1981037677",
+      "expectedName": "East Side Mario's",
+      "date": "2027-01-01",
+      "source": "https://www.eastsidemarios.com/en/locations/on/oakville/2035-winston-park-drive",
+      "address": "2035 Winston Park Dr, Oakville, ON",
+      "cuisine": "Italian-American",
+      "site": "https://www.eastsidemarios.com/en/locations/on/oakville/2035-winston-park-drive",
+      "highlights": [
+        "Chicken parmigiana",
+        "Unlimited soup, salad and garlic bread"
+      ]
     }
   ]
 }
