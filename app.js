@@ -28,6 +28,7 @@ import { scoreRatings, googleReviewUrl, WEIGHTS, LABELS } from "./ratings.js";
 import { sanitizeMaps } from "./maps-evidence.js";
 import { applyResearch, LORNE_PARK_ORIGIN } from "./research.js";
 import { mergeCivic, applyMunicipalities } from "./civic.js";
+import { loadEdition } from "./edition.js";
 import { renderIntel } from "./intelligence-ui.js";
 import observations from "./observations.json";
 import notes from "./notes.tsv?raw";
@@ -131,6 +132,7 @@ function persistSaved() {
 }
 
 let agenda = [];
+let unavailableSources = [];
 let rawRows = [];
 let ratingRecords = [];
 let manualResearch = {records:[]};
@@ -200,7 +202,7 @@ function syncUrl() {
 function readUrl() {
   const params = new URLSearchParams(location.search);
   const p = params.get("page");
-  if (p && slugToPage[p]) page = slugToPage[p];
+  if (p && Object.hasOwn(slugToPage,p)) page = slugToPage[p];
   s.sort = "Featured";
   const r = Number(params.get("radius"));
   if ([10, 15, 20, 25, 30, 40].includes(r)) s.radius = r;
@@ -291,6 +293,9 @@ function reindex() {
 
 function render() {
   header();
+  const notice = $("#edition-warning");
+  notice.hidden = unavailableSources.length === 0;
+  notice.textContent = unavailableSources.length ? "Some data sources failed to load ("+unavailableSources.join(", ")+"). Related evidence is unavailable in this session; reload to retry." : "";
   const regular = !["Deal Radar", "Upcoming", ...intelligencePages].includes(
     page,
   );
@@ -686,6 +691,7 @@ document.onclick = (e) => {
     map = false;
     activeProfileId = null;
     render();
+    window.scrollTo(0, 0);
   }
   if (pick) {
     s.pick = pick;
@@ -808,8 +814,7 @@ document.onclick = (e) => {
 
 async function boot() {
   readUrl();
-  const [guide, local, events, directory, intel, archive, ratingData, civic, municipalities, websites, research, dealMenus] =
-    await Promise.all(
+  const {values, unavailable} = await loadEdition(
       [
         "guide",
         "local",
@@ -818,9 +823,9 @@ async function boot() {
         "intelligence",
         "history",
         "ratings", "civic", "municipalities", "websites", "local-research", "deals",
-      ].map(async (n) => {
+      ], async (n) => {
         const compressed = ["directory", "history", "civic", "municipalities"].includes(n);
-        const res = await fetch("./" + n + ".json" + (compressed ? ".gz" : ""));
+        const res = await fetch("./" + n + ".json" + (compressed ? ".gz" : ""), {signal:AbortSignal.timeout(15000)});
         if (!res.ok) throw Error("Failed to load " + n);
         if (!compressed) return res.json();
         const bytes = new Uint8Array(await res.arrayBuffer());
@@ -831,8 +836,10 @@ async function boot() {
             .stream()
             .pipeThrough(new DecompressionStream("gzip")),
         ).json();
-      }),
+      },
     );
+  const [guide, local, events, directory, intel, archive, ratingData, civic, municipalities, websites, research, dealMenus] = values;
+  unavailableSources = unavailable;
   agenda = events;
   imported = guide.imported;
   directoryDate = directory.imported;
