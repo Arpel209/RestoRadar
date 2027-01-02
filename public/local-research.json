@@ -398,7 +398,7 @@
       "id": "osm-node-1313004755",
       "googlePlaceId": "ChIJnXGgq3NGK4gR0Rja8zcI4Co",
       "expectedName": "Papa Giuseppe's",
-      "date": "2027-01-01",
+      "date": "2027-01-02",
       "source": "https://papagiuseppes.com/",
       "address": "26 Lakeshore Rd E, Mississauga, ON",
       "cuisine": "Italian",
@@ -406,7 +406,10 @@
       "menu": "https://papagiuseppes.com/menu/",
       "highlights": [
         "Stone-oven pizza",
-        "Fresh pasta"
+        "Fresh pasta",
+        "Lobster ravioli",
+        "Smoked duck carbonara",
+        "Orecchiette Rustica"
       ],
       "features": [
         "Terrace"

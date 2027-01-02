@@ -57,12 +57,15 @@ test("Papa Giuseppe weekly deal records preserve official schedules and exact li
  const data=JSON.parse(fs.readFileSync("public/deals.json","utf8"));
  const venue=data.venues.find(x=>x.id==="osm-node-1313004755");
  assert.equal(venue.name,"Papa Giuseppe's");
- assert.equal(venue.offers.length,5);
+ assert.equal(venue.offers.length,7);
  const offer=Object.fromEntries(venue.offers.map(x=>[x.id,x]));
  assert.equal(offer["mon-prosecco"].items[0].price,7);
  assert.deepEqual(offer["tue-wed-wine"].windows[0].days,[2,3]);
  assert.equal(offer["thu-date-night"].items[0].price,75);
  assert.equal(offer["thu-date-night"].items[0].unit,"for two");
  assert.equal(offer["sun-sangria"].items[0].discount,"$5 off");
+ assert.equal(offer["lunch-daily"].items[0].price,16);
+ assert.equal(offer["lunch-two"].items[0].price,41);
+ assert.deepEqual(offer["lunch-two"].windows[0],{days:[0,1,2,3,4,5,6],start:"11:00",end:"15:00"});
  assert(venue.offers.every(x=>x.source==="https://papagiuseppes.com/menu/"&&x.evidence==="official"));
 });

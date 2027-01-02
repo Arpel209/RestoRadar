@@ -5518,6 +5518,71 @@
               "unit": "pitcher"
             }
           ]
+        },
+        {
+          "type": "lunch",
+          "source": "https://papagiuseppes.com/menu/",
+          "checked": "2027-01-02",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "start": "11:00",
+              "end": "15:00"
+            }
+          ],
+          "id": "lunch-daily",
+          "title": "Pizza or pasta of the day",
+          "items": [
+            {
+              "name": "Pizza or pasta of the day",
+              "kind": "food",
+              "price": 16,
+              "currency": "CAD"
+            }
+          ],
+          "note": "Rotating selection; ask the restaurant for details."
+        },
+        {
+          "type": "lunch",
+          "source": "https://papagiuseppes.com/menu/",
+          "checked": "2027-01-02",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "start": "11:00",
+              "end": "15:00"
+            }
+          ],
+          "id": "lunch-two",
+          "title": "Lunch for two",
+          "items": [
+            {
+              "name": "Shared salad, main and dessert or cappuccinos",
+              "kind": "food",
+              "price": 41,
+              "currency": "CAD",
+              "unit": "for two"
+            }
+          ],
+          "note": "Choose from the listed salad, pizza or pasta, and dessert or two cappuccinos."
         }
       ]
     }
