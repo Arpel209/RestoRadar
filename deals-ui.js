@@ -1,4 +1,4 @@
-import {filterDeals, itemLabel, windowLabel, torontoClock, DAY_NAMES, DEAL_KINDS} from "./deals.js";
+import {filterDeals, itemLabel, windowLabel, torontoClock, DAY_NAMES, DEAL_KINDS, dealComparisons} from "./deals.js";
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const money = x=>x==null?"Check menu":"$"+x.toLocaleString("en-CA",{maximumFractionDigits:2,minimumFractionDigits:x%1?2:0});
 const labels={food:"Food",beer:"Beer",wine:"Wine",cocktail:"Cocktails",spirits:"Spirits",nonalcoholic:"Zero-proof",other:"Other"};
@@ -24,6 +24,7 @@ export function renderDeals(container,{data,rows,origin,radius,filter,legacy=[]}
  const f={...filter,day:filter.day===""?undefined:Number(filter.day),radius};
  const results=filterDeals(data,rows,origin,f);
  const counts=results.reduce((acc,v)=>({offers:acc.offers+v.offers.length,items:acc.items+v.offers.reduce((n,o)=>n+o.items.length,0)}),{offers:0,items:0});
+ const comparisons=dealComparisons(results,Math.min(radius,10));
  const countText=`${results.length} venues · ${counts.offers} offers · ${counts.items} menu entries`;
  container.innerHTML=`<section class="deal-hero"><div><p class="deal-kicker">Source-checked specials</p><h2>Find the right deal for your day.</h2><p>Browse food and drink prices, weekly offers and published happy hour schedules. All prices CAD. Confirm availability and holiday hours with the venue.</p></div><div class="deal-totals"><b>${results.length}</b><small>matching venues</small></div></section>
  <div class="deal-controls">
@@ -38,6 +39,7 @@ export function renderDeals(container,{data,rows,origin,radius,filter,legacy=[]}
  <label class="deal-toggle"><input type="checkbox" data-deal-filter="officialOnly" ${filter.officialOnly?"checked":""}> Only venue-published menus</label>
  <label class="deal-toggle"><input type="checkbox" data-deal-filter="archive" ${filter.archive?"checked":""}> Include stale research (&gt;90 days)</label>
  </div><p class="deal-scope">${esc(countText)} · Within ${radius} km of ${esc(origin.name)}. ${filter.time?"Schedule match only; not live opening status. ":""}Discounts without a final price are not included in price filters.</p>
+ ${comparisons.length?`<section class="deal-compare"><h2>Local price leaders</h2><p>Within ${Math.min(radius,10)} km · exact listed prices, one entry per venue in each category. Portion sizes vary; no assumed savings.</p><div class="deal-compare-grid">${comparisons.map(c=>`<div><h3>${esc(labels[c.kind])}</h3>${c.entries.map(e=>`<div class="deal-compare-row"><div><strong>${esc(e.item.name)}</strong><small>${esc(e.venue.name)} · ${e.venue.km.toFixed(1)} km ${e.item.unit? "· "+esc(e.item.unit):""}</small><small>${href(e.offer.source,"Menu")}</small></div><b>${esc(money(e.item.price))}</b></div>`).join("")}</div>`).join("")}</div></section>`:""}
  <div class="deal-grid">${results.map(renderVenue).join("")||`<section class="deal-empty"><h2>No matching researched offers</h2><p>Try a different day, time, category or radius. New offers are added as venues are checked.</p></section>`}</div>
  ${legacy.length?`<details class="deal-archive"><summary>Historical archive · ${legacy.length} old leads (not current)</summary><p>These records are not comparable to the current venue menus.</p>${legacy.map(d=>`<p>${esc(d[0])} · ${esc(d[3])} · ${href(d[7],"Archive source")}</p>`).join("")}</details>`:""}`;
  container.querySelectorAll("[data-deal-filter]").forEach(el=>{

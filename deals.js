@@ -109,3 +109,10 @@ export function filterDeals(data, rows, origin, filter={}, now = new Date()) {
   }
   return result.sort((a,b)=>filter.sort==="price"?(a.minPrice??Infinity)-(b.minPrice??Infinity)||a.km-b.km:a.km-b.km||a.name.localeCompare(b.name));
 }
+
+// Compare actual listed prices only; never infer savings or meal size.
+export function dealComparisons(venues, nearKm=10) {
+ const candidates=venues.filter(v=>v.km<=nearKm);
+ const best=(kind)=>candidates.flatMap(v=>v.offers.filter(o=>o.state==="recent"&&o.evidence==="official").flatMap(o=>o.items.filter(x=>x.kind===kind&&x.price!=null&&!x.qualifier).map(item=>({venue:v,offer:o,item})))).sort((a,b)=>a.item.price-b.item.price||a.venue.km-b.venue.km);
+ return ["food","nonalcoholic","beer","wine","cocktail"].map(kind=>({kind,entries:best(kind).filter((v,index,all)=>all.findIndex(x=>x.venue.id===v.venue.id)===index).slice(0,3)})).filter(x=>x.entries.length);
+}

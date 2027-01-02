@@ -3,6 +3,8 @@ import "@fontsource-variable/newsreader/wght-italic.css";
 import "@fontsource-variable/dm-sans";
 import "./style.css";
 import "./deals-style.css";
+import "./themes.css";
+import { initThemes } from "./themes.js";
 import {
   createElement,
   Bookmark,
@@ -50,6 +52,7 @@ const link = (url, label) =>
 
 const dialog = $("dialog");
 const content = $("#content");
+initThemes($("#theme-choice"));
 const pages = [
   "Briefing",
   "Discover",

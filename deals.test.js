@@ -1,7 +1,7 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import {validWindow,validItem,validOffer,offerState,matchesWindow,filterDeals,windowLabel,torontoClock,itemLabel} from "./deals.js";
+import {validWindow,validItem,validOffer,offerState,matchesWindow,filterDeals,windowLabel,torontoClock,itemLabel,dealComparisons} from "./deals.js";
 const source="https://example.com/menu";
 const daily=[0,1,2,3,4,5,6], weekdays=[1,2,3,4,5];
 const offer={id:"happy",title:"Happy hour",type:"happy-hour",source,checked:"2027-01-01",evidence:"official",windows:[{days:weekdays,start:"14:00",end:"17:00"}],items:[{name:"Sliders",kind:"food",price:5,currency:"CAD"},{name:"Wine",kind:"wine",discount:"Half price"}]};
@@ -44,4 +44,11 @@ test("Tavily-reviewed branch offers enforce location-specific schedules",()=>{
  const keg=data.venues.find(x=>x.id==="osm-way-184016078").offers[0];
  assert(keg.items.every(x=>x.price==null));
  assert(!keg.windows.some(w=>matchesWindow(w,6,"16:30")));
+});
+
+test("local prices exclude stale, discounts, from prices and distant offers",()=>{
+ const item=(n,p,qualifier)=>({name:n,kind:"food",price:p,currency:"CAD",qualifier});
+ const make=(id,km,state,items)=>({id,km,offers:[{...offer,state,items}]});
+ const r=dealComparisons([make("one",2,"recent",[item("A",8),item("B",9),item("from",2,"from")]),make("two",1,"recent",[item("C",7)]),make("far",12,"recent",[item("F",1)]),make("stale",1,"stale",[item("S",1)])]);
+ assert.deepEqual(r[0].entries.map(e=>e.item.name),["C","A"]);
 });

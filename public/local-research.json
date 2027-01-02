@@ -3352,6 +3352,54 @@
         "Chicken parmigiana",
         "Unlimited soup, salad and garlic bread"
       ]
+    },
+    {
+      "id": "osm-node-12993264247",
+      "expectedName": "Trithis Restaurant",
+      "date": "2027-01-02",
+      "source": "https://trithis.ca/",
+      "address": "1177 Central Parkway West, Unit 5, Mississauga",
+      "cuisine": "Cantonese",
+      "site": "https://trithis.ca/",
+      "referenceType": "website",
+      "reportedGoogle": {
+        "rating": 4.2,
+        "count": 724,
+        "qualifier": "exact",
+        "source": "https://trithis.ca/"
+      }
+    },
+    {
+      "id": "osm-node-872289288",
+      "expectedName": "Sunlight Grill",
+      "date": "2027-01-02",
+      "source": "https://sunlightgrill.ca/",
+      "address": "2308 Royal Windsor Drive, Oakville",
+      "cuisine": "Breakfast and lunch",
+      "site": "https://sunlightgrill.ca/",
+      "referenceType": "website",
+      "reportedGoogle": {
+        "rating": 4.5,
+        "count": 703,
+        "qualifier": "at least",
+        "source": "https://sunlightgrill.ca/"
+      }
+    },
+    {
+      "id": "osm-node-8975602026",
+      "expectedName": "The Oakville Pump and Patio",
+      "date": "2027-01-02",
+      "source": "https://theoakvillepump.com/about/",
+      "address": "1011 Upper Middle Rd E, Oakville",
+      "cuisine": "Pub",
+      "site": "https://theoakvillepump.com/about/",
+      "referenceType": "website",
+      "reportedGoogle": {
+        "rating": 4.4,
+        "count": 1224,
+        "qualifier": "exact",
+        "source": "https://theoakvillepump.com/about/"
+      }
     }
   ]
 }
