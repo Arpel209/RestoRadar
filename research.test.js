@@ -61,3 +61,15 @@ test("confirmed Hexagon closure is removed from live and Michelin listings and f
   const closures=JSON.parse(readFileSync("closures.json","utf8"));
   assert(closures.includes("Hexagon"));
 });
+
+test("Capra's Kitchen profile includes official menu highlights and branch hours",()=>{
+  const directory=JSON.parse(gunzipSync(readFileSync("public/directory.json.gz")));
+  const source=directory.rows.find(x=>x.id==="osm-node-2140248503");
+  const research=JSON.parse(readFileSync("public/local-research.json","utf8"));
+  const [row]=applyResearch([source],research,"2027-01-02");
+  assert.equal(row.name,"Capra's Kitchen");
+  assert.equal(row.manualEvidence.address,"1834 Lakeshore Rd W, Mississauga, ON L5J 1J7");
+  assert.deepEqual(row.menuHighlights.slice(0,3),["Tagliatelle al Ragù","Spaghetti & Gamberetti","Tortelli"]);
+  assert.match(row.manualEvidence.hours,/Tuesday–Wednesday 5–10 PM/);
+  assert.match(row.manualEvidence.hours,/Thursday–Friday 11:30 AM–3 PM and 5–10 PM/);
+});
