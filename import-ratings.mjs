@@ -4,6 +4,7 @@
 import { readFile, writeFile, rename } from "node:fs/promises";
 import { gunzipSync } from "node:zlib";
 import { validRating, WEIGHTS } from "./ratings.js";
+import { sanitizeMaps } from "./maps-evidence.js";
 const readJSON = async (p) => JSON.parse(await readFile(p, "utf8"));
 const path = process.argv[2],
   feed = process.env.RESTORADAR_RATINGS_FEED;
@@ -69,6 +70,7 @@ for (const r of input.records) {
     dimensions,
     upstream,
   } = r;
+  const maps = sanitizeMaps(r.maps, date);
   records.set([id, provider, date].join("|"), {
     id,
     provider,
@@ -80,6 +82,7 @@ for (const r of input.records) {
     reliability,
     ...(dimensions ? { dimensions } : {}),
     ...(upstream ? { upstream } : {}),
+    ...(maps ? { maps } : {}),
   });
 }
 const output = [...records.values()].sort(
