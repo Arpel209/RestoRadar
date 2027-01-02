@@ -11,6 +11,7 @@ import {
 } from "./intel.js";
 import { civicCoverage, recentLicenceLeads } from "./civic.js";
 import { clean } from "./engine.js";
+import { filterDeals, itemLabel, windowLabel, torontoClock } from "./deals.js";
 import { groups, classifyRankings } from "./rankings.js";
 import { googleReviewUrl, LABELS } from "./ratings.js";
 const esc = (s) =>
@@ -79,7 +80,7 @@ export function renderIntel(page, el, state) {
     radius,
     seen,
     toggleSeen,
-    deals, civicData, municipalData, websiteData,
+    deals, dealData, origin, civicData, municipalData, websiteData,
   } = state;
   const scoped = rows.filter((r) => r.km <= radius);
   const ids = new Set(scoped.flatMap(r=>[r.id,...(r.aliases||[])]));
@@ -101,6 +102,10 @@ export function renderIntel(page, el, state) {
       x.expires >= todayToronto() &&
       (!x.starts || x.starts <= todayToronto()),
   );
+  const dealClock=torontoClock();
+  const verifiedDeals=origin?filterDeals(dealData,rows,origin,{radius,officialOnly:true}):[];
+  const todaysDeals=origin?filterDeals(dealData,rows,origin,{radius,officialOnly:true,day:dealClock.day}):[];
+  const dealBrief=({name,address,km,offers})=>`<div class="intel-row"><div><strong>${esc(name)}</strong><p>${esc(offers[0].title)} · ${esc(offers[0].windows.map(windowLabel).join(" / "))}</p><p>${esc(offers[0].items.slice(0,3).map(x=>x.name+" "+itemLabel(x)).join(" · "))}</p><p>${km.toFixed(1)} km · ${link(offers[0].source,"Menu")}</p></div></div>`;
   const datedOpen = facts.filter((x) => x.kind === "opening");
   const declines = scoped.filter(
     (r) => r.evidence?.trend === "Declining" || r.evidence?.conflict,
@@ -118,7 +123,7 @@ export function renderIntel(page, el, state) {
   if (page === "Briefing") {
     const top = powerRank(scoped, "Best value").slice(0, 3);
     const rare = powerRank(scoped, "Rare discoveries").slice(0, 3);
-    el.innerHTML = `<div class="intel-edition">PORT CREDIT & GTA · ${date(todayToronto())}<span>Guide: ${date(imported)} · Directory: ${date(directoryDate)} · Civic import: ${date(civicData?.imported)}</span></div>
+    el.innerHTML = `<div class="intel-edition">${esc(origin?.name||"GTA")} · ${date(todayToronto())}<span>Guide: ${date(imported)} · Directory: ${date(directoryDate)} · Civic import: ${date(civicData?.imported)}</span></div>
       <div class="intel-kpis">${[
         [scoped.length, "Mapped listings"],
         [cov.customerRated, "Customer-rated"],
@@ -128,7 +133,7 @@ export function renderIntel(page, el, state) {
         [cc.websites,"Known websites"],
         [scoped.filter(r=>r.websiteEvidence?.menu).length,"Documented menus"],
         [dishes.length, "Documented dishes"],
-        [active.length, "Dated offer leads"],
+        [verifiedDeals.length, "Deal venues"],
         [licenceLeads.length, "Recent licence leads"],
       ]
         .map(
@@ -141,7 +146,7 @@ export function renderIntel(page, el, state) {
       ${section("Rising stars", list(rising, "No corroborated positive trends yet.", (r) => r.evidence.trend) + btn("Signals", "View signals"))}
       ${section("Hidden gems", list(gems, "No candidates meet the independent evidence threshold yet.") + btn("Signals", "View signals"))}
       ${section("Upcoming", events.slice(0, 4).map(eventLine).join("") || empty("No dated events."))}
-      ${section("Deals & openings", active.slice(0, 3).map(record).join("") + datedOpen.slice(0, 3).map(record).join("") + (active.length + datedOpen.length === 0 ? empty("No current verified leads. Historical deal archive available.") : "") + btn("Deal Radar", "Deal archive") + btn("Signals", "Opening watch"))}</div>
+      ${section("Today’s deals", todaysDeals.slice(0,3).map(dealBrief).join("") + (todaysDeals.length===0?empty("No venue-published offers for today in the selected radius."):"") + btn("Deal Radar","Find more deals"), "Published schedules, not live availability")}</div>
       <p class="intel-foot">${note}</p>`;
   } else if (page === "Dish Atlas") {
     el.innerHTML = `<div class="intel-edition">${dishes.length} DOCUMENTED DISHES<span>Availability and prices need confirmation</span></div><div class="intel-controls"><input id="dish-query" type="search" placeholder="Search dishes, cuisines, restaurants…" aria-label="Search dishes"><button id="dish-untried">Untried only</button></div><div id="dish-results" class="intel-grid"></div>`;

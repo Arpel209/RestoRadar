@@ -1,0 +1,32 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import {validWindow,validItem,validOffer,offerState,matchesWindow,filterDeals,windowLabel,torontoClock,itemLabel} from "./deals.js";
+const source="https://example.com/menu";
+const daily=[0,1,2,3,4,5,6], weekdays=[1,2,3,4,5];
+const offer={id:"happy",title:"Happy hour",type:"happy-hour",source,checked:"2027-01-01",evidence:"official",windows:[{days:weekdays,start:"14:00",end:"17:00"}],items:[{name:"Sliders",kind:"food",price:5,currency:"CAD"},{name:"Wine",kind:"wine",discount:"Half price"}]};
+test("schedule follows Toronto time and excludes endpoint",()=>{
+ const w=offer.windows[0]; assert(matchesWindow(w,5,"14:00"));assert(!matchesWindow(w,5,"17:00"));assert(!matchesWindow(w,6,"14:00"));assert(!matchesWindow(w,0));assert.equal(windowLabel(w),"Mon–Fri · 2 PM–5 PM");
+ assert.deepEqual(torontoClock(new Date("2027-01-02T02:30:00Z")),{date:"2027-01-01",day:5,time:"21:30"});
+});
+test("explicit midnight crossover uses previous service day; unknown closing is not invented",()=>{
+ const w={days:[5],start:"21:00",end:"02:00"};assert(matchesWindow(w,6,"01:30"));assert(!matchesWindow(w,6,"02:00"));assert(!matchesWindow(w,5,"01:30"));
+ assert(!matchesWindow({days:[5],start:"21:00",end:"close"},6,"01:00"));
+});
+test("validates price/discount, source, date, stale and seasonal records",()=>{
+ assert(validOffer(offer,"2027-01-01"));assert.equal(offerState(offer,"2027-04-02"),"stale");
+ assert.equal(offerState({...offer,expires:"2027-01-02"},"2027-01-03"),"expired");assert.equal(offerState({...offer,starts:"2027-01-02"},"2027-01-01"),"future");
+ assert(!validItem({name:"Beer",kind:"beer",price:5,currency:"USD"}));assert(!validWindow({days:[8],start:"15:00",end:"16:00"}));
+ assert.equal(itemLabel({price:5.5,qualifier:"from"}),"From $5.50");
+});
+test("filters distance, day, category and exact listed price; omits closed identities",()=>{
+ const venues=[{id:"a",name:"Pub",address:"123 Street",restaurantId:"one",offers:[offer]},{id:"b",name:"Missing",address:"456 Street",restaurantId:"closed",offers:[offer]}];
+ const rows=[{id:"one",lat:43.53,lng:-79.61}],origin={lat:43.53,lng:-79.61},now=new Date("2027-01-01T15:00:00Z");
+ assert.equal(filterDeals({venues},rows,origin,{day:5,time:"15:00",kind:"food",budget:5},now).length,1);
+ assert.equal(filterDeals({venues},rows,origin,{kind:"wine",budget:5},now).length,0);
+ assert.equal(filterDeals({venues},rows,origin,{day:6},now).length,0);
+});
+test("every bundled deal has valid evidence, unique IDs and branch data",()=>{
+ const data=JSON.parse(fs.readFileSync("public/deals.json","utf8")), ids=new Set();
+ for(const venue of data.venues){assert(venue.id&&venue.name&&venue.address);assert(venue.restaurantId||Number.isFinite(venue.lat)&&Number.isFinite(venue.lng));assert(!ids.has(venue.id));ids.add(venue.id);const offerIds=new Set();for(const o of venue.offers){assert(validOffer(o,"2027-01-01"),venue.name+" "+o.title);assert(!offerIds.has(o.id));offerIds.add(o.id);}}
+});
