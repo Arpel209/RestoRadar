@@ -31,6 +31,8 @@ try {
     await p.selectOption("#theme-choice","terracotta");
     assert.equal(await p.locator("html").getAttribute("data-theme"),"terracotta");
     assert(await p.getByRole("heading",{name:"Popular nearby"}).isVisible());
+    const gemPanel=p.locator(".intel-panel").filter({has:p.getByRole("heading",{name:"Hidden gems",exact:true})});
+    assert.equal(await gemPanel.locator(".intel-row").count(),10);
     await p.screenshot({path:"/tmp/resto-briefing-"+width+".png"});
     await p.click("[data-page=Discover]");
     await p.waitForSelector("article");
