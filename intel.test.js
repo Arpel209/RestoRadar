@@ -80,3 +80,11 @@ test("party orders only use recent three-course menu evidence", async () => {
   assert.equal(optimalOrders(menu, 50, 2, "2026-03-01").length, 0);
   assert.equal(optimalOrders(menu, 60, 2, "2026-07-01").length, 0);
 });
+
+test("documented nearby branches remain distinct even below the geometric duplicate threshold",()=>{
+  const a={id:"x",name:"Coffee Chain",lat:43.5,lng:-79.6,url:"https://example.com/x"};
+  const b={...a,id:"y",lng:-79.6005,url:"https://example.com/y"};
+  const evidence={records:[{id:"x",expectedName:a.name,address:"Library, 10 University Dr",source:a.url,date:"2027-01-01"},{id:"y",expectedName:b.name,address:"Main Hall, 10 University Dr",source:b.url,date:"2027-01-01"}]};
+  assert.equal(mergeDirectory([], [a,b]).length,1);
+  assert.equal(mergeDirectory([], [a,b],evidence,"2027-01-01").length,2);
+});

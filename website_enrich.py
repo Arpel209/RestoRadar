@@ -124,7 +124,20 @@ def run(limit=90,budget=120):
             olat, olng=map(math.radians,(43.53528,-79.61861))
             return 6371*2*math.asin(min(1,math.sqrt(math.sin((lat-olat)/2)**2+math.cos(olat)*math.cos(lat)*math.sin((lng-olng)/2)**2)))
         except (KeyError,TypeError,ValueError):return float("inf")
-    nearby=sorted([r for r in directory+civic if r.get("site")],key=distance)
+    # Apply exact manually sourced branch corrections before the rolling lookup.
+    research_path=P/"local-research.json"
+    research=json.loads(research_path.read_text()).get("records",[]) if research_path.exists() else []
+    manual={x["id"]:x for x in research if x.get("id") and x.get("date","")<=dt.date.today().isoformat()}
+    def update_branch(row):
+        e=manual.get(row["id"])
+        if not e or norm(e.get("expectedName"))!=norm(row.get("name")):return row
+        if e.get("status") in ("closed","exclude","verify"):return None
+        result=dict(row)
+        for field in ("name","address","site","cuisine"):
+            if e.get(field):result[field]=e[field]
+        return result
+    candidates=(update_branch(r) for r in directory+civic)
+    nearby=sorted([r for r in candidates if r and r.get("site")],key=distance)
     # Interleave a guide candidate with two nearby candidates so neither queue starves.
     rows=[]
     for i in range(max(len(guide),(len(nearby)+1)//2)):

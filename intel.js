@@ -7,9 +7,20 @@ const safeUrl = (url) => /^https:\/\//.test(url || "");
 const validDate = (date) =>
   /^\d{4}-\d{2}-\d{2}$/.test(date || "") && Number.isFinite(Date.parse(date));
 
-export function mergeDirectory(rows, directory) {
+export function mergeDirectory(rows, directory, research = null, now = todayToronto()) {
   const byName = new Map();
   const key = (name) => clean(name).replace(/[^a-z0-9]/g, "");
+  const evidence=new Map((research?.records||[]).filter(r=>r?.id&&r.expectedName&&safeUrl(r.source)&&validDate(r.date)&&r.date<=now).map(r=>[r.id,r]));
+  const lookup=r=>[r.id,...(r.aliases||[])].map(id=>evidence.get(id)).find(e=>e&&key(e.expectedName)===key(r.name));
+  const branchCompatible=(a,b)=>{
+    const x=lookup(a),y=lookup(b);
+    if(!x||!y)return true;
+    // Two researched branches can be within 250 m (campuses, stations, malls).
+    // Different documented identities must not share one canonical review pool.
+    if(x.googlePlaceId&&y.googlePlaceId&&x.googlePlaceId!==y.googlePlaceId)return false;
+    if(x.address&&y.address&&key(x.address)!==key(y.address))return false;
+    return true;
+  };
   const result = rows.map((r) => ({ ...r, aliases: [...(r.aliases || [])] }));
   for (const row of result) {
     const name = key(row.name);
@@ -26,7 +37,7 @@ export function mergeDirectory(rows, directory) {
       continue;
     const name = key(row.name);
     const match = (byName.get(name) || []).find(
-      (x) => distanceKm(x.lat, x.lng, row.lat, row.lng) < 0.25,
+      (x) => distanceKm(x.lat, x.lng, row.lat, row.lng) < 0.25 && branchCompatible(x,row),
     );
     if (match) {
       if (row.id !== match.id && !match.aliases?.includes(row.id)) {

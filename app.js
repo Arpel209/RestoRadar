@@ -846,7 +846,7 @@ async function boot() {
   ratingRecords = Array.isArray(ratingData.records) ? ratingData.records : [];
   historyData = archive;
   civicData=civic; municipalData=municipalities;websiteData=websites;manualResearch=research;
-  rawRows = mergeCivic(mergeDirectory([...guide.rows, ...local], applyMunicipalities(directory.rows,municipalities.cities)),civic.rows);
+  rawRows = mergeCivic(mergeDirectory([...guide.rows, ...local], applyMunicipalities(directory.rows,municipalities.cities),manualResearch),civic.rows);
   reindex();
   render();
   if (activeProfileId) {
