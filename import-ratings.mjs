@@ -1,10 +1,10 @@
-// Import data only where the provider grants redistribution and derived ranking rights.
+// Automated feeds require authorization; local manual factual snapshots retain explicit provenance.
 // CLI: node import-ratings.mjs path/to/authorized.json
 // CI: RESTORADAR_RATINGS_FEED=https://authorized.example/ratings.json node import-ratings.mjs
 import { readFile, writeFile, rename } from "node:fs/promises";
 import { gunzipSync } from "node:zlib";
 import { evidenceUrl } from "./evidence.js";
-import { validRating, WEIGHTS } from "./ratings.js";
+import { validRating, OPTIONAL_DIMENSIONS } from "./ratings.js";
 import { sanitizeMaps } from "./maps-evidence.js";
 const readJSON = async (p) => JSON.parse(await readFile(p, "utf8"));
 const path = process.argv[2],
@@ -56,19 +56,18 @@ const ids = new Set(
 );
 const old = await readJSON(target);
 const records = new Map(
-  old.records.map((x) => [JSON.stringify([x.id, x.provider, x.date]), x]),
+  old.records.map((x) => [JSON.stringify([x.id, x.provider, x.upstream || "", x.date]), x]),
 );
 const batch = new Map();
 for (const r of input.records) {
   // Explicit rights confirmation is a human/provider assertion, not proof of license.
-  if (!validRating(r) || !ids.has(r.id))
+  if (!validRating(r) || !ids.has(r.id) || (r.sourceType === "public snapshot" && !path))
     throw Error("Invalid or unmatched rating record: " + String(r.id));
   if (
     r.dimensions != null &&
     (typeof r.dimensions !== "object" || Array.isArray(r.dimensions) || Object.entries(r.dimensions).some(
       ([k, v]) =>
-        !Object.hasOwn(WEIGHTS, k) ||
-        k === "customer" ||
+        !OPTIONAL_DIMENSIONS.includes(k) ||
         !Number.isFinite(v) ||
         v < 0 ||
         v > 100,
@@ -87,9 +86,11 @@ for (const r of input.records) {
     reliability,
     dimensions,
     upstream,
+    sourceType,
+    note,
   } = r;
   const maps = sanitizeMaps(r.maps, date);
-  const key = JSON.stringify([id, provider, date]);
+  const key = JSON.stringify([id, provider, upstream || "", date]);
   const record = {
     id,
     provider,
@@ -101,11 +102,12 @@ for (const r of input.records) {
     reliability,
     ...(dimensions ? { dimensions } : {}),
     ...(upstream ? { upstream } : {}),
+    ...(sourceType === "public snapshot" && path ? { sourceType, ...(typeof note === "string" ? {note:note.slice(0,300)} : {}) } : {}),
     ...(maps ? { maps } : {}),
   };
   // Duplicate delivery is idempotent; contradictory records in one batch are rejected.
   if (batch.has(key) && JSON.stringify(batch.get(key)) !== JSON.stringify(record))
-    throw Error("Conflicting rating observations for one provider/date: " + id);
+    throw Error("Conflicting rating observations for one provider/upstream/date: " + id);
   batch.set(key, record);
   records.set(key, record);
 }
@@ -122,5 +124,5 @@ if (serialized !== await readFile(target, "utf8")) {
   await rename(temp, target);
 }
 console.log(
-  "Validated " + input.records.length + " authorized rating records.",
+  "Validated " + input.records.length + " source-linked rating observations.",
 );

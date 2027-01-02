@@ -25,7 +25,6 @@ export const groups = [
     description: "Broad rankings and high-value discoveries",
     lists: [
       ["Best overall", any, "score"],
-      ["Customer favourites", any, "customerScore"],
       ["Best value", any, "value"],
       ["Signature dishes", (r) => !!r.dish || r.specialty != null, "specialty"],
       [
@@ -244,7 +243,7 @@ export function classifyRankings(rows, category) {
     .filter((r) => numeric(r, def.metric))
     .sort(compare(def.metric));
   const rankedIds = new Set(ranked.map((r) => r.id));
-  // If overall evidence isn't complete, explicitly separate recent customer-only rankings.
+  // Legacy customer-only rows, if present, remain separate from Radar-ranked rows.
   const customers =
     def.metric === "score"
       ? matched
