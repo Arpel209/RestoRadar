@@ -396,6 +396,7 @@
     },
     {
       "id": "osm-node-1313004755",
+      "googlePlaceId": "ChIJnXGgq3NGK4gR0Rja8zcI4Co",
       "expectedName": "Papa Giuseppe's",
       "date": "2027-01-01",
       "source": "https://papagiuseppes.com/",
@@ -455,6 +456,7 @@
     },
     {
       "id": "osm-node-6388354548",
+      "googlePlaceId": "ChIJwbpc_XJGK4gRsTh5eRfOKaU",
       "expectedName": "Posta Italbar Cucina",
       "date": "2027-01-01",
       "source": "https://www.postaportcredit.com/",
@@ -475,6 +477,7 @@
     },
     {
       "id": "osm-node-900293867",
+      "googlePlaceId": "ChIJ79Tz-XJGK4gRWph97uX9EKM",
       "expectedName": "Pump House Grille Co.",
       "date": "2027-01-01",
       "source": "https://pumphousegrilleco.com/",
@@ -504,6 +507,7 @@
     },
     {
       "id": "osm-way-116296003",
+      "googlePlaceId": "ChIJmZ2TGHNGK4gR_DYU0qM82l4",
       "expectedName": "Snug Harbour",
       "date": "2027-01-01",
       "source": "https://www.snugharbourrestaurant.com/menus/",
@@ -684,6 +688,7 @@
     },
     {
       "id": "osm-node-1853707407",
+      "googlePlaceId": "ChIJQRbH6nJGK4gRUxmg2mySkTo",
       "expectedName": "Crooked Cue",
       "date": "2027-01-01",
       "source": "https://streetsoftoronto.com/streats/the-crooked-cue-port-credit-mississauga/",

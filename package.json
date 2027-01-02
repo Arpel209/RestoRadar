@@ -21,6 +21,7 @@
     "smoke": "node smoke.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "ratings:import": "node import-ratings.mjs"
+    "ratings:import": "node import-ratings.mjs",
+    "ratings:firecrawl": "node firecrawl-maps.mjs"
   }
 }

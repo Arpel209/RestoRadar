@@ -25,6 +25,7 @@ import { renderDeals, dealFilters } from "./deals-ui.js";
 import { addSignals } from "./signals";
 import { mergeDirectory, verifiedRecords, todayToronto } from "./intel.js";
 import { scoreRatings, googleReviewUrl, WEIGHTS, LABELS } from "./ratings.js";
+import { sanitizeMaps } from "./maps-evidence.js";
 import { applyResearch, LORNE_PARK_ORIGIN } from "./research.js";
 import { mergeCivic, applyMunicipalities } from "./civic.js";
 import { renderIntel } from "./intelligence-ui.js";
@@ -382,6 +383,19 @@ function manualPanel(r) {
   ${claim?`<p><b>${claim.rating.toFixed(1)}/5 · ${claim.count==null?"review count unavailable":claim.count.toLocaleString()+(claim.qualifier==="at least"?"+":"")+" reviews"}</b> (restaurant-published Google claim; not live or used for rankings). ${link(claim.source,"Source")}</p>`:""}
   </div>`;
 }
+function mapsPanel(r) {
+  const source=r.ratingSources.find(x=>x.provider==="Firecrawl Maps"&&x.maps);
+  const m=source&&sanitizeMaps(source.maps,source.date);
+  if(!m)return "";
+  const today=todayToronto();
+  const hours=m.hours.filter(h=>h.date>=today);
+  return `<div class="rating-panel"><h3>Maps evidence</h3><p>Observed ${esc(source.date)} · ${esc(m.status?.replaceAll("_"," ")||"Status unavailable")}</p>
+    ${m.address?`<p>${esc(m.address)}</p>`:""}${m.categories.length?`<p>${esc(m.categories.join(" · "))}</p>`:""}
+    ${hours.length?`<details><summary>Dated opening hours</summary>${hours.map(h=>`<p>${esc(h.date)} · ${esc(h.hours.join(", "))}</p>`).join("")}</details>`:""}
+    ${m.sample?`<p>Recent sample: <b>${m.sample.average.toFixed(2)}/5</b> · ${m.sample.size} reviews · ${m.sample.withText} with text · ${esc(m.sampleDate)}</p>`:""}
+    ${m.trend?.length?`<details><summary>Recent review trend (sample of up to 60)</summary>${m.trend.map(t=>`<p>${esc(t.month)} · ${t.average_rating.toFixed(2)}/5 · ${t.review_count} reviews</p>`).join("")}</details>`:""}
+    <p>${link(source.url,"View current source and individual reviews")}</p></div>`;
+}
 function ratingPanel(r) {
   return `<div class="rating-panel"><h3>Rating evidence</h3><p><b>${esc(r.ratingStatus)}</b> · ${r.coverage}% overall evidence coverage · ${esc(r.confidence)}</p>
   ${r.adjustedRating != null ? `<p>Adjusted customer score ${r.customerScore}/100 · ${r.ratingCount.toLocaleString()} reviews (largest source sample)</p>` : "<p>No licensed customer-review aggregate currently available.</p>"}
@@ -395,7 +409,7 @@ function ratingPanel(r) {
   ${r.ratingSources.map((x) => `<p>${link(x.url, x.provider)} · ${x.rating.toFixed(1)}/5 · ${x.count.toLocaleString()} reviews · ${esc(x.date)}</p>`).join("")}
   ${link(googleReviewUrl(r), "Check current Google ratings & reviews")}
   <p><a href="${esc(googleViewerUrl(r))}">View live Google reviews inside RestoRadar</a></p>
-  </div>`;
+  </div>${mapsPanel(r)}`;
 }
 
 function card(r, i, forceCompact = false) {
@@ -564,7 +578,7 @@ function method() {
    )
    .join("")}</div>
  <h3>Customer satisfaction</h3><p>Licensed or first-party review aggregates are adjusted for review volume, source reliability and age. The score uses a 30-review prior at the local cuisine mean (at least 10 other supported venues), otherwise 4.0/5. Latest observation per publisher; each contribution is capped at 500 reviews and decays over 365 days. Review counts are not combined across overlapping sources.</p>
- <h3>Completeness & confidence</h3><p>Each dimension requires source-supported evidence. The six weights total 100%; the overall score appears only when all six dimensions are present. Otherwise we show the customer-only rating or a separately labelled editorial guide indicator. Conflicting sources are flagged; absence of ratings does not mean poor quality. Current Google ratings can be checked directly by following the review link. No Google ratings are stored or bulk scraped.</p>
+ <h3>Completeness & confidence</h3><p>Each dimension requires source-supported evidence. The six weights total 100%; the overall score appears only when all six dimensions are present. Otherwise we show the customer-only rating or a separately labelled editorial guide indicator. Conflicting sources are flagged; absence of ratings does not mean poor quality. Current Google ratings can be checked directly by following the review link. Maps-sourced rating observations are only imported from a feed with explicit publication and derived-ranking authorization. Review text and reviewer identities are never stored. Live source links remain available.</p>
  <h3>Other dimensions</h3><p>Value compares satisfaction against documented prices; specialty measures repeated praise for identifiable dishes; consistency requires comparable review evidence; discovery measures documented unusual dishes and ingredients; service reflects service and atmosphere. A cuisine tag, menu wording, or price tier alone is not a customer evaluation. Old guide selections are provisional editorial evidence only.</p>
  <h3>Sources</h3><div class="links">${link("https://open.toronto.ca/dataset/dinesafe/", "Toronto Public Health")}${link("https://open.toronto.ca/open-data-license/", "Toronto open-data terms")}${link("https://www.arcgis.com/home/item.html?id=073787e3977e4e2e9c68ff13093b6d9e","Mississauga business directory")}${link("https://mississauga.maps.arcgis.com/sharing/rest/content/items/961c790805c14d8da258ec91bf4117e3/data","Mississauga data terms")}${link("https://data.ontario.ca/dataset/municipal-boundaries","Ontario municipal boundaries")}${link("https://www.ontario.ca/page/open-government-licence-ontario","Ontario data licence")}${link("https://www.openstreetmap.org/copyright", "OpenStreetMap contributors · ODbL")}${link("https://github.com/AlbertFranquet/michelin-map", "Guide archive")}${link("https://github.com/abobabo91/michelin-map", "Date cross-check")}${link("https://github.com/petedilworth/happy-hour-toronto", "Deal archive")}${link("https://github.com/eltonaguiar/findtorontoevents_antigravity.ca/blob/HEAD/events.json", "Events & local venues")}</div><p>Featured is a curated order. Distances are straight-line from the selected origin (default Lorne Park neighbourhood). Images are AI illustrations of cuisines.</p></div>`,
     "Sources & scoring",

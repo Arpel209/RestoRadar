@@ -3,6 +3,23 @@ on:
   schedule:
     - cron: "27 10 * * 2"
   workflow_dispatch:
+    inputs:
+      firecrawl_maps:
+        description: "Refresh authorized Firecrawl Maps aggregates (uses credits)"
+        type: boolean
+        default: false
+      maps_query:
+        description: "Maps search query"
+        type: string
+        default: "restaurants in Port Credit Mississauga Ontario"
+      maps_pages:
+        description: "Maximum pages (1–10)"
+        type: string
+        default: "1"
+      maps_review_venues:
+        description: "Recent review samples (0–5 matched venues)"
+        type: string
+        default: "0"
 permissions:
   contents: write
 concurrency: refresh-guide
@@ -30,6 +47,15 @@ jobs:
         env:
           RESTORADAR_RATINGS_FEED: ${{ secrets.RESTORADAR_RATINGS_FEED }}
         run: npm run ratings:import
+      - name: Refresh authorized Firecrawl Maps on request
+        if: github.event_name == 'workflow_dispatch' && inputs.firecrawl_maps
+        env:
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+          FIRECRAWL_MAPS_RIGHTS: ${{ vars.FIRECRAWL_MAPS_RIGHTS }}
+          MAPS_QUERY: ${{ inputs.maps_query }}
+          MAPS_PAGES: ${{ inputs.maps_pages }}
+          MAPS_REVIEW_VENUES: ${{ inputs.maps_review_venues }}
+        run: npm run ratings:firecrawl -- --query "$MAPS_QUERY" "$MAPS_PAGES" "$MAPS_REVIEW_VENUES"
       - run: npm test && npm run build
       - name: Save validated data changes
         run: |
