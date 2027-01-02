@@ -4586,6 +4586,804 @@
           "note": "Bar, lounge or patio when applicable; location confirms weekday hours. Item prices were not independently verified."
         }
       ]
+    },
+    {
+      "id": "osm-node-2013944263",
+      "restaurantId": "osm-node-2013944263",
+      "name": "La Vita Port Credit",
+      "address": "100 Lakeshore Rd E, Mississauga",
+      "offers": [
+        {
+          "id": "lunch",
+          "title": "Brunch & lunch menu",
+          "type": "lunch",
+          "source": "https://lavitaportcredit.ca/menu/",
+          "checked": "2027-01-02",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                0,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "start": "12:00",
+              "end": "17:00"
+            }
+          ],
+          "items": [
+            {
+              "name": "Soup of the day",
+              "kind": "food",
+              "price": 10,
+              "currency": "CAD"
+            },
+            {
+              "name": "Traditional bruschetta",
+              "kind": "food",
+              "price": 13,
+              "currency": "CAD"
+            },
+            {
+              "name": "Greek salad",
+              "kind": "food",
+              "price": 16.95,
+              "currency": "CAD"
+            },
+            {
+              "name": "Chicken parmigiana",
+              "kind": "food",
+              "price": 17,
+              "currency": "CAD"
+            }
+          ],
+          "note": "Separate daytime menu; no regular-price comparison assumed."
+        }
+      ]
+    },
+    {
+      "id": "osm-node-2497952185",
+      "restaurantId": "osm-node-2497952185",
+      "name": "Harpers Landing",
+      "address": "481 Cornwall Road, Oakville",
+      "offers": [
+        {
+          "id": "happy",
+          "title": "Daily happy hour",
+          "type": "happy-hour",
+          "source": "https://www.thelandinggroup.ca/en/menu/harpers/happy-hour.html",
+          "checked": "2027-01-02",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "start": "15:00",
+              "end": "17:00"
+            },
+            {
+              "days": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "start": "21:00",
+              "end": "close"
+            }
+          ],
+          "items": [
+            {
+              "name": "Steak frites",
+              "kind": "food",
+              "price": 27,
+              "currency": "CAD"
+            },
+            {
+              "name": "Carbonara",
+              "kind": "food",
+              "price": 20,
+              "currency": "CAD"
+            },
+            {
+              "name": "Moroccan curried chicken",
+              "kind": "food",
+              "price": 20,
+              "currency": "CAD"
+            },
+            {
+              "name": "Beef tenderloin rigatoni",
+              "kind": "food",
+              "price": 25,
+              "currency": "CAD"
+            },
+            {
+              "name": "Landing burger",
+              "kind": "food",
+              "price": 15,
+              "currency": "CAD"
+            },
+            {
+              "name": "Naan chicken club",
+              "kind": "food",
+              "price": 15,
+              "currency": "CAD"
+            },
+            {
+              "name": "Fish tacos and fries (2 pieces)",
+              "kind": "food",
+              "price": 15,
+              "currency": "CAD"
+            },
+            {
+              "name": "Tuna poke bowl",
+              "kind": "food",
+              "price": 20,
+              "currency": "CAD"
+            },
+            {
+              "name": "Brie and prosciutto pizza",
+              "kind": "food",
+              "price": 15,
+              "currency": "CAD"
+            },
+            {
+              "name": "Margherita pizza",
+              "kind": "food",
+              "price": 15,
+              "currency": "CAD"
+            },
+            {
+              "name": "Pepperoni pizza",
+              "kind": "food",
+              "price": 15,
+              "currency": "CAD"
+            },
+            {
+              "name": "Personal nachos",
+              "kind": "food",
+              "price": 12,
+              "currency": "CAD"
+            },
+            {
+              "name": "Korean cauliflower",
+              "kind": "food",
+              "price": 12,
+              "currency": "CAD"
+            },
+            {
+              "name": "Wagyu beef gyoza (7 pieces)",
+              "kind": "food",
+              "price": 12,
+              "currency": "CAD"
+            },
+            {
+              "name": "Wings (6 pieces)",
+              "kind": "food",
+              "price": 12,
+              "currency": "CAD"
+            },
+            {
+              "name": "Lemon herb parmesan fries",
+              "kind": "food",
+              "price": 6,
+              "currency": "CAD"
+            },
+            {
+              "name": "Sweet potato fries",
+              "kind": "food",
+              "price": 6,
+              "currency": "CAD"
+            },
+            {
+              "name": "Sapporo",
+              "kind": "beer",
+              "price": 7,
+              "currency": "CAD",
+              "unit": "14 oz"
+            },
+            {
+              "name": "Michelob Ultra",
+              "kind": "beer",
+              "price": 7,
+              "currency": "CAD",
+              "unit": "14 oz"
+            },
+            {
+              "name": "Stella",
+              "kind": "beer",
+              "price": 7,
+              "currency": "CAD",
+              "unit": "14 oz"
+            },
+            {
+              "name": "Modelo",
+              "kind": "beer",
+              "price": 7,
+              "currency": "CAD",
+              "unit": "14 oz"
+            },
+            {
+              "name": "Peroni",
+              "kind": "beer",
+              "price": 7,
+              "currency": "CAD",
+              "unit": "14 oz"
+            },
+            {
+              "name": "Kronenbourg Lager",
+              "kind": "beer",
+              "price": 7,
+              "currency": "CAD",
+              "unit": "14 oz"
+            },
+            {
+              "name": "Kronenbourg Blanc",
+              "kind": "beer",
+              "price": 7,
+              "currency": "CAD",
+              "unit": "14 oz"
+            },
+            {
+              "name": "Wine",
+              "kind": "wine",
+              "price": 8,
+              "currency": "CAD",
+              "unit": "5 oz"
+            },
+            {
+              "name": "House mixed drink",
+              "kind": "spirits",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "1 oz"
+            },
+            {
+              "name": "White sangria",
+              "kind": "wine",
+              "price": 6,
+              "currency": "CAD",
+              "unit": "5 oz"
+            },
+            {
+              "name": "Red sangria",
+              "kind": "wine",
+              "price": 6,
+              "currency": "CAD",
+              "unit": "5 oz"
+            },
+            {
+              "name": "Espresso martini",
+              "kind": "cocktail",
+              "price": 9,
+              "currency": "CAD"
+            },
+            {
+              "name": "Paloma",
+              "kind": "cocktail",
+              "price": 9,
+              "currency": "CAD"
+            },
+            {
+              "name": "Margarita",
+              "kind": "cocktail",
+              "price": 9,
+              "currency": "CAD"
+            },
+            {
+              "name": "Bulletproof lemonade",
+              "kind": "cocktail",
+              "price": 9,
+              "currency": "CAD"
+            },
+            {
+              "name": "Old fashioned",
+              "kind": "cocktail",
+              "price": 9,
+              "currency": "CAD"
+            }
+          ]
+        },
+        {
+          "id": "wine",
+          "title": "Wednesday wine",
+          "type": "weekly",
+          "source": "https://www.thelandinggroup.ca/en/locations/on/oakville/481-cornwall-road",
+          "checked": "2027-01-02",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                3
+              ],
+              "start": null,
+              "end": null
+            }
+          ],
+          "items": [
+            {
+              "name": "Wine bottles",
+              "kind": "wine",
+              "discount": "50% off"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "osm-node-8975602026",
+      "restaurantId": "osm-node-8975602026",
+      "name": "The Oakville Pump & Patio",
+      "address": "1011 Upper Middle Rd E, Oakville",
+      "offers": [
+        {
+          "id": "happy",
+          "title": "Daily happy hour",
+          "type": "happy-hour",
+          "source": "https://theoakvillepump.com/oakville-happy-hour/",
+          "checked": "2027-01-02",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "start": "15:00",
+              "end": "18:00"
+            },
+            {
+              "days": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "start": "21:00",
+              "end": "close"
+            }
+          ],
+          "items": [
+            {
+              "name": "Budweiser or Bud Light",
+              "kind": "beer",
+              "price": 7,
+              "currency": "CAD",
+              "unit": "20 oz"
+            },
+            {
+              "name": "Keith’s or Michelob",
+              "kind": "beer",
+              "price": 8,
+              "currency": "CAD",
+              "unit": "20 oz"
+            },
+            {
+              "name": "High Grade IPA",
+              "kind": "beer",
+              "price": 7,
+              "currency": "CAD",
+              "unit": "16 oz"
+            },
+            {
+              "name": "House highball",
+              "kind": "spirits",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "1 oz"
+            },
+            {
+              "name": "House wine",
+              "kind": "wine",
+              "price": 7,
+              "currency": "CAD",
+              "unit": "6 oz"
+            },
+            {
+              "name": "Garlic cheesy bread",
+              "kind": "food",
+              "price": 9,
+              "currency": "CAD"
+            },
+            {
+              "name": "Wagyu potstickers",
+              "kind": "food",
+              "price": 13,
+              "currency": "CAD"
+            },
+            {
+              "name": "Cauliflower bites",
+              "kind": "food",
+              "price": 16,
+              "currency": "CAD"
+            },
+            {
+              "name": "Mini steak frites",
+              "kind": "food",
+              "price": 21,
+              "currency": "CAD"
+            }
+          ],
+          "note": "18% gratuity for groups of 8 or more."
+        },
+        {
+          "id": "wings",
+          "title": "Monday wings",
+          "type": "weekly",
+          "source": "https://theoakvillepump.com/",
+          "checked": "2027-01-02",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                1
+              ],
+              "start": null,
+              "end": null
+            }
+          ],
+          "items": [
+            {
+              "name": "Wings",
+              "kind": "food",
+              "discount": "$5 off per pound"
+            }
+          ]
+        },
+        {
+          "id": "tacos",
+          "title": "Tuesday tacos",
+          "type": "weekly",
+          "source": "https://theoakvillepump.com/",
+          "checked": "2027-01-02",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                2
+              ],
+              "start": null,
+              "end": null
+            }
+          ],
+          "items": [
+            {
+              "name": "Tacos",
+              "kind": "food",
+              "price": 15,
+              "currency": "CAD"
+            },
+            {
+              "name": "Margarita",
+              "kind": "cocktail",
+              "price": 10,
+              "currency": "CAD"
+            },
+            {
+              "name": "Cencerro draught or Sol",
+              "kind": "beer",
+              "price": 7,
+              "currency": "CAD"
+            }
+          ]
+        },
+        {
+          "id": "wine",
+          "title": "Wednesday wine",
+          "type": "weekly",
+          "source": "https://theoakvillepump.com/",
+          "checked": "2027-01-02",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                3
+              ],
+              "start": null,
+              "end": null
+            }
+          ],
+          "items": [
+            {
+              "name": "Wine bottle",
+              "kind": "wine",
+              "discount": "$15 off"
+            },
+            {
+              "name": "Sangria pitcher",
+              "kind": "wine",
+              "discount": "$5 off"
+            }
+          ]
+        },
+        {
+          "id": "craft",
+          "title": "Thursday craft beer",
+          "type": "weekly",
+          "source": "https://theoakvillepump.com/",
+          "checked": "2027-01-02",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                4
+              ],
+              "start": null,
+              "end": null
+            }
+          ],
+          "items": [
+            {
+              "name": "Craft pint",
+              "kind": "beer",
+              "price": 7,
+              "currency": "CAD"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "osm-node-9813249086",
+      "restaurantId": "osm-node-9813249086",
+      "name": "Plank Restobar Bronte",
+      "address": "67 Bronte Rd, Oakville",
+      "offers": [
+        {
+          "id": "appy",
+          "title": "Appy hour",
+          "type": "happy-hour",
+          "source": "https://www.plankrestobar.ca/wp-content/uploads/2026/11/Plank-Bronte-appy-hour-menu.pdf",
+          "checked": "2027-01-02",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "start": "14:00",
+              "end": "17:00"
+            }
+          ],
+          "items": [
+            {
+              "name": "Beef risotto balls",
+              "kind": "food",
+              "price": 10,
+              "currency": "CAD"
+            },
+            {
+              "name": "Cauliflower fritters",
+              "kind": "food",
+              "price": 10,
+              "currency": "CAD"
+            },
+            {
+              "name": "Tuna poke spoons",
+              "kind": "food",
+              "price": 10,
+              "currency": "CAD"
+            },
+            {
+              "name": "Margherita pizza",
+              "kind": "food",
+              "price": 10,
+              "currency": "CAD"
+            },
+            {
+              "name": "Reuben egg roll",
+              "kind": "food",
+              "price": 10,
+              "currency": "CAD"
+            },
+            {
+              "name": "Vegetable samosas",
+              "kind": "food",
+              "price": 10,
+              "currency": "CAD"
+            },
+            {
+              "name": "Draft pint",
+              "kind": "beer",
+              "price": 7.5,
+              "currency": "CAD",
+              "unit": "20 oz"
+            },
+            {
+              "name": "Old fashioned",
+              "kind": "cocktail",
+              "price": 10,
+              "currency": "CAD",
+              "unit": "2 oz"
+            },
+            {
+              "name": "Negroni",
+              "kind": "cocktail",
+              "price": 10,
+              "currency": "CAD",
+              "unit": "2.25 oz"
+            },
+            {
+              "name": "Classic margarita",
+              "kind": "cocktail",
+              "price": 10,
+              "currency": "CAD",
+              "unit": "1.5 oz"
+            },
+            {
+              "name": "Plank cosmo",
+              "kind": "cocktail",
+              "price": 10,
+              "currency": "CAD",
+              "unit": "1.5 oz"
+            }
+          ],
+          "note": "Dine-in only; excludes holidays."
+        },
+        {
+          "id": "wine",
+          "title": "Wednesday wine",
+          "type": "weekly",
+          "source": "https://www.plankrestobar.ca/wp-content/uploads/2026/11/Plank-Bronte-appy-hour-menu.pdf",
+          "checked": "2027-01-02",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                3
+              ],
+              "start": null,
+              "end": null
+            }
+          ],
+          "items": [
+            {
+              "name": "Crush Pinot Grigio or Cabernet (6 oz)",
+              "kind": "wine",
+              "discount": "2 for 1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "osm-node-731031871",
+      "restaurantId": "osm-node-731031871",
+      "name": "Scaddabush Square One",
+      "address": "209 Rathburn Rd W, Mississauga",
+      "offers": [
+        {
+          "id": "happy",
+          "title": "Weekday happy hour",
+          "type": "happy-hour",
+          "source": "https://scaddabush.com/happy-hour/square-one/?locationId=843",
+          "checked": "2027-01-02",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "start": "14:00",
+              "end": "17:00"
+            },
+            {
+              "days": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "start": "21:00",
+              "end": "close"
+            }
+          ],
+          "items": [
+            {
+              "name": "Import draught (18 oz)",
+              "kind": "beer",
+              "discount": "$2 off"
+            },
+            {
+              "name": "Sangria or spritz",
+              "kind": "cocktail",
+              "discount": "$2 off"
+            },
+            {
+              "name": "Selected wine",
+              "kind": "wine",
+              "price": 6,
+              "currency": "CAD",
+              "unit": "5 oz"
+            }
+          ]
+        },
+        {
+          "id": "wine",
+          "title": "Wednesday wine",
+          "type": "weekly",
+          "source": "https://scaddabush.com/?locationId=843",
+          "checked": "2027-01-02",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                3
+              ],
+              "start": null,
+              "end": null
+            }
+          ],
+          "items": [
+            {
+              "name": "Wine bottles",
+              "kind": "wine",
+              "discount": "50% off"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "osm-node-1981079145",
+      "restaurantId": "osm-node-1981079145",
+      "name": "Scaddabush Oakville",
+      "address": "2015 Winston Park Drive, Oakville",
+      "offers": [
+        {
+          "id": "wine",
+          "title": "Wednesday wine",
+          "type": "weekly",
+          "source": "https://scaddabush.com/?locationId=841",
+          "checked": "2027-01-02",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                3
+              ],
+              "start": null,
+              "end": null
+            }
+          ],
+          "items": [
+            {
+              "name": "Wine bottles",
+              "kind": "wine",
+              "discount": "50% off"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -122,12 +122,25 @@ export function renderIntel(page, el, state) {
       : empty("No sourced records in this edition.");
   };
   if (page === "Briefing") {
-    const top = powerRank(scoped, "Best value").slice(0, 3);
+    const local = scoped.filter(r=>r.km<=Math.min(radius,10));
+    const localTop=powerRank(local,"Best value");
+    const top = (localTop.length?localTop:powerRank(scoped, "Best value")).slice(0, 3);
     const rare = powerRank(scoped, "Rare discoveries").slice(0, 3);
     const today = todayToronto();
+    const popular = scoped.filter(r=>r.km<=Math.min(radius,10)&&r.manualEvidence?.reportedGoogle?.count>0&&!r.ratingIdentityUncertain&&r.manualEvidence?.status!=="verify").sort((a,b)=>b.manualEvidence.reportedGoogle.count-a.manualEvidence.reportedGoogle.count||a.km-b.km).slice(0,8);
+    const popularList=popular.map(r=>{const c=r.manualEvidence.reportedGoogle;return `<div class="intel-row"><div>${name(r)}<p>${r.km.toFixed(1)} km · ${c.count.toLocaleString()}${c.qualifier==="at least"?"+":""} reported reviews · ${link(c.source,"Venue source")}</p></div><b class="intel-score">${c.rating.toFixed(1)}<small>Claim /5</small></b></div>`}).join("");
     const ratingPct = coveragePercent(cov.customerRated,scoped.length);
     const source = (label, stamp, days) => `<div><small>${label}</small><strong>${date(stamp)}</strong><span>${sourceStatus(stamp,today,days)}</span></div>`;
     el.innerHTML = `<div class="intel-edition">${esc(origin?.name||"GTA")} · ${date(today)}<span>${scoped.length.toLocaleString()} mapped listings</span></div>
+      <div class="intel-grid">
+      ${section("Popular nearby",popularList||empty("No venue-published review counts in this radius."),"Within "+Math.min(radius,10)+" km · ordered by venue-reported Google review volume, not quality. Not live or used for rankings.")}
+      ${section("Today’s deals", todaysDeals.slice(0,3).map(dealBrief).join("") + (todaysDeals.length===0?empty("No venue-published offers for today in the selected radius."):"") + btn("Deal Radar","Find more deals"), "Published schedules, not live availability")}
+      <div class="intel-feature">${section("The dining opportunity", list(top, "No scored options.", (r) => (r.value != null ? "Value " + r.value + "/100" : r.award + " · guide value " + r.guideValue + "/100")) + btn("Rankings", "Full rankings"), localTop.length?"Nearby customer value evidence or guide picks":"Wider-area picks; no qualifying nearby options")}</div>
+      ${section("Something new to try", list(rare, "No rare dish annotations.", detail) + btn("Dish Atlas", "Explore the atlas"), "Rare within the current dataset")}
+      ${section("Rising stars", list(rising, "No corroborated positive trends yet.", (r) => r.evidence.trend) + btn("Signals", "View signals"))}
+      ${section("Hidden gems", list(gems, "No candidates meet the independent evidence threshold yet.") + btn("Signals", "View signals"))}
+      ${section("Upcoming", events.slice(0, 4).map(eventLine).join("") || empty("No dated events."))}
+      </div>
       <section class="evidence-ledger" aria-label="Evidence coverage">
         <div class="evidence-summary"><div><small>Customer rating coverage</small><strong>${cov.customerRated.toLocaleString()} <span>/ ${scoped.length.toLocaleString()}</span></strong><p>${ratingPct.toFixed(1)}% of mapped listings have qualifying customer evidence. Guide choices are separate.</p></div>
         <div class="evidence-track" role="meter" aria-label="Customer rating coverage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${ratingPct.toFixed(2)}"><i style="width:${ratingPct}%"></i></div></div>
@@ -143,12 +156,6 @@ export function renderIntel(page, el, state) {
         [verifiedDeals.length, "Deal venues"],
         [licenceLeads.length, "Recent licence leads"],
       ].map(([n,t])=>`<div><strong>${n.toLocaleString()}</strong><span>${t}</span></div>`).join("")}</div>
-      <div class="intel-grid"><div class="intel-feature">${section("The dining opportunity", list(top, "No scored options.", (r) => (r.value != null ? "Value " + r.value + "/100" : r.award + " · guide value " + r.guideValue + "/100")) + btn("Rankings", "Full rankings"), "Customer value evidence or editorial guide picks, clearly labelled")}</div>
-      ${section("Something new to try", list(rare, "No rare dish annotations.", detail) + btn("Dish Atlas", "Explore the atlas"), "Rare within the current dataset")}
-      ${section("Rising stars", list(rising, "No corroborated positive trends yet.", (r) => r.evidence.trend) + btn("Signals", "View signals"))}
-      ${section("Hidden gems", list(gems, "No candidates meet the independent evidence threshold yet.") + btn("Signals", "View signals"))}
-      ${section("Upcoming", events.slice(0, 4).map(eventLine).join("") || empty("No dated events."))}
-      ${section("Today’s deals", todaysDeals.slice(0,3).map(dealBrief).join("") + (todaysDeals.length===0?empty("No venue-published offers for today in the selected radius."):"") + btn("Deal Radar","Find more deals"), "Published schedules, not live availability")}</div>
       <p class="intel-foot">${note}</p>`;
   } else if (page === "Dish Atlas") {
     el.innerHTML = `<div class="intel-edition">${dishes.length} DOCUMENTED DISHES<span>Availability and prices need confirmation</span></div><div class="intel-controls"><input id="dish-query" type="search" placeholder="Search dishes, cuisines, restaurants…" aria-label="Search dishes"><button id="dish-untried">Untried only</button></div><div id="dish-results" class="intel-grid"></div>`;

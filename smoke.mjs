@@ -14,6 +14,23 @@ try {
     await p.waitForSelector(".intel-kpis");
     assert(await p.locator(".evidence-ledger").isVisible());
     assert.equal(await p.locator("#edition-warning").isVisible(), false);
+    const palettes=new Set();
+    for(const theme of ["terracotta","midnight","citrus","atelier","neon"]){
+      await p.selectOption("#theme-choice",theme);
+      await p.waitForFunction(value=>document.documentElement.dataset.theme===value,theme);
+      await p.waitForTimeout(550);
+      palettes.add(await p.locator("html").evaluate(el=>getComputedStyle(el).backgroundColor));
+      assert(await p.evaluate(()=>document.documentElement.scrollWidth===innerWidth));
+      await p.screenshot({path:"/tmp/resto-"+theme+"-"+width+".png"});
+    }
+    assert.equal(palettes.size,5);
+    await p.reload();
+    await p.waitForSelector(".intel-kpis");
+    assert.equal(await p.locator("#theme-choice").inputValue(),"neon");
+    await p.emulateMedia({reducedMotion:"reduce"});
+    await p.selectOption("#theme-choice","terracotta");
+    assert.equal(await p.locator("html").getAttribute("data-theme"),"terracotta");
+    assert(await p.getByRole("heading",{name:"Popular nearby"}).isVisible());
     await p.screenshot({path:"/tmp/resto-briefing-"+width+".png"});
     await p.click("[data-page=Discover]");
     await p.waitForSelector("article");
@@ -54,6 +71,7 @@ try {
       ),
     );
     await p.click('[data-page="Deal Radar"]');
+    assert(await p.locator(".deal-compare").isVisible());
     await p.selectOption('[data-deal-filter="budget"]', "5");
     assert.equal(await p.locator('[data-deal-filter="budget"]').inputValue(),"5");
     await p.evaluate(() => window.scrollTo(0, 0));
