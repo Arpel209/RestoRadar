@@ -1500,6 +1500,379 @@
         "qualifier": "at least",
         "source": "https://missdoner.com/review"
       }
+    },
+    {
+      "id": "osm-node-6558037052",
+      "expectedName": "Sheridan Centre Food Court",
+      "date": "2027-01-01",
+      "source": "https://www.mississauga.ca/wp-content/uploads/2024/12/05132109/Sheridan_Urban_Design_Study_Master_Plan.pdf",
+      "address": "2225 Erin Mills Pkwy, Mississauga, ON",
+      "cuisine": "Food court",
+      "referenceType": "municipal record",
+      "status": "exclude",
+      "statusNote": "Shopping-centre food court, not an individual restaurant; tenants are separate entries."
+    },
+    {
+      "id": "osm-node-6558037054",
+      "expectedName": "Mr. Sub",
+      "date": "2027-01-01",
+      "source": "https://www.tripadvisor.ca/Restaurant_Review-g154996-d4882032-Reviews-Mr_Sub-Mississauga_Ontario.html",
+      "address": "2225 Erin Mills Pkwy, Sheridan Centre, Mississauga, ON",
+      "cuisine": "Sandwiches",
+      "referenceType": "directory",
+      "status": "verify",
+      "statusNote": "Historic mall listing; this location is absent from the current chain location list.",
+      "secondarySource": "https://locations.mrsub.ca/ca/on/mississauga"
+    },
+    {
+      "id": "osm-node-1621025466",
+      "expectedName": "Starbucks",
+      "date": "2027-01-01",
+      "source": "https://www.starbucks.ca/store-locator/store/1027/111-lakeshore-rd-w-111-lakeshore-rd-w-port-credit-on-l-5-h-1-e-9-ca",
+      "address": "111 Lakeshore Rd W, Mississauga, ON",
+      "cuisine": "Coffee shop",
+      "site": "https://www.starbucks.ca/store-locator/store/1027/111-lakeshore-rd-w-111-lakeshore-rd-w-port-credit-on-l-5-h-1-e-9-ca",
+      "status": "verify",
+      "statusNote": "Business directory still lists this address, but another current restaurant uses the same street address. Confirm the unit and current status."
+    },
+    {
+      "id": "osm-node-1853704025",
+      "expectedName": "Pizzaville",
+      "date": "2027-01-01",
+      "source": "https://www.pizzaville.ca/stores/view/960-southdown-rd",
+      "address": "960 Southdown Rd, Mississauga, ON",
+      "cuisine": "Pizza",
+      "site": "https://www.pizzaville.ca/stores/view/960-southdown-rd"
+    },
+    {
+      "id": "osm-node-6546306561",
+      "expectedName": "Taco Bell",
+      "date": "2027-01-01",
+      "source": "https://locations.tacobell.ca/en/on/mississauga/2225-erin-mills-parkway",
+      "address": "2225 Erin Mills Pkwy, Mississauga, ON",
+      "cuisine": "Mexican-inspired fast food",
+      "site": "https://locations.tacobell.ca/en/on/mississauga/2225-erin-mills-parkway"
+    },
+    {
+      "id": "osm-node-7403515166",
+      "expectedName": "Osmow's",
+      "date": "2027-01-01",
+      "source": "https://locations.osmows.com/on/mississauga/960-southdown-road",
+      "address": "960 Southdown Rd, Mississauga, ON",
+      "cuisine": "Shawarma",
+      "site": "https://locations.osmows.com/on/mississauga/960-southdown-road",
+      "highlights": [
+        "Chicken on the Rocks",
+        "Chicken on the Stix"
+      ]
+    },
+    {
+      "id": "osm-node-1853704020",
+      "expectedName": "The Teriyaki Experience",
+      "date": "2027-01-01",
+      "source": "https://www.skipthedishes.com/teriyaki-experience-960-southdown-road",
+      "address": "960 Southdown Rd, C2, Mississauga, ON",
+      "cuisine": "Teriyaki",
+      "referenceType": "delivery menu",
+      "site": "https://www.teriyakiexperience.com/",
+      "highlights": [
+        "Chicken teriyaki rice",
+        "Beef yakisoba"
+      ]
+    },
+    {
+      "id": "osm-node-1853704022",
+      "expectedName": "Starbucks",
+      "date": "2027-01-01",
+      "source": "https://www.openinghours.ca/starbucks-clarkson-crossing-mississauga-on",
+      "address": "960 Southdown Rd, Mississauga, ON",
+      "cuisine": "Coffee shop",
+      "referenceType": "directory"
+    },
+    {
+      "id": "osm-node-2687983382",
+      "expectedName": "Top Jerk",
+      "date": "2027-01-01",
+      "source": "https://www.ubereats.com/ca/store/top-jerk-950-southdown-rd/4I2cmX2aUOmaGSCory8H8A",
+      "address": "950 Southdown Rd, Unit B4, Mississauga, ON",
+      "cuisine": "Caribbean",
+      "referenceType": "delivery menu",
+      "highlights": [
+        "Jerk chicken",
+        "Fried chicken bowl"
+      ]
+    },
+    {
+      "id": "osm-node-3966621823",
+      "expectedName": "Jameel Refreshment",
+      "date": "2027-01-01",
+      "source": "https://www.canadianplanet.net/jameel-refreshment-F110DC0021BD74D",
+      "address": "1061 Dundas St W, Mississauga, ON",
+      "cuisine": "Takeaway",
+      "referenceType": "directory",
+      "status": "verify",
+      "statusNote": "Directory classifies this as both supermarket and takeaway; confirm that prepared meals are still sold."
+    },
+    {
+      "id": "osm-node-3966621812",
+      "expectedName": "Biryani King",
+      "date": "2027-01-01",
+      "source": "https://restaurantguru.com/Biryani-King-Toronto-2",
+      "address": "1059 Dundas St W, Mississauga, ON",
+      "cuisine": "Indian and Pakistani",
+      "referenceType": "directory",
+      "status": "verify",
+      "statusNote": "Restaurant directory reports permanently closed; second independent confirmation not located."
+    },
+    {
+      "id": "osm-node-3409822764",
+      "expectedName": "Uncle Chon Chinese Food",
+      "date": "2027-01-01",
+      "source": "https://www.zmenu.com/uncle-chon-chinese-takeout-mississauga-online-menu/",
+      "address": "802 Southdown Rd, C5, Mississauga, ON",
+      "cuisine": "Chinese",
+      "referenceType": "directory",
+      "status": "verify",
+      "statusNote": "Directory marks the menu as outdated; confirm the restaurant is still trading.",
+      "secondarySource": "https://carta.menu/restaurants/mississauga/uncle-chon-restaurant"
+    },
+    {
+      "id": "osm-node-2655419809",
+      "expectedName": "Booster Juice",
+      "date": "2027-01-01",
+      "source": "https://www.skipthedishes.com/booster-juice-southdown-road",
+      "address": "920 Southdown Rd, Mississauga, ON",
+      "cuisine": "Juice and smoothies",
+      "referenceType": "delivery menu"
+    },
+    {
+      "id": "osm-node-3956980916",
+      "expectedName": "Chuck's Roadhouse",
+      "date": "2027-01-01",
+      "source": "https://chucksroadhouse.com/locations/mississauga-westdale/",
+      "address": "1151 Dundas St W, Mississauga, ON",
+      "cuisine": "Roadhouse",
+      "site": "https://chucksroadhouse.com/locations/mississauga-westdale/",
+      "highlights": [
+        "Ribs",
+        "Burgers"
+      ]
+    },
+    {
+      "id": "osm-node-3992737777",
+      "expectedName": "Breakwater",
+      "date": "2027-01-01",
+      "source": "https://www.watersideinn.ca/breakwater/",
+      "address": "The Waterside Inn, Stavebank Rd S, Mississauga, ON",
+      "cuisine": "Event venue",
+      "status": "exclude",
+      "statusNote": "Hotel's site describes Breakwater as a private event venue and patio, not a regular public restaurant.",
+      "secondarySource": "https://restaurantguru.com/Breakwater-Fine-Dining-Mississauga"
+    },
+    {
+      "id": "osm-node-2013944256",
+      "expectedName": "Bar Soho",
+      "date": "2027-01-01",
+      "source": "https://barsoho.ca/visit",
+      "address": "80 Lakeshore Rd E, Mississauga, ON",
+      "cuisine": "Barbecue and cocktails",
+      "site": "https://barsoho.ca/",
+      "menu": "https://barsoho.ca/menu",
+      "highlights": [
+        "Smoked brisket",
+        "Smoked shrimp",
+        "Cherrywood-smoked wings",
+        "Duck confit and pear tavern pizza",
+        "Passionfruit pulled pork tacos"
+      ]
+    },
+    {
+      "id": "osm-node-1818454150",
+      "expectedName": "Scoops",
+      "date": "2027-01-01",
+      "source": "https://www.scoopsicecreamshop.com/",
+      "address": "82 Lakeshore Rd E, Mississauga, ON",
+      "cuisine": "Ice cream",
+      "site": "https://www.scoopsicecreamshop.com/",
+      "reviewReference": "https://restaurantguru.com/Scoops-Toronto"
+    },
+    {
+      "id": "osm-node-1881809159",
+      "expectedName": "Lazeez Shawarma",
+      "date": "2027-01-01",
+      "source": "https://lazeezshawarma.com/locations/lakeshore-rd-e-and-hurontario-st",
+      "address": "85 Lakeshore Rd E, Mississauga, ON",
+      "cuisine": "Shawarma",
+      "site": "https://lazeezshawarma.com/locations/lakeshore-rd-e-and-hurontario-st"
+    },
+    {
+      "id": "osm-node-11444709512",
+      "expectedName": "Tim Hortons",
+      "date": "2027-01-01",
+      "source": "https://locations.timhortons.ca/en/on/mississauga/92-lakeshore-rd-e/",
+      "address": "92 Lakeshore Rd E, Mississauga, ON",
+      "cuisine": "Coffee shop",
+      "site": "https://locations.timhortons.ca/en/on/mississauga/92-lakeshore-rd-e/"
+    },
+    {
+      "id": "osm-node-2688005150",
+      "expectedName": "Wimpy's Diner",
+      "date": "2027-01-01",
+      "source": "https://www.tripadvisor.ca/Restaurant_Review-g154996-d10683240-Reviews-Wimpy_s_Diner-Mississauga_Ontario.html",
+      "address": "2257 Royal Windsor Dr, Unit B, Mississauga, ON",
+      "cuisine": "Diner",
+      "referenceType": "directory",
+      "site": "https://wimpysdiner.ca/",
+      "features": [
+        "Brunch"
+      ],
+      "reviewReference": "https://www.tripadvisor.ca/Restaurant_Review-g154996-d10683240-Reviews-Wimpy_s_Diner-Mississauga_Ontario.html"
+    },
+    {
+      "id": "osm-node-2665392020",
+      "expectedName": "Asian King",
+      "date": "2027-01-01",
+      "source": "https://wanderlog.com/place/details/3032782/asian",
+      "address": "2425 Truscott Dr, Unit 24, Mississauga, ON",
+      "cuisine": "Korean BBQ buffet",
+      "referenceType": "directory",
+      "status": "closed",
+      "statusNote": "Both independently indexed business listings indicate closure.",
+      "secondarySource": "https://www.allbiz.ca/asian_6t"
+    },
+    {
+      "id": "osm-node-1352953274",
+      "expectedName": "Pizza Pizza",
+      "date": "2027-01-01",
+      "source": "https://www.pizzapizza.ca/restaurant-locator/ontario/mississauga/114-lakeshore-road-east/",
+      "address": "114 Lakeshore Rd E, Mississauga, ON",
+      "cuisine": "Pizza",
+      "site": "https://www.pizzapizza.ca/restaurant-locator/ontario/mississauga/114-lakeshore-road-east/"
+    },
+    {
+      "id": "osm-node-2665392027",
+      "expectedName": "Awadh Restaurant",
+      "date": "2027-01-01",
+      "source": "https://www.ubereats.com/ca/store/awadh-indian-restaurant/yF3gGNdcRSWjXaKLN_07Ug",
+      "address": "2425 Truscott Dr, Unit 19, Mississauga, ON",
+      "cuisine": "Indian",
+      "referenceType": "delivery menu",
+      "site": "https://awadh.ca/",
+      "highlights": [
+        "Mumbai pav bhaji"
+      ]
+    },
+    {
+      "id": "osm-way-311634289",
+      "expectedName": "Philthy Philly’s",
+      "date": "2027-01-01",
+      "source": "https://philthyphillys.com/mississauga-lakeshore/",
+      "address": "114 Lakeshore Rd E, Unit 4, Mississauga, ON",
+      "cuisine": "Cheesesteaks",
+      "site": "https://philthyphillys.com/mississauga-lakeshore/",
+      "highlights": [
+        "Philly cheesesteaks",
+        "Poutine"
+      ]
+    },
+    {
+      "id": "osm-node-1672922211",
+      "expectedName": "Jopapas Pizza & Wings",
+      "date": "2027-01-01",
+      "source": "https://jopapaspizza.com/locations",
+      "address": "2425 Truscott Dr, Unit 18, Mississauga, ON",
+      "cuisine": "Pizza",
+      "site": "https://jopapaspizza.com/locations"
+    },
+    {
+      "id": "osm-node-11280492349",
+      "expectedName": "Adobo Fresh Burrito",
+      "date": "2027-01-01",
+      "source": "https://www.skipthedishes.com/fresh-burrito-truscott-dr",
+      "address": "2425 Truscott Dr, Unit 8B, Mississauga, ON",
+      "cuisine": "Mexican-inspired",
+      "name": "Fresh Burrito",
+      "referenceType": "delivery menu",
+      "site": "https://freshburrito.ca/",
+      "highlights": [
+        "Burrito bowls"
+      ]
+    },
+    {
+      "id": "osm-node-2665392022",
+      "expectedName": "Dairy Queen",
+      "date": "2027-01-01",
+      "source": "https://www.dairyqueen.com/en-ca/locations/on/mississauga/2425-truscott-drive-unit-13a/12187/",
+      "address": "2425 Truscott Dr, Unit 13A, Mississauga, ON",
+      "cuisine": "Ice cream and burgers",
+      "site": "https://www.dairyqueen.com/en-ca/locations/on/mississauga/2425-truscott-drive-unit-13a/12187/"
+    },
+    {
+      "id": "osm-node-1818454118",
+      "expectedName": "Pita Pit",
+      "date": "2027-01-01",
+      "source": "https://pitapit.ca/restaurants/mississauga-port-credit/",
+      "address": "125 Lakeshore Rd E, Mississauga, ON",
+      "cuisine": "Pitas",
+      "site": "https://pitapit.ca/restaurants/mississauga-port-credit/"
+    },
+    {
+      "id": "osm-node-1818454179",
+      "expectedName": "Chickflix",
+      "date": "2027-01-01",
+      "source": "https://www.portcredit.com/explore/",
+      "address": "129 Lakeshore Rd E, Unit B, Mississauga, ON",
+      "cuisine": "Chicken",
+      "referenceType": "BIA",
+      "reviewReference": "https://www.tripadvisor.ca/Restaurant_Review-g154996-d34395125-Reviews-Chickflix_Port_Credit-Mississauga_Ontario.html"
+    },
+    {
+      "id": "osm-node-12195803893",
+      "expectedName": "Danish Pastry House",
+      "date": "2027-01-01",
+      "source": "https://danishpastryhouse.ca/collections/coffee-and-sparkling-water-kaffe-og-sodavand",
+      "address": "129 Lakeshore Rd E, Mississauga, ON",
+      "cuisine": "Danish bakery",
+      "site": "https://danishpastryhouse.ca/",
+      "highlights": [
+        "Danish pastries"
+      ],
+      "reviewReference": "https://www.tripadvisor.ca/Restaurant_Review-g154996-d33306119-Reviews-Danish_Pastry_House_Port_Credit-Mississauga_Ontario.html"
+    },
+    {
+      "id": "osm-node-2186358888",
+      "expectedName": "Bubble Kitea",
+      "date": "2027-01-01",
+      "source": "https://fr.restaurantguru.com/Bubble-Kitea-Toronto",
+      "address": "Port Credit, Mississauga, ON",
+      "cuisine": "Bubble tea",
+      "referenceType": "directory",
+      "status": "verify",
+      "statusNote": "Directory reports permanently closed; confirm independently before removing."
+    },
+    {
+      "id": "osm-node-3895939738",
+      "expectedName": "Rita Cafe",
+      "date": "2027-01-01",
+      "source": "https://restaurantguru.com/Rita-Cafe-Mississauga",
+      "address": "23 Helene St N, Mississauga, ON",
+      "cuisine": "Café",
+      "referenceType": "directory",
+      "features": [
+        "Brunch"
+      ],
+      "reviewReference": "https://restaurantguru.com/Rita-Cafe-Mississauga"
+    },
+    {
+      "id": "osm-node-2293175937",
+      "expectedName": "Vito’s Wings & Pizza",
+      "date": "2027-01-01",
+      "source": "https://www.doordash.com/store/vitos-wings-%26-pizza-port-credit-mississauga-29460276/",
+      "address": "56 Lakeshore Rd E, Mississauga, ON",
+      "cuisine": "Pizza",
+      "referenceType": "delivery menu",
+      "status": "verify",
+      "statusNote": "Delivery platform reports temporarily closed; confirm dine-in or takeout status separately."
     }
   ]
 }

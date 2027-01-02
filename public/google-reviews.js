@@ -246,7 +246,10 @@ function renderQueue(){
     const done=ring.filter(r=>r.evidence).length;
     const li=document.createElement("li");li.textContent=rings[i-1]+"–"+rings[i]+" km: "+done+" / "+ring.length+" researched";coverage.append(li);
   }
-  const matches=entries.filter(r=>filter==="all"||(filter==="researched"?!!r.evidence:!r.evidence));
+  const hasReference=e=>!!(e?.reviewReference||validPlaceId(e?.googlePlaceId));
+  const claims=entries.filter(r=>r.evidence?.reportedGoogle).length;
+  byId("review-coverage").textContent=claims+" restaurant-published Google rating claims · "+entries.filter(r=>hasReference(r.evidence)).length+" exact place IDs or external review references. Claims are historical, not live ratings.";
+  const matches=entries.filter(r=>filter==="all"||(filter==="researched"?!!r.evidence:filter==="claims"?!!r.evidence?.reportedGoogle:filter==="references"?hasReference(r.evidence):!r.evidence));
   list.replaceChildren();
   for(const r of matches.slice(0,queueLimit)){
     const li=document.createElement("li"), button=document.createElement("button");
@@ -256,10 +259,20 @@ function renderQueue(){
     const small=document.createElement("small");small.textContent=[r.distance.toFixed(2)+" km",r.address||r.city||"Address not verified",r.evidence?r.evidence.status==="verify"?"Check operating status":"Researched":"Not yet researched"].join(" · ");
     const direct=document.createElement("a");direct.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(search)+(validPlaceId(r.evidence?.googlePlaceId)?"&query_place_id="+encodeURIComponent(r.evidence.googlePlaceId):"");direct.target="_blank";direct.rel="noopener noreferrer";direct.textContent="Open Google Maps ↗";
     li.append(button,small,direct);
+    const claim=r.evidence?.reportedGoogle;
+    if(claim){
+      const note=document.createElement("small");
+      note.textContent=claim.rating.toFixed(1)+"/5 · "+(claim.count==null?"review count unavailable":claim.count.toLocaleString()+(claim.qualifier==="at least"?"+":"")+" reviews")+" · restaurant-published, observed "+r.evidence.date;
+      const source=document.createElement("a");source.href=claim.source;source.target="_blank";source.rel="noopener noreferrer";source.textContent="Published claim ↗";
+      li.append(note,source);
+    }
+    if(r.evidence?.statusNote){const note=document.createElement("small");note.textContent=r.evidence.statusNote;li.append(note);}
+    if(r.evidence?.source){const source=document.createElement("a");source.href=r.evidence.source;source.target="_blank";source.rel="noopener noreferrer";source.textContent=" · Research source ↗";li.append(source);}
     if(r.evidence?.reviewReference){const a=document.createElement("a");a.href=r.evidence.reviewReference;a.target="_blank";a.rel="noopener noreferrer";a.textContent=" · Review reference ↗";li.append(a);}
     list.append(li);
   }
   byId("queue-status").textContent="Showing "+Math.min(queueLimit,matches.length)+" of "+matches.length+" listings within 40 km.";
+  if(filter==="claims"&&!matches.length)byId("queue-status").textContent+=" No restaurant-published claims found from this origin."
   byId("more-nearby").hidden=matches.length<=queueLimit;
 }
 async function refreshQueue(){

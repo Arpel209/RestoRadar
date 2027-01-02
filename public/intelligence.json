@@ -393,6 +393,101 @@
       "date": "2027-01-01",
       "url": "https://lavitaportcredit.ca/",
       "note": "Published menu price; confirm current availability."
+    },
+    {
+      "kind": "menu",
+      "id": "osm-node-2013944256",
+      "title": "Smoked shrimp ceviche",
+      "dish": "Smoked shrimp ceviche",
+      "portion": "one order",
+      "currency": "CAD",
+      "price": 19,
+      "date": "2027-01-01",
+      "url": "https://barsoho.ca/menu",
+      "note": "Published tapas price before tax; confirm current availability."
+    },
+    {
+      "kind": "menu",
+      "id": "osm-node-2013944256",
+      "title": "White wine mussels",
+      "dish": "White wine mussels",
+      "portion": "one order",
+      "currency": "CAD",
+      "price": 21,
+      "date": "2027-01-01",
+      "url": "https://barsoho.ca/menu",
+      "note": "Published tapas price before tax; confirm current availability."
+    },
+    {
+      "kind": "menu",
+      "id": "osm-node-2013944256",
+      "title": "Hennessy pear and duck tavern pizza",
+      "dish": "Hennessy pear and duck tavern pizza",
+      "portion": "one order",
+      "currency": "CAD",
+      "price": 17,
+      "date": "2027-01-01",
+      "url": "https://barsoho.ca/menu",
+      "note": "Published tapas price before tax; confirm current availability."
+    },
+    {
+      "kind": "menu",
+      "id": "osm-node-2013944256",
+      "title": "Passionfruit pulled pork tacos",
+      "dish": "Passionfruit pulled pork tacos",
+      "portion": "one order",
+      "currency": "CAD",
+      "price": 17,
+      "date": "2027-01-01",
+      "url": "https://barsoho.ca/menu",
+      "note": "Published tapas price before tax; confirm current availability."
+    },
+    {
+      "kind": "menu",
+      "id": "osm-node-2013944256",
+      "title": "Smoked brisket poutine",
+      "dish": "Smoked brisket poutine",
+      "portion": "one order",
+      "currency": "CAD",
+      "price": 17,
+      "date": "2027-01-01",
+      "url": "https://barsoho.ca/menu",
+      "note": "Published tapas price before tax; confirm current availability."
+    },
+    {
+      "kind": "menu",
+      "id": "osm-node-2013944256",
+      "title": "Smoked brisket sliders",
+      "dish": "Smoked brisket sliders",
+      "portion": "one order",
+      "currency": "CAD",
+      "price": 19,
+      "date": "2027-01-01",
+      "url": "https://barsoho.ca/menu",
+      "note": "Published tapas price before tax; confirm current availability."
+    },
+    {
+      "kind": "menu",
+      "id": "osm-node-2013944256",
+      "title": "Tennessee smoked chicken wings",
+      "dish": "Tennessee smoked chicken wings",
+      "portion": "one order",
+      "currency": "CAD",
+      "price": 16,
+      "date": "2027-01-01",
+      "url": "https://barsoho.ca/menu",
+      "note": "Published tapas price before tax; confirm current availability."
+    },
+    {
+      "kind": "category",
+      "id": "osm-node-2013944256",
+      "title": "Documented dining format",
+      "categories": [
+        "Smokehouse & BBQ"
+      ],
+      "date": "2027-01-01",
+      "url": "https://barsoho.ca/menu",
+      "note": "The restaurant publishes its smoked brisket and charcoal-smoked wings menu."
     }
   ]
 }
