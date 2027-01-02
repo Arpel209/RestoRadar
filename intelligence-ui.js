@@ -90,7 +90,7 @@ export function renderIntel(page, el, state) {
   const menu = page === "Market" ? menuIntelligence(facts) : null;
   const cc=page==="Briefing"||page==="Market"?civicCoverage(scoped):null;const licenceLeads=page==="Briefing"||page==="Signals"?recentLicenceLeads(scoped):[];
   const cov = page==="Briefing"||page==="Market"?coverage(scoped):null,
-    dishes = page==="Briefing"||page==="Dish Atlas"?atlas(scoped):[];
+    dishes = page === "Dish Atlas" ? atlas(scoped, menuIntelligence(facts).latest) : page === "Briefing" ? atlas(scoped) : [];
   const rising = scoped.filter((r) => r.evidence?.trend === "Improving");
   const gems = scoped.filter((r) => r.gem);
   const events = agenda

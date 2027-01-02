@@ -25,7 +25,8 @@ import { index, filter, DEFAULT_ORIGIN } from "./engine";
 import { deals, calendars } from "./special";
 import { renderDeals, dealFilters } from "./deals-ui.js";
 import { addSignals } from "./signals";
-import { mergeDirectory, verifiedRecords, todayToronto } from "./intel.js";
+import { mergeDirectory, menuIntelligence, verifiedRecords, todayToronto } from "./intel.js";
+import { itemLabel, offerState, windowLabel } from "./deals.js";
 import { scoreRatings, googleReviewUrl, WEIGHTS, LABELS } from "./ratings.js";
 import { sanitizeMaps } from "./maps-evidence.js";
 import { applyResearch, LORNE_PARK_ORIGIN } from "./research.js";
@@ -405,9 +406,10 @@ function mapsPanel(r) {
     <p>${link(source.url,"View current source and individual reviews")}</p></div>`;
 }
 function ratingPanel(r) {
-  return `<div class="rating-panel"><h3>Rating evidence</h3><p><b>${esc(r.ratingStatus)}</b> · ${r.coverage}% overall evidence coverage · ${esc(r.confidence)}</p>
+  const dimensions = Object.entries(WEIGHTS).filter(([key]) => r.dimensions[key] != null);
+  return `<div class="rating-panel"><h3>Rating evidence</h3><p><b>${esc(r.ratingStatus)}</b>${r.coverage > 0 ? ` · ${r.coverage}% overall evidence coverage · ${esc(r.confidence)}` : ""}</p>
   ${r.adjustedRating != null ? `<p>Adjusted customer score ${r.customerScore}/100 · ${r.ratingCount.toLocaleString()} reviews (largest source sample)</p>` : "<p>No licensed customer-review aggregate currently available.</p>"}
-  <div class="rating-dimensions">${Object.entries(WEIGHTS)
+  <div class="rating-dimensions">${dimensions
     .map(
       ([key, weight]) =>
         `<div><span>${LABELS[key]} <small>${weight}%</small></span><div class="rating-track">${r.dimensions[key] != null ? `<i style="width:${r.dimensions[key]}%"></i>` : ""}</div><b>${r.dimensions[key] != null ? Math.round(r.dimensions[key]) : "—"}</b></div>`,
@@ -418,6 +420,21 @@ function ratingPanel(r) {
   ${link(googleReviewUrl(r), "Check current Google ratings & reviews")}
   <p><a href="${esc(googleViewerUrl(r))}">View live Google reviews inside RestoRadar</a></p>
   </div>${mapsPanel(r)}`;
+}
+
+const cad = new Intl.NumberFormat("en-CA", { style: "currency", currency: "CAD" });
+
+function profileMenu(records, today) {
+  const { latest } = menuIntelligence(records, today);
+  if (!latest.length) return "";
+  return `<section class="rating-panel"><h3>Menu prices <small>CAD</small></h3><ul class="profile-items">${latest.map(x => `<li><div><b>${esc(x.dish)}</b><strong>${cad.format(x.price)}</strong></div><small>${esc(x.portion)} · ${esc(x.date)} · ${link(x.url, "Source")}</small>${x.note ? `<p>${esc(x.note)}</p>` : ""}</li>`).join("")}</ul></section>`;
+}
+
+function profileOffers(ids, today) {
+  const offers = dealData.venues.filter(v => ids.has(v.restaurantId)).flatMap(v => v.offers)
+    .filter(o => offerState(o, today) === "recent");
+  if (!offers.length) return "";
+  return `<section class="rating-panel"><h3>Deals & specials</h3>${offers.map(o => `<details><summary>${esc(o.title)}</summary><p>${o.windows.map(w => esc(w.start == null ? windowLabel(w).split(" · ")[0] : windowLabel(w))).join(" · ")}</p><ul>${o.items.map(item => `<li>${esc([item.name, item.price > 0 || item.discount ? itemLabel(item) : "", item.unit].filter(Boolean).join(" · "))}</li>`).join("")}</ul>${o.note ? `<p>${esc(o.note)}</p>` : ""}<p>${esc(o.checked)} · ${link(o.source, "Offer source")}</p></details>`).join("")}</section>`;
 }
 
 function card(r, i, forceCompact = false) {
@@ -540,6 +557,10 @@ function profile(r) {
   if (!r) return;
   activeProfileId = r.id;
   syncUrl();
+  const ids = new Set([r.id, ...(r.aliases || [])]);
+  const today = todayToronto();
+  const facts = verifiedRecords(intelligence, today).filter(x => ids.has(x.id));
+  const otherFacts = facts.filter(x => x.kind !== "menu");
   const related = rows
     .filter(
       (o) => o.id !== r.id && o.cuisine && o.cuisine === r.cuisine && o.price,
@@ -549,21 +570,23 @@ function profile(r) {
   modal(
     `${r.image >= 0 ? photo(r.image) : ""}<div class="panel"><div class="heading"><h2>${esc(r.name)}</h2>${score(r)}</div>
  <p>${esc([r.cuisine, r.price, r.area].filter(Boolean).join(" · "))}</p>
+ <div class="links">${link(googleReviewUrl(r), "Google Maps photos")}${link(r.manualEvidence?.reservation, "Reserve a table")}${link(r.site, "Restaurant website")}</div>
+ ${profileMenu(facts, today)}
+ ${profileOffers(ids, today)}
  ${r.dish ? `<h3>What to look for</h3><b>${esc(r.dish)}</b><p>${esc(r.note)} Check the current menu for availability.</p>` : ""}
  ${ratingPanel(r)}
  ${manualPanel(r)}
  ${civicPanel(r)}
  <h3>Plan a visit</h3>${esc(r.address)} · ${r.approx ? "District estimate only" : `${r.km.toFixed(1)} km from ${esc(origin.name)}`}
  ${r.features.length ? `<p>${esc(r.features.join(" · "))}</p>` : ""}
- ${r.hours ? `<p>Mapped hours (unverified): ${esc(r.hours)}</p>` : ""}
+ ${r.manualEvidence?.publishedHours ? `<p>Published hours: ${esc(r.manualEvidence.publishedHours)} · ${link(r.manualEvidence.source, "Hours source")}</p>` : r.hours ? `<p>Mapped hours (unverified): ${esc(r.hours)}</p>` : ""}
  ${r.websiteEvidence?`<p>${link(r.websiteEvidence.menu,"Restaurant menu / dining format")} · observed ${esc(r.websiteEvidence.date)} · ${link(r.websiteEvidence.source,"Website source")}</p>${r.websiteEvidence.hours?.length?`<p>Website hours: ${esc(r.websiteEvidence.hours.join(" · "))}</p>`:""}`:""}
  ${r.phone?`<p>Listed business phone: ${esc(r.phone)}</p>`:""}
  ${r.operator || r.brand ? `<p>Mapped operator / brand: ${esc(r.operator || r.brand)}</p>` : ""}
  <div class="links">${link(r.site, "Website & hours")}${link("https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(r.name + " " + r.address), "Directions")}<button data-save="${esc(r.id)}">${saved.has(r.id) ? "Remove from saved" : "Save restaurant"}</button></div>
  ${related.length ? `<h3>Compare ${esc(r.cuisine)} price tiers</h3>${related.map((o) => `<button class="line" data-id="${esc(o.id)}">${esc(o.name)} <span>${esc(o.price)} →</span></button>`).join("")}` : ""}
- <h3>Evidence</h3>
- ${verifiedRecords(intelligence)
-   .filter((x) => x.id === r.id || r.aliases?.includes(x.id))
+ ${otherFacts.length ? "<h3>Additional evidence</h3>" : ""}
+ ${otherFacts
    .map(
      (x) =>
        `<p><b>${esc(x.title)}</b> · ${esc(x.date)} · ${link(x.url, "Source")}<br>${esc(x.note || "")}</p>`,

@@ -50,6 +50,16 @@ try {
     await p.click("[data-page=Discover]");
     await p.fill("input", "dosa");
     assert.match(await p.innerText("article"), /Guru Lukshmi/);
+    await p.fill("input", "Papa Giuseppe");
+    await p.getByRole("button", { name: "Papa Giuseppe's", exact: true }).click();
+    const profile = p.getByRole("dialog", { name: "Papa Giuseppe's" });
+    const photos = new URL(await profile.getByRole("link", { name: "Google Maps photos" }).getAttribute("href"));
+    assert.equal(photos.hostname, "www.google.com");
+    assert.equal(photos.searchParams.get("query_place_id"), "ChIJnXGgq3NGK4gR0Rja8zcI4Co");
+    assert.match(await profile.locator(".profile-items").innerText(), /Lobster Ravioli\s+\$29\.00/);
+    await profile.getByText("Lunch for two", { exact: true }).click();
+    assert.match(await profile.locator("details[open]").innerText(), /\$41/);
+    await p.keyboard.press("Escape");
     await p.fill("input", "");
     await p.click("[data-action=filters]");
     await p.selectOption("dialog [data-key=city]", "Oakville");
@@ -79,6 +89,8 @@ try {
     await p.click('[data-page="Dish Atlas"]');
     await p.fill("#dish-query", "dosa");
     assert.match(await p.innerText("#dish-results"), /dosa/i);
+    await p.fill("#dish-query", "pappardelle with wild boar");
+    assert.match(await p.innerText("#dish-results"), /La Vita Port Credit/);
     await p.click("[data-page=Oracle]");
     await p.fill("#oracle-query", "Best value");
     await p.click(".oracle-submit");

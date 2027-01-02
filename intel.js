@@ -53,13 +53,19 @@ export function mergeDirectory(rows, directory, research = null, now = todayToro
   return result;
 }
 
-export function atlas(rows) {
+export function atlas(rows, menu = []) {
   const groups = new Map();
-  for (const row of rows.filter((r) => r.dish)) {
+  const byId = new Map(rows.map(row => [row.id, row]));
+  const menuRows = menu.flatMap(item => {
+    const row = byId.get(item.id);
+    return row ? [{ ...row, dish: item.dish, note: item.note }] : [];
+  });
+  for (const row of [...rows.filter(r => r.dish), ...menuRows]) {
     const k = clean(row.dish).trim();
     if (!groups.has(k))
       groups.set(k, { name: row.dish, cuisine: row.cuisine, venues: [] });
-    groups.get(k).venues.push(row);
+    const venues = groups.get(k).venues;
+    if (!venues.some(venue => venue.id === row.id)) venues.push(row);
   }
   return [...groups.values()]
     .map((d) => ({ ...d, venues: d.venues.sort(order) }))

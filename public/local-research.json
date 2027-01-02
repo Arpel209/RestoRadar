@@ -792,27 +792,22 @@
     {
       "id": "osm-node-2013944263",
       "expectedName": "La Vita Port Credit",
-      "date": "2027-01-01",
-      "source": "https://lavitaportcredit.ca/contact/",
+      "date": "2027-01-02",
+      "source": "https://www.lavitaportcredit.ca/",
       "address": "100 Lakeshore Rd E, Mississauga, ON",
       "cuisine": "Mediterranean",
       "site": "https://lavitaportcredit.ca/",
-      "reportedGoogle": {
-        "rating": 4.8,
-        "count": null,
-        "qualifier": "unknown",
-        "source": "https://lavitaportcredit.ca/"
-      },
       "highlights": [
         "Short rib yiouvetsi",
         "Branzino",
         "Seafood bigoli",
         "Grilled Mediterranean octopus"
       ],
-      "menu": "https://lavitaportcredit.ca/",
+      "menu": "https://www.lavitaportcredit.ca/#menu",
       "features": [
         "Brunch"
-      ]
+      ],
+      "publishedHours": "Tue, Wed & Sun noon–9 PM · Thu noon–9:30 PM · Fri & Sat noon–11 PM · Mon closed"
     },
     {
       "id": "osm-node-4022298733",
@@ -3413,6 +3408,44 @@
       "cuisine": "Contemporary",
       "status": "closed",
       "statusNote": "Visit Oakville added a June 2026 update confirming Hexagon closed and the space reopened as Centro on the Square."
+    },
+    {
+      "id": "osm-node-2153230522",
+      "expectedName": "850° Pizzeria",
+      "name": "850 Degrees Pizzeria (Long Branch)",
+      "date": "2027-01-02",
+      "source": "https://www.850degrees.ca/locations/long-branch/",
+      "address": "3455 Lake Shore Blvd W, Etobicoke, ON M8W 1N2",
+      "cuisine": "Pizza",
+      "googlePlaceId": "ChIJnVaBdEdIK4gRxjqbPWzKJg8",
+      "site": "https://www.850degrees.ca/locations/long-branch/",
+      "menu": "https://www.850degrees.ca/menu/longbranch/",
+      "reservation": "https://tables.toasttab.com/restaurants/fcf38897-3719-438a-9a05-3705fb2e7462/reserve",
+      "publishedHours": "Sun–Thu 11:30 AM–9 PM · Fri–Sat 11:30 AM–10 PM",
+      "highlights": [
+        "Stone-fired pizza",
+        "Ravioli con crema di spinaci",
+        "Rigatoni with beef meatballs"
+      ]
+    },
+    {
+      "id": "osm-node-14181949515",
+      "expectedName": "850 Degrees",
+      "name": "850 Degrees Pizzeria (Bloor West Village)",
+      "date": "2027-01-02",
+      "source": "https://www.850degrees.ca/locations/bloor-west-village/",
+      "address": "2197 Bloor St W, Toronto, ON M6S 1N2",
+      "cuisine": "Pizza",
+      "googlePlaceId": "ChIJG68M4TI3K4gRp_UuKt60EMI",
+      "site": "https://www.850degrees.ca/locations/bloor-west-village/",
+      "menu": "https://www.850degrees.ca/menu/bloor/",
+      "reservation": "https://tables.toasttab.com/restaurants/c1f42337-c12f-4ad9-8093-0692bc9cb1e1/reserve",
+      "publishedHours": "Sun–Thu 11:30 AM–9 PM · Fri–Sat 11:30 AM–10 PM",
+      "highlights": [
+        "Stone-fired pizza",
+        "Ravioli con crema di spinaci",
+        "Rigatoni with beef meatballs"
+      ]
     }
   ]
 }
