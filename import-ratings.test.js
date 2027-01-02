@@ -26,5 +26,14 @@ test("authorized rating import rejects conflicts without changing archive and re
     assert.equal(readFileSync(target,"utf8"),original);
     result=invoke([{...row,dimensions:["invalid"]}]);assert.notEqual(result.status,0);
     assert.equal(readFileSync(target,"utf8"),original);
+    writeFileSync(join(cwd,"public/civic.json.gz"),gzipSync(JSON.stringify({rows:[
+      {id:"civic-restaurant",name:"Civic Restaurant",lat:43.54,lng:-79.61,eligibleNew:true},
+      {id:"inspection-only",name:"Inspection Only",lat:43.54,lng:-79.61,eligibleNew:false},
+    ]})));
+    result=invoke([{...row,id:"civic-restaurant"}]);assert.equal(result.status,0,result.stderr);
+    const withCivic=readFileSync(target,"utf8");
+    assert(JSON.parse(withCivic).records.some(record=>record.id==="civic-restaurant"));
+    result=invoke([{...row,id:"inspection-only"}]);assert.notEqual(result.status,0);
+    assert.equal(readFileSync(target,"utf8"),withCivic);
   } finally {rmSync(cwd,{recursive:true,force:true})}
 });

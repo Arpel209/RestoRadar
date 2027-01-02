@@ -6,6 +6,7 @@ import { gunzipSync } from "node:zlib";
 import { evidenceUrl } from "./evidence.js";
 import { validRating, OPTIONAL_DIMENSIONS } from "./ratings.js";
 import { sanitizeMaps } from "./maps-evidence.js";
+import { mergeCivic } from "./civic.js";
 const readJSON = async (p) => JSON.parse(await readFile(p, "utf8"));
 const path = process.argv[2],
   feed = process.env.RESTORADAR_RATINGS_FEED;
@@ -51,8 +52,15 @@ const local = await readJSON("public/local.json");
 const directory = JSON.parse(
   gunzipSync(await readFile("public/directory.json.gz")),
 );
+const civic = await readFile("public/civic.json.gz").then(
+  bytes => JSON.parse(gunzipSync(bytes)).rows,
+  error => {
+    if (error.code === "ENOENT") return [];
+    throw error;
+  },
+);
 const ids = new Set(
-  [...guide.rows, ...local, ...directory.rows].map((r) => r.id),
+  mergeCivic([...guide.rows, ...local, ...directory.rows], civic).map(r => r.id),
 );
 const old = await readJSON(target);
 const records = new Map(
