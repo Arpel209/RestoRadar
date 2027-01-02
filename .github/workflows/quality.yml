@@ -1,0 +1,25 @@
+name: Offline quality checks
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm test
+      - run: npm run build -- --base=./
+      - name: Browser checks
+        run: |
+          npx playwright-core install --with-deps chromium
+          npm run dev -- --host 127.0.0.1 > /tmp/restoradar.log 2>&1 &
+          for i in {1..30}; do curl -fsS http://127.0.0.1:5173 >/dev/null && break; sleep 1; done
+          APP_URL=http://127.0.0.1:5173 CHROME_BIN="$(node --input-type=module -e 'import {chromium} from "playwright-core"; console.log(chromium.executablePath())')" npm run smoke

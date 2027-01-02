@@ -80,6 +80,9 @@ svg {
   margin: auto;
 }
 header {
+  position: relative;
+  z-index: 5;
+  background: var(--paper);
   border-bottom: 1px solid var(--line);
 }
 .bar,
@@ -1235,3 +1238,16 @@ nav button {
     margin-left: 4px;
   }
 }
+
+/* The evidence ledger pairs an editorial masthead with transparent coverage. */
+.evidence-ledger{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;border-block:1px solid var(--line);padding:20px 0;margin:0 0 15px}
+.evidence-summary strong{display:block;font:650 clamp(28px,4vw,48px)/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.evidence-summary strong span{font-size:.55em;font-weight:400}
+.evidence-summary small,.evidence-sources small{display:block;font-size:12px;font-weight:650}
+.evidence-summary p{font-size:13px;margin:5px 0 12px}
+.evidence-track{height:6px;background:var(--line);overflow:hidden}.evidence-track i{display:block;height:100%;background:var(--red)}
+.evidence-sources{display:grid;grid-template-columns:1fr;gap:6px}.evidence-sources>div{display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 10px;border-bottom:1px solid var(--line);padding:4px 0}
+.evidence-sources strong{font-size:13px;font-variant-numeric:tabular-nums}.evidence-sources span{font-size:11px;grid-column:1/-1}
+#edition-warning{padding:12px;border-left:3px solid var(--red);margin-bottom:14px;font-size:13px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+@media(max-width:680px){.evidence-ledger{grid-template-columns:1fr;gap:12px;padding:14px 0}}

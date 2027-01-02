@@ -9,6 +9,7 @@ import {
   optimalOrders,
   todayToronto,
 } from "./intel.js";
+import { coveragePercent, sourceStatus } from "./evidence.js";
 import { civicCoverage, recentLicenceLeads } from "./civic.js";
 import { clean } from "./engine.js";
 import { filterDeals, itemLabel, windowLabel, torontoClock } from "./deals.js";
@@ -86,10 +87,10 @@ export function renderIntel(page, el, state) {
   const ids = new Set(scoped.flatMap(r=>[r.id,...(r.aliases||[])]));
   const canonical = new Map(scoped.flatMap(r=>[r.id,...(r.aliases||[])].map(id=>[id,r.id])));
   const facts = verifiedRecords(records).filter((x) => !x.id || ids.has(x.id)).map(x=>x.id?{...x,id:canonical.get(x.id)}:x);
-  const menu = menuIntelligence(facts);
-  const cc=civicCoverage(scoped);const licenceLeads=recentLicenceLeads(scoped);
-  const cov = coverage(scoped),
-    dishes = atlas(scoped);
+  const menu = page === "Market" ? menuIntelligence(facts) : null;
+  const cc=page==="Briefing"||page==="Market"?civicCoverage(scoped):null;const licenceLeads=page==="Briefing"||page==="Signals"?recentLicenceLeads(scoped):[];
+  const cov = page==="Briefing"||page==="Market"?coverage(scoped):null,
+    dishes = page==="Briefing"||page==="Dish Atlas"?atlas(scoped):[];
   const rising = scoped.filter((r) => r.evidence?.trend === "Improving");
   const gems = scoped.filter((r) => r.gem);
   const events = agenda
@@ -103,8 +104,8 @@ export function renderIntel(page, el, state) {
       (!x.starts || x.starts <= todayToronto()),
   );
   const dealClock=torontoClock();
-  const verifiedDeals=origin?filterDeals(dealData,rows,origin,{radius,officialOnly:true}):[];
-  const todaysDeals=origin?filterDeals(dealData,rows,origin,{radius,officialOnly:true,day:dealClock.day}):[];
+  const verifiedDeals=page==="Briefing"&&origin?filterDeals(dealData,rows,origin,{radius,officialOnly:true}):[];
+  const todaysDeals=page==="Briefing"&&origin?filterDeals(dealData,rows,origin,{radius,officialOnly:true,day:dealClock.day}):[];
   const dealBrief=({name,address,km,offers})=>`<div class="intel-row"><div><strong>${esc(name)}</strong><p>${esc(offers[0].title)} · ${esc(offers[0].windows.map(windowLabel).join(" / "))}</p><p>${esc(offers[0].items.slice(0,3).map(x=>x.name+" "+itemLabel(x)).join(" · "))}</p><p>${km.toFixed(1)} km · ${link(offers[0].source,"Menu")}</p></div></div>`;
   const datedOpen = facts.filter((x) => x.kind === "opening");
   const declines = scoped.filter(
@@ -123,11 +124,17 @@ export function renderIntel(page, el, state) {
   if (page === "Briefing") {
     const top = powerRank(scoped, "Best value").slice(0, 3);
     const rare = powerRank(scoped, "Rare discoveries").slice(0, 3);
-    el.innerHTML = `<div class="intel-edition">${esc(origin?.name||"GTA")} · ${date(todayToronto())}<span>Guide: ${date(imported)} · Directory: ${date(directoryDate)} · Civic import: ${date(civicData?.imported)}</span></div>
+    const today = todayToronto();
+    const ratingPct = coveragePercent(cov.customerRated,scoped.length);
+    const source = (label, stamp, days) => `<div><small>${label}</small><strong>${date(stamp)}</strong><span>${sourceStatus(stamp,today,days)}</span></div>`;
+    el.innerHTML = `<div class="intel-edition">${esc(origin?.name||"GTA")} · ${date(today)}<span>${scoped.length.toLocaleString()} mapped listings</span></div>
+      <section class="evidence-ledger" aria-label="Evidence coverage">
+        <div class="evidence-summary"><div><small>Customer rating coverage</small><strong>${cov.customerRated.toLocaleString()} <span>/ ${scoped.length.toLocaleString()}</span></strong><p>${ratingPct.toFixed(1)}% of mapped listings have qualifying customer evidence. Guide choices are separate.</p></div>
+        <div class="evidence-track" role="meter" aria-label="Customer rating coverage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${ratingPct.toFixed(2)}"><i style="width:${ratingPct}%"></i></div></div>
+        <div class="evidence-sources">${source("Guide",imported,30)}${source("Directory",directoryDate,14)}${source("Civic import",civicData?.imported,30)}</div>
+      </section>
       <div class="intel-kpis">${[
-        [scoped.length, "Mapped listings"],
-        [cov.customerRated, "Customer-rated"],
-        [cov.guideRated, "Guide-rated"],
+        [cov.guideRated, "Guide selections"],
         [cc.inspections,"Inspection records"],
         [cc.licences,"Historical licence matches"],
         [cc.websites,"Known websites"],
@@ -135,12 +142,7 @@ export function renderIntel(page, el, state) {
         [dishes.length, "Documented dishes"],
         [verifiedDeals.length, "Deal venues"],
         [licenceLeads.length, "Recent licence leads"],
-      ]
-        .map(
-          ([n, t]) =>
-            `<div><strong>${n.toLocaleString()}</strong><span>${t}</span></div>`,
-        )
-        .join("")}</div>
+      ].map(([n,t])=>`<div><strong>${n.toLocaleString()}</strong><span>${t}</span></div>`).join("")}</div>
       <div class="intel-grid"><div class="intel-feature">${section("The dining opportunity", list(top, "No scored options.", (r) => (r.value != null ? "Value " + r.value + "/100" : r.award + " · guide value " + r.guideValue + "/100")) + btn("Rankings", "Full rankings"), "Customer value evidence or editorial guide picks, clearly labelled")}</div>
       ${section("Something new to try", list(rare, "No rare dish annotations.", detail) + btn("Dish Atlas", "Explore the atlas"), "Rare within the current dataset")}
       ${section("Rising stars", list(rising, "No corroborated positive trends yet.", (r) => r.evidence.trend) + btn("Signals", "View signals"))}

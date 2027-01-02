@@ -1,3 +1,4 @@
+import { evidenceDate } from "./evidence.js";
 import { clean } from "./engine.js";
 export const LORNE_PARK_ORIGIN = Object.freeze({name:"Lorne Park (approx.)",lat:43.53528,lng:-79.61861});
 const nameKey = value => clean(value).replace(/[^a-z0-9]/g,"");
@@ -8,7 +9,7 @@ const safeUrl = value => {
 export const validPlaceId = value => typeof value === "string" && /^ChI[A-Za-z0-9_-]{16,}$/.test(value);
 export function validResearch(record, now = new Date().toISOString().slice(0,10)) {
   return !!(record?.id && record.expectedName && safeUrl(record.source) &&
-    /^\d{4}-\d{2}-\d{2}$/.test(record.date) && Number.isFinite(Date.parse(record.date)) &&
+    evidenceDate(record.date) &&
     record.date <= now && (!record.status || ["closed","exclude","verify"].includes(record.status)));
 }
 export function validReportedGoogle(record) {

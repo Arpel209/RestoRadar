@@ -1,6 +1,7 @@
+import { evidenceDate } from "./evidence.js";
 import { validPlaceId } from "./research.js";
 
-const validDay=s=>typeof s==="string" && /^\d{4}-\d{2}-\d{2}$/.test(s) && Number.isFinite(Date.parse(s));
+const validDay=evidenceDate;
 const text=s=>typeof s==="string"&&s.length<=200?s:null;
 const average=x=>Number.isFinite(x)&&x>=1&&x<=5;
 const count=x=>Number.isInteger(x)&&x>=0&&x<=60;

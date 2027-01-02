@@ -1,5 +1,6 @@
 // Ratings from first-party or explicitly licensed sources only.
 // Google Maps is linked separately; its content is not copied into this database.
+import { evidenceDate, evidenceUrl, canonicalIds } from "./evidence.js";
 import { clean } from "./engine.js";
 import { validPlaceId } from "./research.js";
 export const WEIGHTS = Object.freeze({
@@ -24,14 +25,13 @@ const clamp = (x, min = 0, max = 100) => Math.max(min, Math.min(max, x));
 function host(url) {
   try {
     const u = new URL(url);
-    return u.protocol === "https:" ? u.hostname.replace(/^www\./, "") : "";
+    return evidenceUrl(url) ? u.hostname.replace(/^www\./, "") : "";
   } catch {
     return "";
   }
 }
 const validDate = (d, now) =>
-  /^\d{4}-\d{2}-\d{2}$/.test(d || "") &&
-  finite(Date.parse(d)) &&
+  evidenceDate(d) &&
   Date.parse(d) <= now;
 const peerKey = (r) => clean(r.cuisine || r.category || "other");
 const average = (xs) => xs.reduce((a, b) => a + b, 0) / xs.length;
@@ -54,7 +54,7 @@ export function googleReviewUrl(r) {
 }
 export function validRating(x, now = Date.now()) {
   return !!(
-    x?.id &&
+    typeof x?.id === "string" && x.id.trim() &&
     typeof x.provider === "string" && x.provider.trim() &&
     (x.upstream == null || (typeof x.upstream === "string" && /^[a-z0-9][a-z0-9 ._-]{0,79}$/i.test(x.upstream))) &&
     host(x.url) &&
@@ -75,12 +75,8 @@ export function validRating(x, now = Date.now()) {
 export function scoreRatings(rows, data = [], now = Date.now()) {
   const byId = new Map(),
     peers = new Map();
-  const canonical = new Map();
+  const canonical = canonicalIds(rows);
   const ambiguous = new Set(rows.filter(r=>r.ratingIdentityUncertain).map(r=>r.id));
-  for (const r of rows) {
-    canonical.set(String(r.id), r.id);
-    for (const alias of r.aliases || []) canonical.set(String(alias), r.id);
-  }
   for (const x of data) {
     if (!validRating(x, now)) continue;
     const id = canonical.get(String(x.id));

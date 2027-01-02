@@ -1,17 +1,20 @@
 import { chromium } from "playwright-core";
 import assert from "node:assert/strict";
 const b = await chromium.launch({
-  executablePath: "/usr/bin/chromium",
+  executablePath: process.env.CHROME_BIN || "/usr/bin/chromium",
   args: ["--no-sandbox"],
 });
 try {
   for (const width of [1360, 390]) {
     const p = await b.newPage({ viewport: { width, height: 900 } });
-    p.setDefaultTimeout(4500);
+    p.setDefaultTimeout(10000);
     const errors = [];
     p.on("pageerror", (error) => errors.push(error));
     await p.goto(process.env.APP_URL || "http://localhost:5173");
     await p.waitForSelector(".intel-kpis");
+    assert(await p.locator(".evidence-ledger").isVisible());
+    assert.equal(await p.locator("#edition-warning").isVisible(), false);
+    await p.screenshot({path:"/tmp/resto-briefing-"+width+".png"});
     await p.click("[data-page=Discover]");
     await p.waitForSelector("article");
     await p.evaluate(() => document.fonts.ready);
@@ -51,7 +54,9 @@ try {
       ),
     );
     await p.click('[data-page="Deal Radar"]');
-    await p.click('[data-col="5"]');
+    await p.selectOption('[data-deal-filter="budget"]', "5");
+    assert.equal(await p.locator('[data-deal-filter="budget"]').inputValue(),"5");
+    await p.evaluate(() => window.scrollTo(0, 0));
     await p.click("[data-page=Upcoming]");
     await p.click('[data-page="Dish Atlas"]');
     await p.fill("#dish-query", "dosa");
@@ -63,6 +68,15 @@ try {
     await p.click("[data-page=Signals]");
     await p.click("[data-page=Market]");
     assert.deepEqual(errors, []);
+    // An optional ratings failure must not blank the directory.
+    await p.route("**/ratings.json", route=>route.abort());
+    await p.goto(process.env.APP_URL || "http://localhost:5173");
+    await p.waitForSelector(".intel-kpis");
+    assert.match(await p.innerText("#edition-warning"), /ratings/);
+    await p.click("[data-page=Discover]");
+    await p.waitForSelector("article");
+    assert(await p.locator("#edition-warning").isVisible());
+    await p.close();
     console.log("Passed", width);
   }
 } finally {
