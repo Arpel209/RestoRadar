@@ -385,6 +385,7 @@ function manualPanel(r) {
   <p>${esc(e.date)} · ${link(e.source, "Research source")}${e.secondarySource?" · "+link(e.secondarySource,"Second source"):""}</p>
   ${e.statusNote?`<p><b>Check before visiting:</b> ${esc(e.statusNote)}</p>`:""}
   ${e.address?`<p>${esc(e.address)}</p>`:""}
+  ${e.hours?`<p><b>Published hours:</b> ${esc(e.hours)}</p>`:""}
   ${r.menuHighlights?.length?`<p>Documented menu items: ${esc(r.menuHighlights.join(" · "))}</p>`:""}
   ${e.menu?`<p>${link(e.menu,"Restaurant menu")}</p>`:""}
   ${e.reviewReference?`<p>${link(e.reviewReference,"External review reference")}</p>`:""}
