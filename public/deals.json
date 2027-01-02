@@ -864,7 +864,7 @@
           "title": "Seasonal appy hour",
           "type": "happy-hour",
           "source": "https://snugharbourrestaurant.com/",
-          "checked": "2027-01-01",
+          "checked": "2027-01-02",
           "evidence": "official",
           "windows": [
             {
@@ -899,7 +899,7 @@
               "kind": "food"
             }
           ],
-          "note": "Homepage lists October 5–April 30 and 3–5 PM; an older menu has conflicting hours. Confirm before visiting.",
+          "note": "Seasonal October 5–April 30; excludes Thanksgiving, New Year's Eve, Good Friday, Easter Monday and Family Day. The food discount amount is not published.",
           "expires": "2027-04-30",
           "starts": "2026-10-05"
         }
@@ -5380,6 +5380,142 @@
               "name": "Wine bottles",
               "kind": "wine",
               "discount": "50% off"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "osm-node-1313004755",
+      "restaurantId": "osm-node-1313004755",
+      "name": "Papa Giuseppe's",
+      "address": "26 Lakeshore Rd E, Mississauga",
+      "offers": [
+        {
+          "id": "mon-prosecco",
+          "title": "Prosecco Night",
+          "type": "weekly",
+          "source": "https://papagiuseppes.com/menu/",
+          "checked": "2027-01-02",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                1
+              ],
+              "start": null,
+              "end": null
+            }
+          ],
+          "items": [
+            {
+              "name": "Prosecco",
+              "kind": "wine",
+              "price": 7,
+              "currency": "CAD",
+              "unit": "glass"
+            }
+          ]
+        },
+        {
+          "id": "tue-lasagna",
+          "title": "Serata Lasagne",
+          "type": "weekly",
+          "source": "https://papagiuseppes.com/menu/",
+          "checked": "2027-01-02",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                2
+              ],
+              "start": null,
+              "end": null
+            }
+          ],
+          "items": [
+            {
+              "name": "Lasagna Bolognese",
+              "kind": "food",
+              "price": 16,
+              "currency": "CAD"
+            }
+          ]
+        },
+        {
+          "id": "tue-wed-wine",
+          "title": "Notte Del Vino",
+          "type": "weekly",
+          "source": "https://papagiuseppes.com/menu/",
+          "checked": "2027-01-02",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                2,
+                3
+              ],
+              "start": null,
+              "end": null
+            }
+          ],
+          "items": [
+            {
+              "name": "Bottles of wine",
+              "kind": "wine",
+              "discount": "$10 off",
+              "unit": "bottle"
+            }
+          ]
+        },
+        {
+          "id": "thu-date-night",
+          "title": "Date Night: dinner for two",
+          "type": "prix-fixe",
+          "source": "https://papagiuseppes.com/menu/",
+          "checked": "2027-01-02",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                4
+              ],
+              "start": null,
+              "end": null
+            }
+          ],
+          "items": [
+            {
+              "name": "Salad, pizza and Bosco Albano wine",
+              "kind": "food",
+              "price": 75,
+              "currency": "CAD",
+              "unit": "for two"
+            }
+          ]
+        },
+        {
+          "id": "sun-sangria",
+          "title": "Sangria Sunday",
+          "type": "weekly",
+          "source": "https://papagiuseppes.com/menu/",
+          "checked": "2027-01-02",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                0
+              ],
+              "start": null,
+              "end": null
+            }
+          ],
+          "items": [
+            {
+              "name": "Sangria",
+              "kind": "cocktail",
+              "discount": "$5 off",
+              "unit": "pitcher"
             }
           ]
         }

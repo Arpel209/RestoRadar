@@ -52,3 +52,17 @@ test("local prices exclude stale, discounts, from prices and distant offers",()=
  const r=dealComparisons([make("one",2,"recent",[item("A",8),item("B",9),item("from",2,"from")]),make("two",1,"recent",[item("C",7)]),make("far",12,"recent",[item("F",1)]),make("stale",1,"stale",[item("S",1)])]);
  assert.deepEqual(r[0].entries.map(e=>e.item.name),["C","A"]);
 });
+
+test("Papa Giuseppe weekly deal records preserve official schedules and exact listed terms",()=>{
+ const data=JSON.parse(fs.readFileSync("public/deals.json","utf8"));
+ const venue=data.venues.find(x=>x.id==="osm-node-1313004755");
+ assert.equal(venue.name,"Papa Giuseppe's");
+ assert.equal(venue.offers.length,5);
+ const offer=Object.fromEntries(venue.offers.map(x=>[x.id,x]));
+ assert.equal(offer["mon-prosecco"].items[0].price,7);
+ assert.deepEqual(offer["tue-wed-wine"].windows[0].days,[2,3]);
+ assert.equal(offer["thu-date-night"].items[0].price,75);
+ assert.equal(offer["thu-date-night"].items[0].unit,"for two");
+ assert.equal(offer["sun-sangria"].items[0].discount,"$5 off");
+ assert(venue.offers.every(x=>x.source==="https://papagiuseppes.com/menu/"&&x.evidence==="official"));
+});

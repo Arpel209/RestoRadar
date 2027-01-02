@@ -1,5 +1,5 @@
 {
- "imported": "2027-01-01",
+ "imported": "2027-01-02",
  "rows": [
   {
    "id": "berkeley-north",
@@ -238,30 +238,6 @@
    "url": "https://guide.michelin.com/en/ontario/toronto/restaurant/kappo-sato",
    "site": "https://kapposato.com/",
    "date": "2025-09-18",
-   "flags": []
-  },
-  {
-   "id": "hexagon",
-   "name": "Hexagon",
-   "lat": 43.4457745,
-   "lng": -79.6681049,
-   "km": 13.46,
-   "city": "Oakville",
-   "address": "210 Lakeshore Rd. E., Oakville, L6M 3R7, Canada",
-   "area": "Downtown Oakville",
-   "image": 7,
-   "dish": "Hokkaido scallop",
-   "note": "Brown butter, potato foam and roe accompany the scallop. Ask ahead about the tasting menu.",
-   "price": "$$$",
-   "cuisine": "Contemporary",
-   "award": "1 Star",
-   "features": [
-    "Air conditioning",
-    "Terrace"
-   ],
-   "url": "https://guide.michelin.com/en/ontario/oakville_1245509/restaurant/hexagon",
-   "site": "https://hexagonrestaurant.com/",
-   "date": "",
    "flags": []
   },
   {

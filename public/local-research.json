@@ -3400,6 +3400,16 @@
         "qualifier": "exact",
         "source": "https://theoakvillepump.com/about/"
       }
+    },
+    {
+      "id": "osm-node-300469794",
+      "expectedName": "Hexagon",
+      "date": "2027-01-02",
+      "source": "https://visitoakville.com/2025/09/oakville-shines-bright-in-the-2025-michelin-guide/",
+      "address": "210 Lakeshore Rd E, Oakville, ON",
+      "cuisine": "Contemporary",
+      "status": "closed",
+      "statusNote": "Visit Oakville added a June 2026 update confirming Hexagon closed and the space reopened as Centro on the Square."
     }
   ]
 }
