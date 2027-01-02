@@ -28,5 +28,20 @@ test("filters distance, day, category and exact listed price; omits closed ident
 });
 test("every bundled deal has valid evidence, unique IDs and branch data",()=>{
  const data=JSON.parse(fs.readFileSync("public/deals.json","utf8")), ids=new Set();
- for(const venue of data.venues){assert(venue.id&&venue.name&&venue.address);assert(venue.restaurantId||Number.isFinite(venue.lat)&&Number.isFinite(venue.lng));assert(!ids.has(venue.id));ids.add(venue.id);const offerIds=new Set();for(const o of venue.offers){assert(validOffer(o,"2027-01-01"),venue.name+" "+o.title);assert(!offerIds.has(o.id));offerIds.add(o.id);}}
+ for(const venue of data.venues){assert(venue.id&&venue.name&&venue.address);assert(venue.restaurantId||Number.isFinite(venue.lat)&&Number.isFinite(venue.lng));assert(!ids.has(venue.id));ids.add(venue.id);const offerIds=new Set();for(const o of venue.offers){assert(validOffer(o,"2027-01-02"),venue.name+" "+o.title);assert(!offerIds.has(o.id));offerIds.add(o.id);}}
+});
+
+test("Tavily-reviewed branch offers enforce location-specific schedules",()=>{
+ const data=JSON.parse(fs.readFileSync("public/deals.json","utf8"));
+ const branch=data.venues.find(x=>x.id==="osm-way-32993178");
+ const offer=branch.offers[0];
+ assert(offer.items.some(x=>x.name==="Original Bellini"&&x.price===5&&x.unit==="2 oz"));
+ assert(!offer.windows.some(w=>matchesWindow(w,0,"21:30")));
+ assert(offer.windows.some(w=>matchesWindow(w,6,"21:30")));
+ const moxies=data.venues.find(x=>x.id==="osm-node-6551293305").offers[0];
+ assert(moxies.items.some(x=>x.name==="Espresso martini"&&x.price===5));
+ assert(moxies.windows.some(w=>matchesWindow(w,0,"15:00")));
+ const keg=data.venues.find(x=>x.id==="osm-way-184016078").offers[0];
+ assert(keg.items.every(x=>x.price==null));
+ assert(!keg.windows.some(w=>matchesWindow(w,6,"16:30")));
 });

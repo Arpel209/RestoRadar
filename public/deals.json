@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "observed": "2027-01-01",
+  "observed": "2027-01-02",
   "venues": [
     {
       "id": "osm-node-900293867",
@@ -3735,6 +3735,855 @@
             }
           ],
           "note": "Chain offer; prices and local participation should be confirmed."
+        }
+      ]
+    },
+    {
+      "id": "osm-way-32993178",
+      "restaurantId": "osm-way-32993178",
+      "name": "Milestones Dundas & 403",
+      "address": "3051 Vega Blvd, Mississauga",
+      "offers": [
+        {
+          "id": "happy-hour",
+          "title": "Happy hour",
+          "type": "happy-hour",
+          "source": "https://milestonesrestaurants.com/menus/dundas-403",
+          "checked": "2027-01-02",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "start": "15:00",
+              "end": "18:00"
+            },
+            {
+              "days": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "start": "21:00",
+              "end": "22:00"
+            },
+            {
+              "days": [
+                5,
+                6
+              ],
+              "start": "21:00",
+              "end": "23:00"
+            }
+          ],
+          "items": [
+            {
+              "name": "Garlic parmesan fries",
+              "kind": "food",
+              "price": 5,
+              "currency": "CAD"
+            },
+            {
+              "name": "Original Bellini",
+              "kind": "cocktail",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "2 oz"
+            },
+            {
+              "name": "Highball",
+              "kind": "spirits",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "1 oz"
+            },
+            {
+              "name": "The Shaft",
+              "kind": "cocktail",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "1 oz"
+            },
+            {
+              "name": "Budweiser",
+              "kind": "beer",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "14 oz"
+            },
+            {
+              "name": "Bud Light",
+              "kind": "beer",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "14 oz"
+            },
+            {
+              "name": "Corona Cero",
+              "kind": "nonalcoholic",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "330 ml"
+            },
+            {
+              "name": "Wagyu beef gyoza",
+              "kind": "food",
+              "price": 18,
+              "currency": "CAD"
+            },
+            {
+              "name": "Purple soup dumplings",
+              "kind": "food",
+              "price": 16,
+              "currency": "CAD"
+            },
+            {
+              "name": "Any 3 eligible starters",
+              "kind": "food",
+              "price": 39,
+              "currency": "CAD",
+              "unit": "3 starters"
+            },
+            {
+              "name": "Baja fish taco",
+              "kind": "food",
+              "price": 7,
+              "currency": "CAD",
+              "unit": "1 taco"
+            },
+            {
+              "name": "Chili lime chicken taco",
+              "kind": "food",
+              "price": 7,
+              "currency": "CAD",
+              "unit": "1 taco"
+            },
+            {
+              "name": "Crispy tofu taco",
+              "kind": "food",
+              "price": 7,
+              "currency": "CAD",
+              "unit": "1 taco"
+            },
+            {
+              "name": "Lobster and shrimp taco",
+              "kind": "food",
+              "price": 9,
+              "currency": "CAD",
+              "unit": "1 taco"
+            },
+            {
+              "name": "Sweet potato fries",
+              "kind": "food",
+              "price": 8,
+              "currency": "CAD"
+            },
+            {
+              "name": "Margarita",
+              "kind": "cocktail",
+              "price": 8,
+              "currency": "CAD",
+              "unit": "1 oz"
+            },
+            {
+              "name": "Espresso martini",
+              "kind": "cocktail",
+              "price": 12,
+              "currency": "CAD",
+              "unit": "2 oz"
+            },
+            {
+              "name": "Citrus gin spritz",
+              "kind": "cocktail",
+              "price": 12,
+              "currency": "CAD",
+              "unit": "4 oz"
+            },
+            {
+              "name": "Old Fashioned",
+              "kind": "cocktail",
+              "price": 12,
+              "currency": "CAD",
+              "unit": "2 oz"
+            },
+            {
+              "name": "Stella Artois",
+              "kind": "beer",
+              "price": 10,
+              "currency": "CAD",
+              "unit": "40 cl"
+            },
+            {
+              "name": "Corona bucket",
+              "kind": "beer",
+              "price": 25,
+              "currency": "CAD",
+              "unit": "4 × 330 ml"
+            },
+            {
+              "name": "Jackson Triggs Chardonnay",
+              "kind": "wine",
+              "price": 6,
+              "currency": "CAD",
+              "unit": "6 oz"
+            },
+            {
+              "name": "Jackson Triggs Cabernet blend",
+              "kind": "wine",
+              "price": 6,
+              "currency": "CAD",
+              "unit": "6 oz"
+            },
+            {
+              "name": "Free Spirit Cosmo",
+              "kind": "nonalcoholic",
+              "price": 10,
+              "currency": "CAD"
+            }
+          ],
+          "note": "Branch menu and branch-specific hours checked separately: https://milestonesrestaurants.com/locations/dundas-403. No Sunday late-night offer is listed on the branch hours page; confirm holiday exceptions."
+        }
+      ]
+    },
+    {
+      "id": "osm-way-170355449",
+      "restaurantId": "osm-way-170355449",
+      "name": "Milestones Burloak",
+      "address": "3529 Wyecroft Rd, Oakville",
+      "offers": [
+        {
+          "id": "happy-hour",
+          "title": "Happy hour",
+          "type": "happy-hour",
+          "source": "https://milestonesrestaurants.com/menus/burloak",
+          "checked": "2027-01-02",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "start": "15:00",
+              "end": "18:00"
+            },
+            {
+              "days": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "start": "21:00",
+              "end": "22:00"
+            },
+            {
+              "days": [
+                5,
+                6
+              ],
+              "start": "21:00",
+              "end": "23:00"
+            }
+          ],
+          "items": [
+            {
+              "name": "Garlic parmesan fries",
+              "kind": "food",
+              "price": 5,
+              "currency": "CAD"
+            },
+            {
+              "name": "Original Bellini",
+              "kind": "cocktail",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "2 oz"
+            },
+            {
+              "name": "Highball",
+              "kind": "spirits",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "1 oz"
+            },
+            {
+              "name": "The Shaft",
+              "kind": "cocktail",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "1 oz"
+            },
+            {
+              "name": "Budweiser",
+              "kind": "beer",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "14 oz"
+            },
+            {
+              "name": "Bud Light",
+              "kind": "beer",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "14 oz"
+            },
+            {
+              "name": "Corona Cero",
+              "kind": "nonalcoholic",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "330 ml"
+            },
+            {
+              "name": "Wagyu beef gyoza",
+              "kind": "food",
+              "price": 18,
+              "currency": "CAD"
+            },
+            {
+              "name": "Purple soup dumplings",
+              "kind": "food",
+              "price": 16,
+              "currency": "CAD"
+            },
+            {
+              "name": "Any 3 eligible starters",
+              "kind": "food",
+              "price": 39,
+              "currency": "CAD",
+              "unit": "3 starters"
+            },
+            {
+              "name": "Baja fish taco",
+              "kind": "food",
+              "price": 7,
+              "currency": "CAD",
+              "unit": "1 taco"
+            },
+            {
+              "name": "Chili lime chicken taco",
+              "kind": "food",
+              "price": 7,
+              "currency": "CAD",
+              "unit": "1 taco"
+            },
+            {
+              "name": "Crispy tofu taco",
+              "kind": "food",
+              "price": 7,
+              "currency": "CAD",
+              "unit": "1 taco"
+            },
+            {
+              "name": "Lobster and shrimp taco",
+              "kind": "food",
+              "price": 9,
+              "currency": "CAD",
+              "unit": "1 taco"
+            },
+            {
+              "name": "Sweet potato fries",
+              "kind": "food",
+              "price": 8,
+              "currency": "CAD"
+            },
+            {
+              "name": "Margarita",
+              "kind": "cocktail",
+              "price": 8,
+              "currency": "CAD",
+              "unit": "1 oz"
+            },
+            {
+              "name": "Espresso martini",
+              "kind": "cocktail",
+              "price": 12,
+              "currency": "CAD",
+              "unit": "2 oz"
+            },
+            {
+              "name": "Citrus gin spritz",
+              "kind": "cocktail",
+              "price": 12,
+              "currency": "CAD",
+              "unit": "4 oz"
+            },
+            {
+              "name": "Old Fashioned",
+              "kind": "cocktail",
+              "price": 12,
+              "currency": "CAD",
+              "unit": "2 oz"
+            },
+            {
+              "name": "Stella Artois",
+              "kind": "beer",
+              "price": 10,
+              "currency": "CAD",
+              "unit": "40 cl"
+            },
+            {
+              "name": "Corona bucket",
+              "kind": "beer",
+              "price": 25,
+              "currency": "CAD",
+              "unit": "4 × 330 ml"
+            },
+            {
+              "name": "Jackson Triggs Chardonnay",
+              "kind": "wine",
+              "price": 6,
+              "currency": "CAD",
+              "unit": "6 oz"
+            },
+            {
+              "name": "Jackson Triggs Cabernet blend",
+              "kind": "wine",
+              "price": 6,
+              "currency": "CAD",
+              "unit": "6 oz"
+            },
+            {
+              "name": "Free Spirit Cosmo",
+              "kind": "nonalcoholic",
+              "price": 10,
+              "currency": "CAD"
+            }
+          ],
+          "note": "Branch menu and branch-specific hours checked separately: https://milestonesrestaurants.com/locations/burloak. No Sunday late-night offer is listed on the branch hours page; confirm holiday exceptions."
+        }
+      ]
+    },
+    {
+      "id": "osm-node-6551293305",
+      "restaurantId": "osm-node-6551293305",
+      "name": "Moxies Square One",
+      "address": "100 City Centre Dr, Mississauga",
+      "offers": [
+        {
+          "id": "happy-hour",
+          "title": "Happy hour",
+          "type": "happy-hour",
+          "source": "https://moxies.ca/restaurants/mississauga-square-one/menus",
+          "checked": "2027-01-02",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "start": "14:00",
+              "end": "17:00"
+            },
+            {
+              "days": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "start": "21:00",
+              "end": "close"
+            }
+          ],
+          "items": [
+            {
+              "name": "Espresso martini",
+              "kind": "cocktail",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "1.5 oz"
+            },
+            {
+              "name": "Absolut Sippin’ Soda",
+              "kind": "cocktail",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "1 oz"
+            },
+            {
+              "name": "House highball",
+              "kind": "spirits",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "1 oz"
+            },
+            {
+              "name": "Pineapple Express",
+              "kind": "nonalcoholic",
+              "price": 5,
+              "currency": "CAD"
+            },
+            {
+              "name": "Big Life Euro Lager or Amber Ale",
+              "kind": "beer",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "16 oz"
+            },
+            {
+              "name": "Jackson Triggs Pinot Grigio or Cabernet Sauvignon",
+              "kind": "wine",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "6 oz"
+            },
+            {
+              "name": "Selected premium wine",
+              "kind": "wine",
+              "price": 10,
+              "currency": "CAD",
+              "unit": "6 oz"
+            },
+            {
+              "name": "Smoked Old Fashioned",
+              "kind": "cocktail",
+              "price": 10,
+              "currency": "CAD",
+              "unit": "2 oz"
+            },
+            {
+              "name": "Moxies Mule",
+              "kind": "cocktail",
+              "price": 10,
+              "currency": "CAD",
+              "unit": "2 oz"
+            },
+            {
+              "name": "Mojito",
+              "kind": "cocktail",
+              "price": 10,
+              "currency": "CAD",
+              "unit": "2 oz"
+            },
+            {
+              "name": "Pork belly bao",
+              "kind": "food",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "1 bao"
+            },
+            {
+              "name": "Chicken, shrimp or black bean taco",
+              "kind": "food",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "1 taco"
+            },
+            {
+              "name": "Smash Hit burger",
+              "kind": "food",
+              "price": 10,
+              "currency": "CAD"
+            },
+            {
+              "name": "Truffle parmesan fries",
+              "kind": "food",
+              "price": 10,
+              "currency": "CAD"
+            },
+            {
+              "name": "Smashed avocado dip",
+              "kind": "food",
+              "price": 10,
+              "currency": "CAD"
+            },
+            {
+              "name": "Miso tuna crispy rice",
+              "kind": "food",
+              "price": 15,
+              "currency": "CAD",
+              "unit": "6 pieces"
+            },
+            {
+              "name": "Roasted tomatoes and whipped feta",
+              "kind": "food",
+              "price": 15,
+              "currency": "CAD"
+            },
+            {
+              "name": "Calamari and shrimp",
+              "kind": "food",
+              "price": 15,
+              "currency": "CAD"
+            },
+            {
+              "name": "Cashew chicken lettuce wraps",
+              "kind": "food",
+              "price": 20,
+              "currency": "CAD"
+            },
+            {
+              "name": "Tofu cashew lettuce wraps",
+              "kind": "food",
+              "price": 20,
+              "currency": "CAD"
+            },
+            {
+              "name": "Steak frites",
+              "kind": "food",
+              "price": 25,
+              "currency": "CAD",
+              "unit": "5 oz steak"
+            }
+          ],
+          "note": "Dine-in only. Branch menu lists both windows daily. Closing times and holiday exceptions vary; confirm before visiting."
+        }
+      ]
+    },
+    {
+      "id": "osm-node-5291140722",
+      "restaurantId": "osm-node-5291140722",
+      "name": "Moxies Courtney Park",
+      "address": "75 Annagem Blvd, Mississauga",
+      "offers": [
+        {
+          "id": "happy-hour",
+          "title": "Happy hour",
+          "type": "happy-hour",
+          "source": "https://moxies.ca/restaurants/mississauga-courtney-park/menus",
+          "checked": "2027-01-02",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "start": "14:00",
+              "end": "17:00"
+            },
+            {
+              "days": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "start": "21:00",
+              "end": "close"
+            }
+          ],
+          "items": [
+            {
+              "name": "Espresso martini",
+              "kind": "cocktail",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "1.5 oz"
+            },
+            {
+              "name": "Absolut Sippin’ Soda",
+              "kind": "cocktail",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "1 oz"
+            },
+            {
+              "name": "House highball",
+              "kind": "spirits",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "1 oz"
+            },
+            {
+              "name": "Pineapple Express",
+              "kind": "nonalcoholic",
+              "price": 5,
+              "currency": "CAD"
+            },
+            {
+              "name": "Big Life Euro Lager or Amber Ale",
+              "kind": "beer",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "16 oz"
+            },
+            {
+              "name": "Jackson Triggs Pinot Grigio or Cabernet Sauvignon",
+              "kind": "wine",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "6 oz"
+            },
+            {
+              "name": "Selected premium wine",
+              "kind": "wine",
+              "price": 10,
+              "currency": "CAD",
+              "unit": "6 oz"
+            },
+            {
+              "name": "Smoked Old Fashioned",
+              "kind": "cocktail",
+              "price": 10,
+              "currency": "CAD",
+              "unit": "2 oz"
+            },
+            {
+              "name": "Moxies Mule",
+              "kind": "cocktail",
+              "price": 10,
+              "currency": "CAD",
+              "unit": "2 oz"
+            },
+            {
+              "name": "Mojito",
+              "kind": "cocktail",
+              "price": 10,
+              "currency": "CAD",
+              "unit": "2 oz"
+            },
+            {
+              "name": "Pork belly bao",
+              "kind": "food",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "1 bao"
+            },
+            {
+              "name": "Chicken, shrimp or black bean taco",
+              "kind": "food",
+              "price": 5,
+              "currency": "CAD",
+              "unit": "1 taco"
+            },
+            {
+              "name": "Smash Hit burger",
+              "kind": "food",
+              "price": 10,
+              "currency": "CAD"
+            },
+            {
+              "name": "Truffle parmesan fries",
+              "kind": "food",
+              "price": 10,
+              "currency": "CAD"
+            },
+            {
+              "name": "Smashed avocado dip",
+              "kind": "food",
+              "price": 10,
+              "currency": "CAD"
+            },
+            {
+              "name": "Miso tuna crispy rice",
+              "kind": "food",
+              "price": 15,
+              "currency": "CAD",
+              "unit": "6 pieces"
+            },
+            {
+              "name": "Roasted tomatoes and whipped feta",
+              "kind": "food",
+              "price": 15,
+              "currency": "CAD"
+            },
+            {
+              "name": "Calamari and shrimp",
+              "kind": "food",
+              "price": 15,
+              "currency": "CAD"
+            },
+            {
+              "name": "Cashew chicken lettuce wraps",
+              "kind": "food",
+              "price": 20,
+              "currency": "CAD"
+            },
+            {
+              "name": "Tofu cashew lettuce wraps",
+              "kind": "food",
+              "price": 20,
+              "currency": "CAD"
+            },
+            {
+              "name": "Steak frites",
+              "kind": "food",
+              "price": 25,
+              "currency": "CAD",
+              "unit": "5 oz steak"
+            }
+          ],
+          "note": "Dine-in only. Branch menu lists both windows daily. Closing times and holiday exceptions vary; confirm before visiting."
+        }
+      ]
+    },
+    {
+      "id": "osm-way-184016078",
+      "restaurantId": "osm-way-184016078",
+      "name": "The Keg Oakville",
+      "address": "300 Hays Blvd, Oakville",
+      "offers": [
+        {
+          "id": "happy-hour",
+          "title": "Happy hour",
+          "type": "happy-hour",
+          "source": "https://thekeg.com/en/locations/oakville",
+          "checked": "2027-01-02",
+          "evidence": "official",
+          "windows": [
+            {
+              "days": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "start": "16:00",
+              "end": "17:30"
+            },
+            {
+              "days": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "start": "21:00",
+              "end": "close"
+            }
+          ],
+          "items": [
+            {
+              "name": "Happy-hour menu",
+              "kind": "other"
+            }
+          ],
+          "note": "Bar, lounge or patio when applicable; location confirms weekday hours. Item prices were not independently verified."
         }
       ]
     }

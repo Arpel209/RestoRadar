@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "observed": "2027-01-01",
+  "observed": "2027-01-02",
   "priority": "Public Lorne Park neighbourhood reference point; browser geolocation is optional and stays on device.",
   "records": [
     {
@@ -348,13 +348,20 @@
     {
       "id": "osm-node-2188637936",
       "expectedName": "Michael's Back Door Restaurant",
-      "date": "2027-01-01",
-      "source": "https://www.michaelsbackdoor.com/menus",
+      "date": "2027-01-02",
+      "source": "https://www.michaelsbackdoor.com/",
       "address": "1715 Lakeshore Rd W, Mississauga, ON",
       "cuisine": "Italian",
       "site": "https://www.michaelsbackdoor.com/",
-      "menu": "https://www.michaelsbackdoor.com/menus",
-      "reviewReference": "https://restaurantguru.com/Michaels-Back-Door-Restaurant-Toronto"
+      "menu": "https://www.michaelsbackdoor.com/menu",
+      "reviewReference": "https://restaurantguru.com/Michaels-Back-Door-Restaurant-Toronto",
+      "highlights": [
+        "Angel hair lobster pasta",
+        "Linguine frutti di mare",
+        "Veal Sorrentina",
+        "Wild boar meatballs"
+      ],
+      "secondarySource": "https://www.michaelsbackdoor.com/menu"
     },
     {
       "id": "osm-node-2140399724",
